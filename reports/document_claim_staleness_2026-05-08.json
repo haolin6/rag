@@ -1,0 +1,10 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "SYNCED",
+  "target_count": 15,
+  "finding_count": 0,
+  "by_file": {},
+  "by_type": {},
+  "findings": [],
+  "claim_boundary": "This audit does not edit documentation. It only identifies stale wording or missing references after newer engineering gates were added."
+}

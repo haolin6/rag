@@ -1,0 +1,8 @@
+{
+  "checkpoint_name": "round4_sft_plus_dpo",
+  "case_count": 12,
+  "greedy_good_rate": 0.4167,
+  "best_of_8_good_rate": 0.6667,
+  "best_of_8_vs_greedy_gain": 0.25,
+  "multi_run_variance": 0.4128
+}

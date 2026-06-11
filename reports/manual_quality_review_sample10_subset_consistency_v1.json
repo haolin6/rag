@@ -1,0 +1,24 @@
+{
+  "full_csv": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_pack_v1.csv",
+  "subset_csv": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+  "full_rows": 48,
+  "subset_rows": 10,
+  "checked_columns": [
+    "source_case_file",
+    "source_prediction_file",
+    "case_id",
+    "query",
+    "expected_domain",
+    "predicted_domain",
+    "expected_need_clarification",
+    "predicted_needs_clarification",
+    "used_tool",
+    "expected_source_substrings",
+    "citations",
+    "answer"
+  ],
+  "mismatch_count": 0,
+  "mismatches": [],
+  "errors": [],
+  "status": "PASS"
+}

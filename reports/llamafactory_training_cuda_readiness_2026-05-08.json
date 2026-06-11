@@ -1,0 +1,43 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "gpu_visible_but_torch_cpu_only",
+  "python": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+  "python_exists": true,
+  "nvidia_smi_visible": true,
+  "nvidia": {
+    "driver_version": "592.01",
+    "reported_cuda_version": "13.1",
+    "gpu_names": [
+      "NVIDIA GeForce RTX 5080 ..."
+    ]
+  },
+  "torch": {
+    "torch_version": "2.11.0+cpu",
+    "torch_cuda_available": false,
+    "torch_cuda_device_count": 0,
+    "torch_cuda_version": null,
+    "devices": []
+  },
+  "torch_is_cpu_build": true,
+  "recommendation": "Install a CUDA-enabled torch build in the dedicated env before claiming GPU training readiness.",
+  "commands": {
+    "nvidia_smi": {
+      "command": [
+        "nvidia-smi"
+      ],
+      "returncode": 0,
+      "stdout": "Fri May  8 16:16:19 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 592.01                 Driver Version: 592.01         CUDA Version: 13.1     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5080 ...  WDDM  |   00000000:02:00.0  On |                  N/A |\n| N/A   55C    P4             25W /  175W |    1707MiB /  16303MiB |      7%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            1360    C+G   ...SnippingTool\\SnippingTool.exe      N/A      |\n|    0   N/A  N/A            2416    C+G   ...indows\\System32\\ShellHost.exe      N/A      |\n|    0   N/A  N/A            5504    C+G   ...2txyewy\\CrossDeviceResume.exe      N/A      |\n|    0   N/A  N/A            7624    C+G   ...engine\\bin\\webwallpaper32.exe      N/A      |\n|    0   N/A  N/A           10372    C+G   ...kyb3d8bbwe\\EdgeGameAssist.exe      N/A      |\n|    0   N/A  N/A           11476    C+G   ...lpaper_engine\\wallpaper64.exe      N/A      |\n|    0   N/A  N/A           14344    C+G   ...IA app\\CEF\\NVIDIA Overlay.exe      N/A      |\n|    0   N/A  N/A           15028    C+G   ...IA app\\CEF\\NVIDIA Overlay.exe      N/A      |\n|    0   N/A  N/A           16996    C+G   C:\\Windows\\explorer.exe               N/A      |\n|    0   N/A  N/A           18608    C+G   ...5n1h2txyewy\\TextInputHost.exe      N/A      |\n|    0   N/A  N/A           19284    C+G   ...ogram Files\\ToDesk\\ToDesk.exe      N/A      |\n|    0   N/A  N/A           20256    C+G   ...ows\\System32\\NahimicSvc64.exe      N/A      |\n|    0   N/A  N/A           24536    C+G   ...8bbwe\\PhoneExperienceHost.exe      N/A      |\n|    0   N/A  N/A           26184    C+G   ..._cw5n1h2txyewy\\SearchHost.exe      N/A      |\n|    0   N/A  N/A           26192    C+G   ...y\\StartMenuExperienceHost.exe      N/A      |\n|    0   N/A  N/A           27300    C+G   C:\\Program Files\\Quark\\quark.exe      N/A      |\n|    0   N/A  N/A           27684    C+G   ...cd70vzyy\\GlideXBackground.exe      N/A      |\n|    0   N/A  N/A           28544    C+G   ...xyewy\\ShellExperienceHost.exe      N/A      |\n|    0   N/A  N/A           29960    C+G   ...App_cw5n1h2txyewy\\LockApp.exe      N/A      |\n|    0   N/A  N/A           31852    C+G   ...ntrolPanel\\SystemSettings.exe      N/A      |\n|    0   N/A  N/A           38060    C+G   ...ase\\CloudMusic\\cloudmusic.exe      N/A      |\n|    0   N/A  N/A           38140    C+G   ...26wp6bftszj\\TranslucentTB.exe      N/A      |\n|    0   N/A  N/A           38868    C+G   ...4__w2gh52qy24etm\\Nahimic3.exe      N/A      |\n+-----------------------------------------------------------------------------------------+\n",
+      "stderr": ""
+    },
+    "torch_probe": {
+      "command": [
+        "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+        "-c",
+        "\nimport json\nimport torch\n\npayload = {\n    \"torch_version\": torch.__version__,\n    \"torch_cuda_available\": torch.cuda.is_available(),\n    \"torch_cuda_device_count\": torch.cuda.device_count(),\n    \"torch_cuda_version\": torch.version.cuda,\n    \"devices\": [],\n}\nif torch.cuda.is_available():\n    for index in range(torch.cuda.device_count()):\n        props = torch.cuda.get_device_properties(index)\n        payload[\"devices\"].append({\n            \"index\": index,\n            \"name\": props.name,\n            \"total_memory_mb\": round(props.total_memory / 1024 / 1024),\n            \"major\": props.major,\n            \"minor\": props.minor,\n        })\nprint(json.dumps(payload, ensure_ascii=False))\n"
+      ],
+      "returncode": 0,
+      "stdout": "{\"torch_version\": \"2.11.0+cpu\", \"torch_cuda_available\": false, \"torch_cuda_device_count\": 0, \"torch_cuda_version\": null, \"devices\": []}\n",
+      "stderr": ""
+    }
+  }
+}

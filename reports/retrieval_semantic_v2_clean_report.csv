@@ -1,0 +1,10 @@
+metric,value
+case_count,10.0000
+semantic_hit_at_1,0.9000
+semantic_hit_at_k,1.0000
+mean_reciprocal_rank,0.9500
+doc_title_hit_at_k,1.0000
+section_hit_at_k,1.0000
+span_hit_at_k,1.0000
+keywords_all_hit_at_k,1.0000
+keywords_any_hit_at_k,1.0000

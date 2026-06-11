@@ -1,0 +1,11 @@
+{
+  "checkpoint_name": "round4_sft_plus_dpo",
+  "case_count": 48,
+  "instruction_following_accuracy": 0.9583,
+  "grounded_correct_rate": 0.25,
+  "unsupported_claim_rate": 0.0208,
+  "completion_rate": 0.4583,
+  "clarification_appropriateness": 1.0,
+  "overall_mean_score": 3.6458,
+  "paraphrase_consistency": null
+}

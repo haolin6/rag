@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "python_executable": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+  "python_version": "3.10.19 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 16:41:31) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "requirements_path": "C:\\Users\\haolin6\\Desktop\\new project\\requirements.txt",
+  "workspace": "C:\\Users\\haolin6\\Desktop\\new project",
+  "packages": [
+    {
+      "package": "torch",
+      "expected": "2.10.0+cu130",
+      "installed": "2.10.0+cu130",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "transformers",
+      "expected": "4.57.1",
+      "installed": "4.57.1",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "peft",
+      "expected": "0.7.1",
+      "installed": "0.7.1",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "accelerate",
+      "expected": "1.12.0",
+      "installed": "1.12.0",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "trl",
+      "expected": "0.13.0",
+      "installed": "0.13.0",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "safetensors",
+      "expected": "0.7.0",
+      "installed": "0.7.0",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "tokenizers",
+      "expected": "0.22.2",
+      "installed": "0.22.2",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "sentence-transformers",
+      "expected": "2.3.1",
+      "installed": "2.3.1",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "scikit-learn",
+      "expected": "1.5.1",
+      "installed": "1.5.1",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "scipy",
+      "expected": "1.15.3",
+      "installed": "1.15.3",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "numpy",
+      "expected": "1.26.4",
+      "installed": "1.26.4",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "pandas",
+      "expected": "2.3.3",
+      "installed": "2.3.3",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "PyYAML",
+      "expected": "6.0.3",
+      "installed": "6.0.3",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "datasets",
+      "expected": "3.6.0",
+      "installed": "3.6.0",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "huggingface-hub",
+      "expected": "0.36.2",
+      "installed": "0.36.2",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "tqdm",
+      "expected": "4.67.3",
+      "installed": "4.67.3",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "langchain",
+      "expected": "1.2.17",
+      "installed": "1.2.17",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    },
+    {
+      "package": "langchain-core",
+      "expected": "1.3.2",
+      "installed": "1.3.2",
+      "version_match": true,
+      "import_ok": true,
+      "import_error": null
+    }
+  ],
+  "pip_check_ok": true,
+  "pip_check_output": "No broken requirements found.",
+  "torch": {
+    "available": true,
+    "version": "2.10.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device_count": 1,
+    "device_name_0": "NVIDIA GeForce RTX 5080 Laptop GPU"
+  },
+  "disk": {
+    "total_gb": 951.64,
+    "used_gb": 879.14,
+    "free_gb": 72.5
+  },
+  "cleanroom_install": false
+}

@@ -1,0 +1,8 @@
+metric,value
+case_count,6.0000
+unsupported_claim_detection_accuracy,1.0000
+clarification_verdict_accuracy,1.0000
+review_override_accuracy,1.0000
+review_override_count,3.0000
+final_answer_supported_rate,1.0000
+exact_expectation_pass_rate,1.0000

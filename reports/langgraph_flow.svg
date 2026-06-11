@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="910" viewBox="0 0 1040 910">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+<marker id="arrowConditional" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker>
+<style>text{font-family:Segoe UI,Arial,sans-serif}.node{fill:#f8fafc;stroke:#334155;stroke-width:1.4}.terminal{fill:#ede9fe;stroke:#6d28d9}.edge{stroke:#475569;stroke-width:1.6;fill:none}.conditional{stroke:#b45309;stroke-dasharray:6 5}.label{font-size:14px;fill:#0f172a}.title{font-size:22px;font-weight:650;fill:#0f172a}.legend{font-size:13px;fill:#334155}</style>
+</defs>
+<rect x="0" y="0" width="1040" height="910" fill="#ffffff"/>
+<text x="40" y="40" class="title">LangGraph Agent/RAG Flow</text>
+<text x="40" y="66" class="legend">solid = normal edge, dashed orange = conditional edge</text>
+<line x1="520.0" y1="60.0" x2="520.0" y2="110.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="465.0" y1="130.0" x2="275.0" y2="230.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="520.0" y1="150.0" x2="520.0" y2="210.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="220.0" y1="250.0" x2="850.0" y2="610.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="520.0" y1="250.0" x2="520.0" y2="310.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="465.0" y1="330.0" x2="220.0" y2="410.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="520.0" y1="350.0" x2="520.0" y2="410.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="220.0" y1="450.0" x2="795.0" y2="630.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="520.0" y1="450.0" x2="520.0" y2="510.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="465.0" y1="530.0" x2="220.0" y2="610.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="520.0" y1="550.0" x2="520.0" y2="610.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="307.0" y1="630.0" x2="795.0" y2="630.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="520.0" y1="650.0" x2="520.0" y2="710.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="520.0" y1="750.0" x2="220.0" y2="800.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="520.0" y1="710.0" x2="795.0" y2="630.0" class="edge conditional" marker-end="url(#arrowConditional)"/>
+<line x1="220.0" y1="800.0" x2="795.0" y2="630.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="850.0" y1="650.0" x2="850.0" y2="720.0" class="edge" marker-end="url(#arrow)"/>
+<line x1="850.0" y1="760.0" x2="850.0" y2="820.0" class="edge" marker-end="url(#arrow)"/>
+<rect x="465.0" y="20.0" width="110" height="40" rx="7" class="node terminal"/>
+<text x="520" y="45" text-anchor="middle" class="label">START</text>
+<rect x="465.0" y="110.0" width="110" height="40" rx="7" class="node"/>
+<text x="520" y="135" text-anchor="middle" class="label">route</text>
+<rect x="165.0" y="210.0" width="110" height="40" rx="7" class="node"/>
+<text x="220" y="235" text-anchor="middle" class="label">fallback</text>
+<rect x="461.0" y="210.0" width="118" height="40" rx="7" class="node"/>
+<text x="520" y="235" text-anchor="middle" class="label">select_agent</text>
+<rect x="465.0" y="310.0" width="110" height="40" rx="7" class="node"/>
+<text x="520" y="335" text-anchor="middle" class="label">tool_policy</text>
+<rect x="121.0" y="410.0" width="198" height="40" rx="7" class="node"/>
+<text x="220" y="435" text-anchor="middle" class="label">tool_boundary_response</text>
+<rect x="441.0" y="410.0" width="158" height="40" rx="7" class="node"/>
+<text x="520" y="435" text-anchor="middle" class="label">prepare_retrieval</text>
+<rect x="465.0" y="510.0" width="110" height="40" rx="7" class="node"/>
+<text x="520" y="535" text-anchor="middle" class="label">retrieve</text>
+<rect x="133.0" y="610.0" width="174" height="40" rx="7" class="node"/>
+<text x="220" y="635" text-anchor="middle" class="label">no_evidence_refusal</text>
+<rect x="461.0" y="610.0" width="118" height="40" rx="7" class="node"/>
+<text x="520" y="635" text-anchor="middle" class="label">draft_answer</text>
+<rect x="445.0" y="710.0" width="150" height="40" rx="7" class="node"/>
+<text x="520" y="735" text-anchor="middle" class="label">grounding_verify</text>
+<rect x="141.0" y="800.0" width="158" height="40" rx="7" class="node"/>
+<text x="220" y="825" text-anchor="middle" class="label">grounding_refusal</text>
+<rect x="795.0" y="610.0" width="110" height="40" rx="7" class="node"/>
+<text x="850" y="635" text-anchor="middle" class="label">review</text>
+<rect x="795.0" y="720.0" width="110" height="40" rx="7" class="node"/>
+<text x="850" y="745" text-anchor="middle" class="label">finalize</text>
+<rect x="795.0" y="820.0" width="110" height="40" rx="7" class="node terminal"/>
+<text x="850" y="845" text-anchor="middle" class="label">END</text>
+</svg>

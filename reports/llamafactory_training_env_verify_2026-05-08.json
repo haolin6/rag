@@ -1,0 +1,55 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "PASS",
+  "python": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+  "python_exists": true,
+  "import_ok": true,
+  "pip_check_ok": true,
+  "cli_exists": true,
+  "source_cli_exists": true,
+  "cli_or_source_exists": true,
+  "cli_path": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\Scripts\\llamafactory-cli.exe",
+  "lmf_path": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\Scripts\\lmf.exe",
+  "source_cli_path": "C:\\Users\\haolin6\\Desktop\\new project\\repos\\LlamaFactory\\src\\llamafactory\\cli.py",
+  "missing_packages": [],
+  "training_boundary": "cpu_torch_import_only_training_smoke_not_verified",
+  "import_probe": {
+    "python_executable": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+    "python_version": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "package_versions": {
+      "torch": "2.11.0",
+      "transformers": "5.2.0",
+      "accelerate": "1.11.0",
+      "peft": "0.18.1",
+      "trl": "0.24.0",
+      "datasets": "4.0.0",
+      "llamafactory": "0.9.5.dev0"
+    },
+    "torch_version": "2.11.0+cpu",
+    "torch_cuda_available": false,
+    "torch_cuda_device_count": 0
+  },
+  "commands": {
+    "import_probe": {
+      "command": [
+        "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+        "-c",
+        "\nimport importlib.metadata as metadata\nimport json\nimport sys\n\nimport accelerate\nimport datasets\nimport peft\nimport torch\nimport transformers\nimport trl\nimport llamafactory\nimport llamafactory.cli\n\npackages = [\"torch\", \"transformers\", \"accelerate\", \"peft\", \"trl\", \"datasets\", \"llamafactory\"]\nversions = {}\nfor package in packages:\n    try:\n        versions[package] = metadata.version(package)\n    except metadata.PackageNotFoundError:\n        versions[package] = \"source_import\" if package == \"llamafactory\" else \"not_installed\"\n\npayload = {\n    \"python_executable\": sys.executable,\n    \"python_version\": sys.version,\n    \"package_versions\": versions,\n    \"torch_version\": torch.__version__,\n    \"torch_cuda_available\": torch.cuda.is_available(),\n    \"torch_cuda_device_count\": torch.cuda.device_count(),\n}\nprint(json.dumps(payload, ensure_ascii=False))\n"
+      ],
+      "returncode": 0,
+      "stdout": "{\"python_executable\": \"C:\\\\Users\\\\haolin6\\\\anaconda3\\\\envs\\\\llamafactory-train\\\\python.exe\", \"python_version\": \"3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:36:00) [MSC v.1944 64 bit (AMD64)]\", \"package_versions\": {\"torch\": \"2.11.0\", \"transformers\": \"5.2.0\", \"accelerate\": \"1.11.0\", \"peft\": \"0.18.1\", \"trl\": \"0.24.0\", \"datasets\": \"4.0.0\", \"llamafactory\": \"0.9.5.dev0\"}, \"torch_version\": \"2.11.0+cpu\", \"torch_cuda_available\": false, \"torch_cuda_device_count\": 0}\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "command": [
+        "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  }
+}

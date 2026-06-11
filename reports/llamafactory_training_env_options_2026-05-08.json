@@ -1,0 +1,189 @@
+{
+  "generated_date": "2026-05-08",
+  "llamafactory_python_spec": ">=3.11.0",
+  "interpreters": [
+    {
+      "path": "C:\\Users\\haolin6\\anaconda3\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\anaconda3\\python.exe",
+      "version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+      "version_short": "3.13.5",
+      "satisfies_llamafactory_python": true,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": false,
+        "accelerate": false,
+        "peft": false,
+        "trl": false
+      },
+      "all_training_packages_present": false,
+      "torch": {
+        "version": "2.9.1+cpu",
+        "cuda_available": false,
+        "cuda_version": null,
+        "device_count": 0,
+        "import_error": ""
+      }
+    },
+    {
+      "path": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+      "version": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:36:00) [MSC v.1944 64 bit (AMD64)]",
+      "version_short": "3.11.15",
+      "satisfies_llamafactory_python": true,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": true,
+        "accelerate": true,
+        "peft": true,
+        "trl": true
+      },
+      "all_training_packages_present": true,
+      "torch": {
+        "version": "2.11.0+cpu",
+        "cuda_available": false,
+        "cuda_version": null,
+        "device_count": 0,
+        "import_error": ""
+      }
+    },
+    {
+      "path": "C:\\Users\\haolin6\\anaconda3\\envs\\new_project\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\anaconda3\\envs\\new_project\\python.exe",
+      "version": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+      "version_short": "3.13.12",
+      "satisfies_llamafactory_python": true,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": true,
+        "accelerate": true,
+        "peft": true,
+        "trl": true
+      },
+      "all_training_packages_present": true,
+      "torch": {
+        "version": "2.10.0+cu130",
+        "cuda_available": true,
+        "cuda_version": "13.0",
+        "device_count": 1,
+        "import_error": ""
+      }
+    },
+    {
+      "path": "C:\\Users\\haolin6\\anaconda3\\envs\\minimind\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "C:\\Users\\haolin6\\anaconda3\\envs\\minimind\\lib\\site-packages\\torch\\cuda\\__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n",
+      "executable": "C:\\Users\\haolin6\\anaconda3\\envs\\minimind\\python.exe",
+      "version": "3.10.19 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 16:41:31) [MSC v.1929 64 bit (AMD64)]",
+      "version_short": "3.10.19",
+      "satisfies_llamafactory_python": false,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": true,
+        "accelerate": true,
+        "peft": true,
+        "trl": true
+      },
+      "all_training_packages_present": true,
+      "torch": {
+        "version": "2.10.0+cu130",
+        "cuda_available": true,
+        "cuda_version": "13.0",
+        "device_count": 1,
+        "import_error": ""
+      }
+    },
+    {
+      "path": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+      "version": "3.10.19 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 16:41:31) [MSC v.1929 64 bit (AMD64)]",
+      "version_short": "3.10.19",
+      "satisfies_llamafactory_python": false,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": true,
+        "accelerate": true,
+        "peft": true,
+        "trl": true
+      },
+      "all_training_packages_present": true,
+      "torch": {
+        "version": "2.10.0+cu130",
+        "cuda_available": true,
+        "cuda_version": "13.0",
+        "device_count": 1,
+        "import_error": ""
+      }
+    }
+  ],
+  "conda_checks": [
+    {
+      "command": [
+        "conda",
+        "--version"
+      ],
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.9790601000422612,
+      "stdout": "conda 25.5.1\n",
+      "stderr": "",
+      "error": ""
+    },
+    {
+      "command": [
+        "conda",
+        "env",
+        "list"
+      ],
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 1.480410100077279,
+      "stdout": "\n# conda environments:\n#\nbase                   C:\\Users\\haolin6\\anaconda3\nds_probe311            C:\\Users\\haolin6\\anaconda3\\envs\\ds_probe311\nllamafactory-train     C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\nminimind               C:\\Users\\haolin6\\anaconda3\\envs\\minimind\nnew_project            C:\\Users\\haolin6\\anaconda3\\envs\\new_project\nrl                     C:\\Users\\haolin6\\anaconda3\\envs\\rl\ntorch_env              C:\\Users\\haolin6\\anaconda3\\envs\\torch_env\n\n",
+      "stderr": "",
+      "error": ""
+    },
+    {
+      "command": [
+        "conda",
+        "--no-plugins",
+        "env",
+        "list"
+      ],
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 1.4485353999771178,
+      "stdout": "\n# conda environments:\n#\nbase                   C:\\Users\\haolin6\\anaconda3\nds_probe311            C:\\Users\\haolin6\\anaconda3\\envs\\ds_probe311\nllamafactory-train     C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\nminimind               C:\\Users\\haolin6\\anaconda3\\envs\\minimind\nnew_project            C:\\Users\\haolin6\\anaconda3\\envs\\new_project\nrl                     C:\\Users\\haolin6\\anaconda3\\envs\\rl\ntorch_env              C:\\Users\\haolin6\\anaconda3\\envs\\torch_env\n\n",
+      "stderr": "",
+      "error": ""
+    }
+  ],
+  "recommendation": "dedicated_env_import_ready_but_cpu_only_use_historical_gpu_for_current_smoke",
+  "decision": {
+    "should_pollute_base_env": false,
+    "should_install_in_current_py310_full_ml_venv": false,
+    "preferred_next_env": "Dedicated llamafactory-train env for reproducibility; historical new_project env only for current GPU smoke evidence.",
+    "reason": "Dedicated llamafactory-train now exists and passes package/import checks, but its torch build is CPU-only. Historical new_project has CUDA torch and remains valid for historical smoke evidence, not for clean-room CUDA reproduction."
+  }
+}

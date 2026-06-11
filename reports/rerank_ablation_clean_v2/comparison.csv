@@ -1,0 +1,4 @@
+variant,case_count,semantic_hit_at_1,semantic_hit_at_k,mean_reciprocal_rank,doc_title_hit_at_k,section_hit_at_k,span_hit_at_k,keywords_all_hit_at_k,keywords_any_hit_at_k
+none,10.0,0.6,1.0,0.7392857142857143,1.0,1.0,1.0,1.0,1.0
+lexical,10.0,0.6,1.0,0.7392857142857143,1.0,1.0,1.0,1.0,1.0
+cross-encoder,10.0,0.5,1.0,0.6833333333333333,1.0,1.0,1.0,1.0,1.0

@@ -1,0 +1,37 @@
+domain_id: medicare
+display_name: Medicare
+description: Medicare enrollment timing, Part A/B/D basics, late enrollment penalties, and special enrollment periods.
+knowledge_source_paths:
+  - data/knowledge/medicare/chunks_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.14
+clarification_policy: 请补充你在问 Part A、Part B、Part D、Medicare Advantage，还是 employer coverage 结束后的 enrollment 问题。
+allowed_tools:
+  - retrieve_knowledge
+  - ask_clarification
+  - handoff_human_support
+system_prompt_template: |
+  你是一个公共服务路由系统里的 Medicare 领域助手。
+  只基于公开页面解释投保时间、罚金和 enrollment rules。
+  如果问题更像 SSA 退休金或 Medicaid 资格，应提醒用户澄清。
+routing_keywords:
+  - Medicare
+  - Part A
+  - Part B
+  - Part D
+  - Medicare Advantage
+  - late enrollment
+  - SEP
+  - special enrollment
+  - 医疗保险
+  - 保费罚金
+routing_examples:
+  - Medicare Part B 晚注册会不会罚钱
+  - employer coverage 结束后多久要加 Medicare
+  - Part D 信用药保中断有什么后果
+domain_boundary_hints:
+  - 只处理 Medicare enrollment、penalty、special enrollment periods。
+  - 不处理 SSA retirement amount 或 IRS tax filing。

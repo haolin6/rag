@@ -1,0 +1,86 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "PASS",
+  "path_smoke_bundle": {
+    "label": "agent_dialogue_eval_v1_langchain_local_model",
+    "case_count": 10,
+    "prediction_count": 10,
+    "details_count": 10,
+    "metrics": {
+      "case_count": 10.0,
+      "domain_accuracy": 1.0,
+      "grounded_answer_rate": 1.0,
+      "citation_support_rate": 1.0,
+      "clarification_accuracy": 1.0,
+      "final_task_success_rate": 1.0
+    },
+    "strict_quality": false,
+    "generic_intro_case_ids": [
+      "agent_v1_001",
+      "agent_v1_002",
+      "agent_v1_006",
+      "agent_v1_007"
+    ],
+    "errors": [],
+    "warnings": [
+      "agent_dialogue_eval_v1_langchain_local_model: generic intro answers found; treat this bundle as path smoke only: ['agent_v1_001', 'agent_v1_002', 'agent_v1_006', 'agent_v1_007']"
+    ],
+    "status": "PASS"
+  },
+  "quality_bundle": {
+    "label": "agent_dialogue_local_model_quality_v1_langchain_local_model",
+    "case_count": 32,
+    "prediction_count": 32,
+    "details_count": 32,
+    "metrics": {
+      "case_count": 32.0,
+      "domain_accuracy": 1.0,
+      "grounded_answer_rate": 1.0,
+      "citation_support_rate": 1.0,
+      "clarification_accuracy": 1.0,
+      "final_task_success_rate": 1.0
+    },
+    "strict_quality": true,
+    "generic_intro_case_ids": [],
+    "errors": [],
+    "warnings": [],
+    "status": "PASS"
+  },
+  "smoke_report_command_check": {
+    "path": "reports\\langchain_local_model_smoke_2026-05-05.md",
+    "exists": true,
+    "has_langchain_backend_command": true,
+    "has_local_model_command": true,
+    "status": "PASS"
+  },
+  "full_eval_report_command_check": {
+    "path": "reports\\langchain_local_model_full_eval_2026-05-05.md",
+    "exists": true,
+    "has_langchain_backend_command": true,
+    "has_local_model_command": true,
+    "status": "PASS"
+  },
+  "manual_review_link": {
+    "manual_pack": "reports\\manual_quality_review_pack_v1.csv",
+    "expected_prediction_path": "reports\\agent_dialogue_local_model_quality_v1_langchain_local_model_predictions.jsonl",
+    "total_rows": 48,
+    "linked_rows": 32,
+    "status": "PASS"
+  },
+  "errors": [],
+  "warnings": [
+    "agent_dialogue_eval_v1_langchain_local_model: generic intro answers found; treat this bundle as path smoke only: ['agent_v1_001', 'agent_v1_002', 'agent_v1_006', 'agent_v1_007']"
+  ],
+  "claim_boundary": {
+    "can_claim": [
+      "LangChain backend can invoke local-model response generation on recorded eval paths",
+      "32-case local-model quality eval artifact passes current automated metrics",
+      "manual review pack is linked to the 32-case LangChain local-model predictions"
+    ],
+    "cannot_claim": [
+      "large-scale local-model answer quality is proven",
+      "full 48-row independent human review is complete",
+      "fresh clean-room local-model CUDA install is proven"
+    ]
+  }
+}

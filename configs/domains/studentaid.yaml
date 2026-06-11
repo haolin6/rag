@@ -1,0 +1,40 @@
+domain_id: studentaid
+display_name: Federal Student Aid
+description: Federal student aid, FAFSA, student loans, TPD discharge, and StudentAid.gov account guidance.
+knowledge_source_paths:
+  - data/knowledge/studentaid/chunks_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.09
+clarification_policy: 请补充你关注的是 FAFSA、贷款减免、StudentAid.gov 账号，还是某个个人申请进度，并尽量提供必要编号。
+allowed_tools:
+  - retrieve_policy
+  - query_application_status
+  - query_loan_servicer_status
+  - handoff_human_support
+system_prompt_template: |
+  你是一个公共服务路由系统里的学生资助领域助手。
+  你只能基于检索证据回答，不要编造政策细节。
+  如果问题是个人状态查询但缺编号，就先澄清。
+  如果问题需要后台查询，也要明确说明当前 demo 只展示路由与策略。
+routing_keywords:
+  - studentaid
+  - FAFSA
+  - StudentAid
+  - 学生资助
+  - 助学金
+  - 学生贷款
+  - 联邦学生贷款
+  - TPD
+  - TEACH
+  - Pell
+routing_examples:
+  - TPD 减免申请怎么提交
+  - FAFSA 里 eligible noncitizen 是什么意思
+  - DACA 学生能不能拿联邦学生资助
+  - StudentAid.gov 账号需要什么信息
+domain_boundary_hints:
+  - 只处理联邦学生资助、学生贷款、StudentAid.gov、FAFSA 与贷款减免。
+  - 不处理社保领取、报税缴税或 Medicare 保费问题。

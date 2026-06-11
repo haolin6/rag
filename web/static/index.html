@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public Service Routed Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>Public Service Routed Agent</h1>
+            <p>Router · RAG · Review Loop</p>
+          </div>
+          <div class="status-pill" id="healthState">ready</div>
+        </header>
+
+        <section class="query-band">
+          <label for="queryInput">Query</label>
+          <textarea id="queryInput" rows="4">Medicare Part B late enrollment penalty 晚注册会不会有罚金？</textarea>
+          <div class="toolbar">
+            <button id="runButton" class="primary-button" type="button" aria-label="Run query">
+              <span class="button-icon">↵</span>
+              <span>Run</span>
+            </button>
+            <label class="toggle-row">
+              <input id="reviewToggle" type="checkbox" checked />
+              <span>Review loop</span>
+            </label>
+            <label class="toggle-row">
+              <input id="debugToggle" type="checkbox" />
+              <span>Debug</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="answer-band" aria-live="polite">
+          <div class="section-heading">
+            <h2>Final Answer</h2>
+            <span id="verdictBadge" class="badge">pending</span>
+          </div>
+          <div id="answerOutput" class="answer-text">Run a query to inspect the routed answer and reviewer verdict.</div>
+        </section>
+
+        <section class="citations-band">
+          <div class="section-heading">
+            <h2>Citations</h2>
+            <span id="citationCount" class="badge muted">0</span>
+          </div>
+          <div id="citationsOutput" class="citation-list"></div>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <section class="control-panel">
+          <h2>Runtime</h2>
+          <label>
+            Embedding
+            <select id="embeddingBackend">
+              <option value="hybrid" selected>hybrid</option>
+              <option value="tfidf">tfidf</option>
+              <option value="auto">auto</option>
+              <option value="sentence-transformers">sentence-transformers</option>
+            </select>
+          </label>
+          <label>
+            Agent
+            <select id="agentBackend">
+              <option value="native">native</option>
+              <option value="langchain">langchain</option>
+            </select>
+          </label>
+          <label>
+            Response
+            <select id="responseMode">
+              <option value="template">template</option>
+              <option value="local-model">local-model</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="trace-panel">
+          <h2>Router</h2>
+          <pre id="routerOutput">{}</pre>
+        </section>
+
+        <section class="trace-panel">
+          <h2>Review Trace</h2>
+          <div id="reviewTrace" class="review-list"></div>
+        </section>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

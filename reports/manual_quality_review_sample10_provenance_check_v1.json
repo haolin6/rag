@@ -1,0 +1,12 @@
+{
+  "input_csv": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+  "validation_json": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_validation_v1.json",
+  "summary_json": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_summary_v1.json",
+  "expected_provenance": "assistant_assisted_source_check_2026-05-08",
+  "total_rows": 10,
+  "reviewed_rows": 10,
+  "rows_with_provenance": 10,
+  "rows_with_expected_provenance": 10,
+  "errors": [],
+  "status": "PASS"
+}

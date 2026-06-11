@@ -1,0 +1,19 @@
+# Snapshot manifest for the historical GPU environment used by SFT/DPO smoke.
+# This is evidence for the local `new_project` environment that already ran
+# GPU smoke, not a clean-room reproduction target.
+name: new_project
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - torch==2.10.0+cu130
+      - transformers==4.57.1
+      - datasets==4.0.0
+      - accelerate==1.11.0
+      - peft==0.18.1
+      - trl==0.24.0
+      - -e ./repos/LlamaFactory

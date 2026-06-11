@@ -1,0 +1,31 @@
+{
+  "input_csv": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_pack_v1.csv",
+  "rows": 48,
+  "source_case_files": [
+    "data\\eval\\agent_dialogue_boundary_paraphrase_v1.jsonl",
+    "data\\eval\\agent_dialogue_local_model_quality_v1.jsonl"
+  ],
+  "source_prediction_files": [
+    "reports\\agent_dialogue_boundary_paraphrase_v1_predictions.jsonl",
+    "reports\\agent_dialogue_local_model_quality_v1_langchain_local_model_predictions.jsonl"
+  ],
+  "checked_columns": [
+    "query",
+    "expected_domain",
+    "expected_need_clarification",
+    "expected_final_task_success",
+    "expected_source_substrings",
+    "predicted_domain",
+    "predicted_confidence",
+    "predicted_needs_clarification",
+    "predicted_final_task_success",
+    "used_tool",
+    "citation_count",
+    "citations",
+    "answer"
+  ],
+  "mismatch_count": 0,
+  "mismatches": [],
+  "errors": [],
+  "status": "PASS"
+}

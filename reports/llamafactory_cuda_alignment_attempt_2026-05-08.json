@@ -1,0 +1,80 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "TIMEOUT_NO_ALIGNMENT",
+  "attempt_status": "timeout",
+  "elapsed_seconds": 3604.0,
+  "residual_process_action": "stopped_residual_llamafactory_train_python_processes",
+  "python": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+  "plan": "reports\\llamafactory_cuda_alignment_plan_2026-05-08.json",
+  "alignment_report": "reports\\llamafactory_env_manifest_alignment_2026-05-08.json",
+  "readiness_report": "reports\\llamafactory_training_cuda_readiness_2026-05-08.json",
+  "planned_install_command": [
+    "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "--upgrade",
+    "--force-reinstall",
+    "--index-url",
+    "https://download.pytorch.org/whl/cu130",
+    "--no-deps",
+    "--retries",
+    "10",
+    "--timeout",
+    "120",
+    "--progress-bar",
+    "off",
+    "torch==2.11.0+cu130",
+    "torchvision==0.26.0+cu130",
+    "torchaudio==2.11.0+cu130"
+  ],
+  "planned_cuda_packages": [
+    "torch==2.11.0+cu130",
+    "torchvision==0.26.0+cu130",
+    "torchaudio==2.11.0+cu130"
+  ],
+  "post_attempt_torch": {
+    "torch": "2.11.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "device_count": 0
+  },
+  "post_attempt_pip_check_ok": true,
+  "post_attempt_alignment_status": "known_cuda_torch_mismatch",
+  "post_attempt_readiness_status": "gpu_visible_but_torch_cpu_only",
+  "commands": {
+    "torch_probe": {
+      "command": [
+        "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+        "-c",
+        "import torch, json; print(json.dumps({'torch': torch.__version__, 'cuda_available': torch.cuda.is_available(), 'cuda_version': torch.version.cuda, 'device_count': torch.cuda.device_count()}))"
+      ],
+      "returncode": 0,
+      "stdout": "{\"torch\": \"2.11.0+cpu\", \"cuda_available\": false, \"cuda_version\": null, \"device_count\": 0}\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "command": [
+        "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  },
+  "claim_boundary": {
+    "can_claim": [
+      "A dedicated CUDA alignment attempt was made and timed out.",
+      "The dedicated env remains importable and pip check still passes after cleanup.",
+      "The dedicated env is still not CUDA-ready unless post_attempt_torch.cuda_available is true."
+    ],
+    "cannot_claim": [
+      "The dedicated CUDA alignment completed.",
+      "The dedicated env can run GPU training smoke.",
+      "The historical GPU env proves this dedicated env is CUDA-ready."
+    ]
+  }
+}

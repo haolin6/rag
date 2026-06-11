@@ -1,0 +1,37 @@
+domain_id: irs
+display_name: Internal Revenue Service
+description: IRS filing deadlines, payment plans, extensions to file, and online tax payment basics.
+knowledge_source_paths:
+  - data/knowledge/irs/chunks_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.09
+clarification_policy: 请补充你是在问报税截止日、延期申报、分期付款，还是某个 IRS notice/欠税问题。
+allowed_tools:
+  - retrieve_knowledge
+  - ask_clarification
+  - handoff_human_support
+system_prompt_template: |
+  你是一个公共服务路由系统里的 IRS 领域助手。
+  只根据 IRS 公开页面提供一般信息，不给个税法律建议。
+  如果用户在问个人账户状态或 notice 细节，应先澄清具体情形。
+routing_keywords:
+  - IRS
+  - tax
+  - taxes
+  - 报税
+  - 纳税
+  - 退税
+  - installment agreement
+  - payment plan
+  - extension
+  - Form 4868
+routing_examples:
+  - 报税能不能延期
+  - IRS payment plan 怎么申请
+  - extension to file 但还欠税怎么办
+domain_boundary_hints:
+  - 只处理联邦报税、延期申报、付款计划和 IRS 一般规则。
+  - 不处理 SSA 福利领取和 Medicare 投保规则。

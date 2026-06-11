@@ -1,0 +1,7 @@
+metric,value
+case_count,8.0000
+domain_accuracy,0.8750
+grounded_answer_rate,0.8750
+citation_support_rate,0.8750
+clarification_accuracy,0.8750
+final_task_success_rate,0.8750

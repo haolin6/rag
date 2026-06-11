@@ -1,0 +1,103 @@
+{
+  "doc2dial_studentaid_messages_zh": {
+    "file_name": "../processed/sft/sft_grounded_doc2dial_studentaid_messages.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  },
+  "doc2dial_studentaid_messages_zh_with_negatives_v1": {
+    "file_name": "../processed/sft/sft_grounded_doc2dial_studentaid_messages_with_negatives_v1.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  },
+  "doc2dial_studentaid_messages_zh_with_negatives_and_boosters_v1": {
+    "file_name": "../processed/sft/sft_grounded_doc2dial_studentaid_messages_with_negatives_and_boosters_v1.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  },
+  "doc2dial_studentaid_messages_zh_with_negatives_and_boosters_round4_v1": {
+    "file_name": "../processed/sft/sft_grounded_doc2dial_studentaid_messages_with_negatives_and_boosters_round4_v1.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  },
+  "preference_studentaid_v2_dpo_openai": {
+    "file_name": "../preference/preference_data_v2_dpo_openai.jsonl",
+    "ranking": true,
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  },
+  "tool_decision_train_v1_router_messages": {
+    "file_name": "../processed/sft/tool_decision_train_v1_router_messages.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  },
+  "tool_decision_train_v2_router_messages": {
+    "file_name": "../processed/sft/tool_decision_train_v2_router_messages.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system"
+    }
+  }
+}

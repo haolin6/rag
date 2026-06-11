@@ -1,0 +1,6 @@
+metric,value
+case_count,12.0000
+domain_accuracy,1.0000
+top2_recall,1.0000
+low_confidence_abstain_rate,1.0000
+cross_domain_misroute_rate,0.0000

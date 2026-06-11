@@ -1,0 +1,88 @@
+# Python bytecode and tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and build outputs
+.venv*/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# Local runtime state
+.cache/
+.logs/
+.tmp/
+tmp/
+*.log
+.tmp_py_write_test.txt
+
+# Secrets and machine-local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local model weights, checkpoints, and training artifacts
+models/
+saves/
+checkpoints/
+outputs/
+runs/
+wandb/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.gguf
+
+# External cloned repositories. Recreate these from upstream when needed.
+repos/
+
+# Local Codex workflow helpers, not project runtime code.
+skills/
+
+# Downloaded/cached datasets. Keep curated eval and knowledge files in data/.
+data/raw/
+data/**/hf_cache/
+
+# Heavy generated experiment traces. Keep summary CSV/MD/JSON reports.
+reports/experiments/
+reports/runtime_logs/
+reports/**/*.jsonl
+reports/interview/
+
+# Personal or presentation-only local artifacts
+resume_render_*/
+简历归档/
+刘浩霖-实习简历-可立即到岗.pdf
+blog_agentmockinterview_20260512.html
+blog_agentmockinterview_20260512_extracted.txt
+reports/agentmockinterview_*
+reports/2026-04-12_项目复盘与面试准备.md
+/dataset问题排查.txt
+/sft和rl.txt
+/下载指引.txt
+/应用开发面试.txt
+/知识库样本.txt
+/简历模板以及十天规划.txt
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,134 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "PASS",
+  "alignment_status": "known_cuda_torch_mismatch",
+  "manifest": "environment-llamafactory-train.yml",
+  "python": "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+  "python_exists": true,
+  "expected_pins": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "transformers": "5.2.0",
+    "datasets": "4.0.0",
+    "accelerate": "1.11.0",
+    "peft": "0.18.1",
+    "trl": "0.24.0"
+  },
+  "comparisons": [
+    {
+      "package": "torch",
+      "expected": "2.11.0+cu130",
+      "actual_metadata": "2.11.0",
+      "actual_runtime": "2.11.0+cpu",
+      "matched": false
+    },
+    {
+      "package": "torchvision",
+      "expected": "0.26.0+cu130",
+      "actual_metadata": "0.26.0",
+      "actual_runtime": "0.26.0",
+      "matched": false
+    },
+    {
+      "package": "torchaudio",
+      "expected": "2.11.0+cu130",
+      "actual_metadata": "2.11.0",
+      "actual_runtime": "2.11.0",
+      "matched": false
+    },
+    {
+      "package": "transformers",
+      "expected": "5.2.0",
+      "actual_metadata": "5.2.0",
+      "actual_runtime": "5.2.0",
+      "matched": true
+    },
+    {
+      "package": "datasets",
+      "expected": "4.0.0",
+      "actual_metadata": "4.0.0",
+      "actual_runtime": "4.0.0",
+      "matched": true
+    },
+    {
+      "package": "accelerate",
+      "expected": "1.11.0",
+      "actual_metadata": "1.11.0",
+      "actual_runtime": "1.11.0",
+      "matched": true
+    },
+    {
+      "package": "peft",
+      "expected": "0.18.1",
+      "actual_metadata": "0.18.1",
+      "actual_runtime": "0.18.1",
+      "matched": true
+    },
+    {
+      "package": "trl",
+      "expected": "0.24.0",
+      "actual_metadata": "0.24.0",
+      "actual_runtime": "0.24.0",
+      "matched": true
+    }
+  ],
+  "known_mismatches": [
+    {
+      "package": "torch",
+      "expected": "2.11.0+cu130",
+      "actual_metadata": "2.11.0",
+      "actual_runtime": "2.11.0+cpu",
+      "matched": false
+    },
+    {
+      "package": "torchvision",
+      "expected": "0.26.0+cu130",
+      "actual_metadata": "0.26.0",
+      "actual_runtime": "0.26.0",
+      "matched": false
+    },
+    {
+      "package": "torchaudio",
+      "expected": "2.11.0+cu130",
+      "actual_metadata": "2.11.0",
+      "actual_runtime": "2.11.0",
+      "matched": false
+    }
+  ],
+  "unexpected_mismatches": [],
+  "torch_runtime": {
+    "version": "2.11.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "device_count": 0
+  },
+  "errors": [],
+  "warnings": [
+    "Manifest declares CUDA PyTorch packages, but the selected env currently does not match those CUDA pins.",
+    "Do not claim dedicated CUDA readiness until torch.cuda.is_available() is true."
+  ],
+  "commands": {
+    "installed_probe": {
+      "command": [
+        "C:\\Users\\haolin6\\anaconda3\\envs\\llamafactory-train\\python.exe",
+        "-c",
+        "\nimport importlib.metadata as metadata\nimport json\nimport sys\n\npackages = ['accelerate', 'datasets', 'peft', 'torch', 'torchaudio', 'torchvision', 'transformers', 'trl']\nversions = {}\nfor package in packages:\n    try:\n        versions[package] = metadata.version(package)\n    except metadata.PackageNotFoundError:\n        versions[package] = None\n\ntorch_runtime = {}\ntry:\n    import torch\n    torch_runtime = {\n        \"version\": torch.__version__,\n        \"cuda_available\": torch.cuda.is_available(),\n        \"cuda_version\": torch.version.cuda,\n        \"device_count\": torch.cuda.device_count(),\n    }\nexcept Exception as exc:\n    torch_runtime = {\n        \"version\": None,\n        \"cuda_available\": None,\n        \"cuda_version\": None,\n        \"device_count\": None,\n        \"import_error\": type(exc).__name__ + \": \" + str(exc),\n    }\n\npayload = {\n    \"python_executable\": sys.executable,\n    \"python_version\": sys.version,\n    \"metadata_versions\": versions,\n    \"torch_runtime\": torch_runtime,\n}\nprint(json.dumps(payload, ensure_ascii=False))\n"
+      ],
+      "returncode": 0,
+      "stdout": "{\"python_executable\": \"C:\\\\Users\\\\haolin6\\\\anaconda3\\\\envs\\\\llamafactory-train\\\\python.exe\", \"python_version\": \"3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:36:00) [MSC v.1944 64 bit (AMD64)]\", \"metadata_versions\": {\"accelerate\": \"1.11.0\", \"datasets\": \"4.0.0\", \"peft\": \"0.18.1\", \"torch\": \"2.11.0\", \"torchaudio\": \"2.11.0\", \"torchvision\": \"0.26.0\", \"transformers\": \"5.2.0\", \"trl\": \"0.24.0\"}, \"torch_runtime\": {\"version\": \"2.11.0+cpu\", \"cuda_available\": false, \"cuda_version\": null, \"device_count\": 0}}\n",
+      "stderr": ""
+    }
+  },
+  "claim_boundary": {
+    "can_claim": [
+      "The dedicated env is compared against the declared training manifest pins.",
+      "Known CUDA torch mismatch is explicitly detected instead of hidden."
+    ],
+    "cannot_claim": [
+      "Manifest pins alone prove the existing environment is CUDA-ready.",
+      "A CPU torch build satisfies the CUDA torch target.",
+      "Dedicated clean-room SFT/DPO smoke has run from this check."
+    ]
+  }
+}

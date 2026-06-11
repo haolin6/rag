@@ -1,0 +1,40 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "PASS",
+  "reproducibility_level": "claim_safe_with_dedicated_cuda_boundary",
+  "inputs": {
+    "full_ml_preflight": "reports\\project_verification_full_ml_preflight_2026-05-08.json",
+    "environment_manifest": "reports\\environment_manifest_consistency_2026-05-08.json",
+    "dedicated_alignment": "reports\\llamafactory_env_manifest_alignment_2026-05-08.json",
+    "historical_alignment": "reports\\llamafactory_historical_gpu_env_manifest_alignment_2026-05-08.json",
+    "cuda_attempt": "reports\\llamafactory_cuda_alignment_attempt_2026-05-08.json",
+    "gpu_smoke_evidence": "reports\\llamafactory_gpu_smoke_evidence_check_2026-05-08.json"
+  },
+  "checks": {
+    "full_ml_preflight_status": "PASS",
+    "environment_manifest_status": "PASS",
+    "boundary_separated": true,
+    "dedicated_alignment_status": "known_cuda_torch_mismatch",
+    "dedicated_cuda_available": false,
+    "cuda_alignment_attempt_status": "TIMEOUT_NO_ALIGNMENT",
+    "historical_alignment_status": "aligned_cuda_target",
+    "historical_cuda_available": true,
+    "gpu_smoke_evidence_status": "PASS"
+  },
+  "errors": [],
+  "warnings": [
+    "Dedicated clean-room CUDA is not complete; use historical GPU smoke evidence for training claims."
+  ],
+  "claim_boundary": {
+    "can_claim": [
+      "Runtime, full-ML, dedicated training, and historical GPU environment tracks are separated.",
+      "Historical GPU environment is aligned with its CUDA manifest and supports the recorded SFT/DPO smoke evidence.",
+      "Dedicated llamafactory-train CUDA mismatch is explicitly detected and bounded."
+    ],
+    "cannot_claim": [
+      "Dedicated llamafactory-train clean-room CUDA reproduction is complete.",
+      "Cross-machine CUDA reproduction is proven.",
+      "Historical GPU smoke evidence proves the dedicated env is CUDA-ready."
+    ]
+  }
+}

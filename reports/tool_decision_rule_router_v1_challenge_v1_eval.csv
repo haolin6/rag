@@ -1,0 +1,11 @@
+metric,value
+case_count,24.0000
+tool_decision_accuracy,0.6250
+tool_selection_accuracy,0.5333
+clarification_accuracy,0.7083
+action_accuracy,0.3333
+need_tool_precision,0.6250
+need_tool_recall,1.0000
+unnecessary_tool_call_rate,1.0000
+missed_tool_call_rate,0.0000
+wrong_tool_rate,0.4667

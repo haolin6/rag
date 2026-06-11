@@ -1,0 +1,33 @@
+{
+  "checkpoint_name": "round4_sft_plus_dpo_prompt_router",
+  "capability_metrics": {
+    "instruction_following_accuracy": null,
+    "grounded_correct_rate": null,
+    "unsupported_claim_rate": null,
+    "completion_rate": null,
+    "clarification_appropriateness": null
+  },
+  "preference_metrics": {
+    "pairwise_win_rate_vs_prev": null,
+    "judge_mean_score": null,
+    "length_controlled_win_rate": null,
+    "human_agreement_with_judge": null
+  },
+  "policy_metrics": {
+    "tool_decision_accuracy": 0.9167,
+    "tool_selection_accuracy": 0.875,
+    "clarification_accuracy": 0.8333,
+    "action_accuracy": 0.8333,
+    "unnecessary_tool_call_rate": 0.25,
+    "wrong_tool_rate": 0.125,
+    "reference_rule_router_action_accuracy": 1.0
+  },
+  "stability_metrics": {
+    "best_of_8_good_rate": null,
+    "best_of_8_vs_greedy_gain": null,
+    "paraphrase_consistency": null,
+    "multi_run_variance": null,
+    "recent_two_round_sft_delta_max": null
+  },
+  "promotion_decision": "start_tool_training"
+}

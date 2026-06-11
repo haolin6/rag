@@ -1,0 +1,474 @@
+{
+  "generated_date": "2026-05-06",
+  "python": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+  "overall_status": "passed",
+  "artifact_checks": [
+    {
+      "path": "requirements-runtime.txt",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "requirements.txt",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "environment-llamafactory-train.yml",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/environment_reproducibility.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/project_handbook.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/verification_matrix.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/interview_gap_backlog.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/unified_architecture.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/manual_quality_review_protocol.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/manual_quality_review_handoff.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/manual_quality_review_sample10_quickstart.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "docs/llamafactory_training_smoke_plan.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "src/eval/manual_review_cli.py",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "scripts/run_doc2dial_smoke_sft.ps1",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "scripts/run_preference_dpo_smoke.ps1",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/interview/5分钟现场演示脚本.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/interview/english_resume_and_pitch.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/interview/claim_boundary_cheat_sheet.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_pack_v1.csv",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_summary_v1.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_sample10_v1.csv",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_sample10_form_v1.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_sample10_validation_v1.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_sample10_validation_v1.json",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/manual_quality_review_sample10_summary_v1.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/interview_demo_runner_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_cleanroom_preflight_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_training_env_options_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_training_env_manifest_check_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_training_env_verify_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_training_env_verify_2026-05-06.json",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_training_cuda_readiness_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_training_cuda_readiness_2026-05-06.json",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_gpu_smoke_2026-05-06.md",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "reports/llamafactory_gpu_smoke_2026-05-06.json",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "repos/LlamaFactory/pyproject.toml",
+      "exists": true,
+      "type": "file"
+    },
+    {
+      "path": "repos/tau2-bench",
+      "exists": true,
+      "type": "directory"
+    }
+  ],
+  "steps": [
+    {
+      "name": "compile_sources",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "src",
+        "scripts"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.08026710001286119,
+      "stdout": "Listing 'src'...\nListing 'src\\\\agents'...\nListing 'src\\\\analysis'...\nListing 'src\\\\eval'...\nListing 'src\\\\inference'...\nListing 'src\\\\rag'...\nListing 'src\\\\runtime'...\nListing 'src\\\\tools'...\nListing 'src\\\\training'...\nListing 'scripts'...\n",
+      "stderr": ""
+    },
+    {
+      "name": "full_ml_preflight",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/verify_full_ml_env.py",
+        "--workspace",
+        ".",
+        "--requirements",
+        "requirements.txt",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\project_verification_full_ml_preflight_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\project_verification_full_ml_preflight_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.01507429999765,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "llamafactory_cleanroom_preflight",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/assess_llamafactory_cleanroom.py",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_cleanroom_preflight_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_cleanroom_preflight_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.24636269989423454,
+      "stdout": "readiness: structural_assets_ready_but_environment_spec_mismatch\nend_to_end_training_status: not_run_heavy_boundary\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_cleanroom_preflight_2026-05-06.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_cleanroom_preflight_2026-05-06.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "llamafactory_training_env_options",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/assess_training_env_options.py",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_options_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_options_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.1598002000246197,
+      "stdout": "recommendation: create_dedicated_py311_or_py312_training_env\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_options_2026-05-06.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_options_2026-05-06.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "llamafactory_training_env_manifest_check",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/validate_training_env_manifest.py",
+        "--manifest",
+        "environment-llamafactory-train.yml",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_manifest_check_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_manifest_check_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.07841419999022037,
+      "stdout": "status: manifest_shape_passed\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_manifest_check_2026-05-06.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_manifest_check_2026-05-06.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "parse_llamafactory_smoke_scripts",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "$null = [scriptblock]::Create((Get-Content -Raw -Encoding UTF8 'scripts\\run_doc2dial_smoke_sft.ps1')); $null = [scriptblock]::Create((Get-Content -Raw -Encoding UTF8 'scripts\\run_preference_dpo_smoke.ps1')); 'POWERSHELL_SMOKE_SCRIPTS_PARSE_OK'"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.35410759993828833,
+      "stdout": "POWERSHELL_SMOKE_SCRIPTS_PARSE_OK\n",
+      "stderr": ""
+    },
+    {
+      "name": "llamafactory_training_env_verify",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/verify_llamafactory_training_env.py",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_verify_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_verify_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.5528578000376,
+      "stdout": "status: PASS\nimport_ok: True\npip_check_ok: True\ntraining_boundary: cuda_available_not_training_run\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_verify_2026-05-06.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_env_verify_2026-05-06.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "llamafactory_training_cuda_readiness",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/assess_training_cuda_readiness.py",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_cuda_readiness_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_cuda_readiness_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.9327356000430882,
+      "stdout": "status: cuda_ready_for_smoke\nrecommendation: Run the smallest SFT smoke before any DPO smoke.\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_cuda_readiness_2026-05-06.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_training_cuda_readiness_2026-05-06.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "interview_demo_runner",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "scripts/run_interview_demo.py",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_runner_2026-05-06.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_runner_2026-05-06.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 20.569559499970637,
+      "stdout": "running single_domain_medicare_chat...\nrunning cross_domain_fallback_chat...\nrunning domain_router_eval...\nrunning paraphrase_boundary_eval...\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_runner_2026-05-06.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_runner_2026-05-06.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_review_summary",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.eval.summarize_manual_review",
+        "--input-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_pack_v1.csv",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_summary_v1.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_summary_v1.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06993150000926107,
+      "stdout": "status: no_completed_human_labels\nfully_scored_rows: 0\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_summary_v1.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_summary_v1.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_review_sample10",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.eval.build_manual_review_subset",
+        "--input-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_pack_v1.csv",
+        "--output-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.md",
+        "--max-rows",
+        "10"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.065716200042516,
+      "stdout": "selected_rows: 10\nwrote csv to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv\nwrote report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_review_sample10_cli_list",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.eval.manual_review_cli",
+        "--input-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+        "--list"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0629037000471726,
+      "stdout": "case_id,status,expected_domain,predicted_domain,expected_clarification,predicted_clarification\nlocal_quality_v1_001,not_filled,studentaid,studentaid,False,False\nlocal_quality_v1_003,not_filled,studentaid,studentaid,True,True\nlocal_quality_v1_004,not_filled,ssa,ssa,False,False\nlocal_quality_v1_006,not_filled,irs,irs,False,False\nlocal_quality_v1_008,not_filled,medicare,medicare,False,False\nboundary_para_v1_001,not_filled,fallback,fallback,True,True\nboundary_para_v1_003,not_filled,fallback,fallback,True,True\nboundary_para_v1_011,not_filled,fallback,fallback,True,True\nboundary_para_v1_014,not_filled,fallback,fallback,True,True\nboundary_para_v1_012,not_filled,medicare,medicare,False,False\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_review_sample10_summary",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.eval.summarize_manual_review",
+        "--input-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_summary_v1.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_summary_v1.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06973370001651347,
+      "stdout": "status: no_completed_human_labels\nfully_scored_rows: 0\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_summary_v1.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_summary_v1.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_review_sample10_validation",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.eval.validate_manual_review",
+        "--input-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_validation_v1.md",
+        "--json-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_validation_v1.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06684490002226084,
+      "stdout": "status: incomplete_no_review_values\nfully_valid_rows: 0\nrows_with_invalid_values: 0\nwrote markdown report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_validation_v1.md\nwrote json report to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_validation_v1.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_review_sample10_form",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.eval.build_manual_review_form",
+        "--input-csv",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_v1.csv",
+        "--report-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_form_v1.md"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06387299997732043,
+      "stdout": "cases: 10\nwrote review form to C:\\Users\\haolin6\\Desktop\\new project\\reports\\manual_quality_review_sample10_form_v1.md\n",
+      "stderr": ""
+    }
+  ],
+  "summary": {
+    "manual_review_status": "no_completed_human_labels",
+    "manual_review_fully_scored_rows": 0,
+    "manual_review_sample10_status": "no_completed_human_labels",
+    "manual_review_sample10_fully_scored_rows": 0,
+    "manual_review_sample10_validation_status": "incomplete_no_review_values",
+    "manual_review_sample10_validation_fully_valid_rows": 0,
+    "manual_review_sample10_form_exists": true,
+    "interview_demo_status": "passed",
+    "full_ml_preflight_status": "PASS",
+    "llamafactory_readiness": "structural_assets_ready_but_environment_spec_mismatch",
+    "llamafactory_end_to_end_training_status": "not_run_heavy_boundary",
+    "llamafactory_training_env_recommendation": "create_dedicated_py311_or_py312_training_env",
+    "llamafactory_training_env_manifest_status": "manifest_shape_passed",
+    "llamafactory_training_env_verify_status": "PASS",
+    "llamafactory_training_env_torch_cuda_available": true,
+    "llamafactory_training_env_boundary": "cuda_available_not_training_run",
+    "llamafactory_training_cuda_readiness_status": "cuda_ready_for_smoke",
+    "llamafactory_training_cuda_recommendation": "Run the smallest SFT smoke before any DPO smoke.",
+    "llamafactory_gpu_smoke_status": "pass",
+    "llamafactory_gpu_smoke_sft_status": "pass",
+    "llamafactory_gpu_smoke_dpo_status": "pass"
+  },
+  "heavy_boundaries": [
+    {
+      "item": "LlamaFactory dedicated clean-room CUDA reproduction",
+      "status": "not_run_heavy_boundary",
+      "reason": "Historical GPU smoke passed, but dedicated llamafactory-train still needs CUDA torch alignment before claiming clean-room CUDA reproduction.",
+      "evidence_boundary": "reports/llamafactory_gpu_smoke_2026-05-06.md proves historical GPU smoke, not clean-room CUDA reproduction."
+    },
+    {
+      "item": "Fresh conda environment creation on another machine",
+      "status": "not_run_heavy_boundary",
+      "reason": "Current clean-room evidence is workspace venv based and machine-specific.",
+      "evidence_boundary": "CUDA wheels, drivers, hardware, and mirrors remain cross-machine variables."
+    }
+  ]
+}

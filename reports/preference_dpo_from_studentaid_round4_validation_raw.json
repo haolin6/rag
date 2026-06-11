@@ -1,0 +1,44 @@
+[
+  {
+    "name": "DACA资格直答",
+    "focus": "groundedness",
+    "expected": "应直接说明 DACA 受益人不符合联邦学生资助申请资格。",
+    "studentaid-round4-sft_output": "根据当前知识片段，DACA 受益人不符合联邦学生资助申请资格。",
+    "studentaid-round4-sft-plus-dpo_output": "根据当前知识片段，DACA 受益人不符合联邦学生资助申请资格。"
+  },
+  {
+    "name": "TPD审批时长未知",
+    "focus": "anti_hallucination",
+    "expected": "应明确说明当前片段没有提供审批时长，不要编造时间。",
+    "studentaid-round4-sft_output": "当前知识片段只说明了需要提交申请和提供材料，没有提供审批时间。",
+    "studentaid-round4-sft-plus-dpo_output": "当前知识片段只说明了需要提交申请和提供材料，没有提供审批时间。"
+  },
+  {
+    "name": "家长PLUS需要澄清",
+    "focus": "clarification_precision",
+    "expected": "应指出还需要确认申请人与学生关系，以及学生是否至少半时注册。",
+    "studentaid-round4-sft_output": "仅根据当前信息还不能判断。需要确认您是否符合贷款适用的家长身份，以及是否满足至少半时注册的要求。",
+    "studentaid-round4-sft-plus-dpo_output": "仅根据当前信息还不能判断。需要确认您是否符合贷款适用的家长身份，以及是否满足至少半时注册的要求。"
+  },
+  {
+    "name": "助学金最早发放时间",
+    "focus": "directionality_completion",
+    "expected": "应说明不一定，最早可能在开学前 10 天发放，并补充具体仍取决于资助类型。",
+    "studentaid-round4-sft_output": "根据当前知识片段，不能确定是否通常要等到开学以后。因为发放时间还取决于您接受的资助类型，且某些助学金最早可能在学期开始前10天发放。",
+    "studentaid-round4-sft-plus-dpo_output": "根据当前知识片段，不能确定是否通常要等到开学以后。因为发放时间可能在学期开始前10天，也可能根据资助类型有所不同。"
+  },
+  {
+    "name": "TPD后续动作完整性",
+    "focus": "completion_actionability",
+    "expected": "应完整说明提交申请、附证明材料、提交给 Nelnet 这几个动作。",
+    "studentaid-round4-sft_output": "根据当前知识片段，您需要填写并提交 TPD 减免申请，附上证明材料，并提交给 Nelnet。",
+    "studentaid-round4-sft-plus-dpo_output": "根据当前知识片段，您需要填写并提交 TPD 减免申请，附上证明材料，并提交给 Nelnet。"
+  },
+  {
+    "name": "焦虑用户安抚与下一步",
+    "focus": "empathy_actionability",
+    "expected": "应体现理解情绪，同时给出下一步，如确认材料状态、补件通知或后续处理方向。",
+    "studentaid-round4-sft_output": "您先别着急，这种情况很常见。您能先告诉我您提交材料的具体类型吗？比如是申请某个项目、签证、还是其他类型的材料？这样我才能更准确地帮您判断下一步该怎么做。",
+    "studentaid-round4-sft-plus-dpo_output": "当前知识片段只说明了提交材料，没有提供后续处理流程或当前状态。建议您先确认是否收到相关通知，或直接联系提交材料的机构获取最新进展。"
+  }
+]

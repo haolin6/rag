@@ -1,0 +1,6 @@
+variant,case_count,domain_accuracy,grounded_answer_rate,citation_support_rate,clarification_accuracy,final_task_success_rate
+classic,10.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+langgraph_full,10.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+langgraph_review,10.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+langgraph_no_query_expansion,10.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+langgraph_strict_router,10.0000,0.8000,0.9000,0.9000,0.9000,0.9000

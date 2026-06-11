@@ -1,0 +1,18 @@
+{
+  "reports_dir": "C:\\Users\\haolin6\\Desktop\\new project\\reports",
+  "gpu_smoke_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_gpu_smoke_2026-05-06.json",
+  "gpu_smoke_evidence_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_gpu_smoke_evidence_check_2026-05-08.json",
+  "environment_manifest_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\environment_manifest_consistency_2026-05-08.json",
+  "environment_reproducibility_claim_policy_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\environment_reproducibility_claim_policy_2026-05-08.json",
+  "env_manifest_alignment_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_env_manifest_alignment_2026-05-08.json",
+  "historical_gpu_env_manifest_alignment_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_historical_gpu_env_manifest_alignment_2026-05-08.json",
+  "cuda_alignment_plan_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_cuda_alignment_plan_2026-05-08.json",
+  "env_boundary_regression_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\llamafactory_env_boundary_regression_2026-05-08.json",
+  "langchain_local_model_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\langchain_local_model_gate_2026-05-08.json",
+  "goal_gap_classification_report": "C:\\Users\\haolin6\\Desktop\\new project\\reports\\goal_gap_classification_2026-05-08.json",
+  "errors": [],
+  "warnings": [
+    "full manual review is assistant-assisted source-check, not independent human expert review"
+  ],
+  "status": "PASS"
+}

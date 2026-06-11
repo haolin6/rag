@@ -1,0 +1,8 @@
+metric,value
+case_count,14.0000
+evaluated_case_count,7.0000
+skipped_case_count,7.0000
+source_any_hit_at_1,0.8571
+source_any_hit_at_k,1.0000
+source_all_hit_at_k,0.8571
+mean_reciprocal_rank,0.9286

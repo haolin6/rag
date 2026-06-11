@@ -1,0 +1,136 @@
+{
+  "generated_date": "2026-05-06",
+  "python": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+  "overall_status": "passed",
+  "required_artifacts": [
+    {
+      "path": "docs\\project_handbook.md",
+      "exists": true
+    },
+    {
+      "path": "docs\\verification_matrix.md",
+      "exists": true
+    },
+    {
+      "path": "reports\\local_model_quality_eval_v1_2026-05-05.md",
+      "exists": true
+    },
+    {
+      "path": "reports\\interview\\claim_boundary_cheat_sheet.md",
+      "exists": true
+    },
+    {
+      "path": "reports\\interview\\5分钟现场演示脚本.md",
+      "exists": true
+    }
+  ],
+  "metrics": {
+    "domain_router_eval": {
+      "case_count": "12.0000",
+      "domain_accuracy": "1.0000",
+      "top2_recall": "1.0000",
+      "low_confidence_abstain_rate": "1.0000",
+      "cross_domain_misroute_rate": "0.0000"
+    },
+    "paraphrase_boundary_eval": {
+      "case_count": "16.0000",
+      "domain_accuracy": "1.0000",
+      "grounded_answer_rate": "1.0000",
+      "citation_support_rate": "1.0000",
+      "clarification_accuracy": "1.0000",
+      "final_task_success_rate": "1.0000"
+    }
+  },
+  "steps": [
+    {
+      "name": "single_domain_medicare_chat",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.runtime.cli",
+        "chat",
+        "--agent-backend",
+        "langchain",
+        "--embedding-backend",
+        "tfidf",
+        "--mode",
+        "routed",
+        "--query",
+        "Medicare Part B 晚注册会不会罚钱？",
+        "--debug"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.229568300070241,
+      "stdout": "=== Router Decision ===\n{\n  \"domain\": \"medicare\",\n  \"confidence\": 0.9478,\n  \"reason\": \"top score 0.576 vs irs 0.080; matched keywords: Medicare, Part B\",\n  \"top2_domains\": [\n    \"medicare\",\n    \"irs\"\n  ],\n  \"raw_scores\": {\n    \"medicare\": 0.5757,\n    \"irs\": 0.0797,\n    \"ssa\": 0.0504,\n    \"studentaid\": 0.0283\n  }\n}\n=== Final Response ===\n{\n  \"domain\": \"medicare\",\n  \"answer\": \"按 Medicare 的公开说明，官方页面说明，Part B 常见规则是：如果本来可以投保却没有投保，并且不符合 Special Enrollment Period 等例外，通常每晚 12 个月会增加 10% penalty，并加到 Part B premium 上。 Medicare 的 Special Enrollment Period 页面说明，如果离开 employer 或 union coverage（包括 COBRA），加入 Medicare Advantage 或 Part D 的机会通常持续到 coverage 结束月份之后的 2 个完整月份。 如需最新细则，请以引用来源原文为准。\",\n  \"citations\": [\n    {\n      \"chunk_id\": \"medicare_002\",\n      \"title\": \"Part B late enrollment penalty 的常见计算逻辑\",\n      \"source\": \"https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties\",\n      \"score\": 0.3997,\n      \"snippet\": \"官方页面说明，Part B 常见规则是：如果本来可以投保却没有投保，并且不符合 Special Enrollment Period 等例外，通常每晚 12 个月会增加 10% penalty，并加到 Part B premium 上。\"\n    },\n    {\n      \"chunk_id\": \"medicare_003\",\n      \"title\": \"Employer coverage 结束后的 Special Enrollment Period\",\n      \"source\": \"https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan/special-enrollment-periods\",\n      \"score\": 0.2241,\n      \"snippet\": \"Medicare 的 Special Enrollment Period 页面说明，如果离开 employer 或 union coverage（包括 COBRA），加入 Medicare Advantage 或 Part D 的机会通常持续到 coverage 结束月份之...\"\n    },\n    {\n      \"chunk_id\": \"medicare_001\",\n      \"title\": \"Late enrollment penalties 的总体规则\",\n      \"source\": \"https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties\",\n      \"score\": 0.1655,\n      \"snippet\": \"Medicare 说明，如果在 Initial Enrollment Period 该投保却没有投保，而且又没有与 Medicare 类似价值的其他 coverage，之后可能产生 late enrollment penalty。罚金会加到 monthly premium ...\"\n    }\n  ],\n  \"needs_clarification\": false,\n  \"used_tool\": \"retrieve_knowledge\",\n  \"debug_trace\": [\n    {\n      \"stage\": \"router_handoff\",\n      \"domain\": \"medicare\",\n      \"confidence\": 0.9478,\n      \"reason\": \"top score 0.576 vs irs 0.080; matched keywords: Medicare, Part B\"\n    },\n    {\n      \"stage\": \"tool_plan\",\n      \"agent_backend\": \"langchain\",\n      \"used_tool\": \"retrieve_knowledge\",\n      \"needs_clarification\": false,\n      \"tool_note\": \"\"\n    },\n    {\n      \"stage\": \"retrieval\",\n      \"agent_backend\": \"langchain\",\n      \"backend\": \"tfidf\",\n      \"notes\": [],\n      \"top_hits\": [\n        {\n          \"chunk_id\": \"medicare_002\",\n          \"title\": \"Part B late enrollment penalty 的常见计算逻辑\",\n          \"score\": 0.3997,\n          \"source\": \"https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties\"\n        },\n        {\n          \"chunk_id\": \"medicare_003\",\n          \"title\": \"Employer coverage 结束后的 Special Enrollment Period\",\n          \"score\": 0.2241,\n          \"source\": \"https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan/special-enrollment-periods\"\n        },\n        {\n          \"chunk_id\": \"medicare_001\",\n          \"title\": \"Late enrollment penalties 的总体规则\",\n          \"score\": 0.1655,\n          \"source\": \"https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties\"\n        }\n      ]\n    }\n  ],\n  \"final_task_success\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cross_domain_fallback_chat",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.runtime.cli",
+        "chat",
+        "--agent-backend",
+        "langchain",
+        "--embedding-backend",
+        "tfidf",
+        "--mode",
+        "routed",
+        "--query",
+        "我 65 岁准备退休，想知道该先办社保退休金还是先看 Medicare 投保。",
+        "--debug"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.044473299989477,
+      "stdout": "=== Router Decision ===\n{\n  \"domain\": \"\",\n  \"confidence\": 0.35,\n  \"reason\": \"cross-domain relationship question: ssa mixed with medicare\",\n  \"top2_domains\": [\n    \"ssa\",\n    \"medicare\"\n  ],\n  \"raw_scores\": {\n    \"ssa\": 0.35,\n    \"medicare\": 0.35\n  }\n}\n=== Final Response ===\n{\n  \"domain\": \"fallback\",\n  \"answer\": \"我暂时不能高置信度地判断你属于哪个公共服务领域。请补充你更接近 Social Security Administration 或 Medicare 中的哪一类问题，或者直接说明你关注的是学生资助、社保、税务还是 Medicare。\",\n  \"citations\": [],\n  \"needs_clarification\": true,\n  \"used_tool\": \"ask_clarification\",\n  \"debug_trace\": [\n    {\n      \"stage\": \"fallback\",\n      \"router_decision\": {\n        \"domain\": \"\",\n        \"confidence\": 0.35,\n        \"reason\": \"cross-domain relationship question: ssa mixed with medicare\",\n        \"top2_domains\": [\n          \"ssa\",\n          \"medicare\"\n        ],\n        \"raw_scores\": {\n          \"ssa\": 0.35,\n          \"medicare\": 0.35\n        }\n      }\n    }\n  ],\n  \"final_task_success\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "domain_router_eval",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.runtime.cli",
+        "eval-router",
+        "--embedding-backend",
+        "tfidf",
+        "--output-path",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_router_predictions.jsonl",
+        "--metrics-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_router_report.csv",
+        "--details-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_router_details.jsonl"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.065919199958444,
+      "stdout": "Domain router evaluation finished.\ncase_count: 12.0000\ndomain_accuracy: 1.0000\ntop2_recall: 1.0000\nlow_confidence_abstain_rate: 1.0000\ncross_domain_misroute_rate: 0.0000\n",
+      "stderr": ""
+    },
+    {
+      "name": "paraphrase_boundary_eval",
+      "command": [
+        "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+        "-m",
+        "src.runtime.cli",
+        "eval-agent",
+        "--agent-backend",
+        "langchain",
+        "--embedding-backend",
+        "tfidf",
+        "--cases",
+        "C:\\Users\\haolin6\\Desktop\\new project\\data\\eval\\agent_dialogue_boundary_paraphrase_v1.jsonl",
+        "--output-path",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_boundary_paraphrase_predictions.jsonl",
+        "--metrics-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_boundary_paraphrase_report.csv",
+        "--details-out",
+        "C:\\Users\\haolin6\\Desktop\\new project\\reports\\interview_demo_boundary_paraphrase_details.jsonl"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.1436705000232905,
+      "stdout": "Agent dialogue evaluation finished.\ncase_count: 16.0000\ndomain_accuracy: 1.0000\ngrounded_answer_rate: 1.0000\ncitation_support_rate: 1.0000\nclarification_accuracy: 1.0000\nfinal_task_success_rate: 1.0000\n",
+      "stderr": ""
+    }
+  ]
+}

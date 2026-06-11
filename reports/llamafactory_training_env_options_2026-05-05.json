@@ -1,0 +1,114 @@
+{
+  "generated_date": "2026-05-05",
+  "llamafactory_python_spec": ">=3.11.0",
+  "interpreters": [
+    {
+      "path": "C:\\Users\\haolin6\\anaconda3\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\anaconda3\\python.exe",
+      "version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+      "version_short": "3.13.5",
+      "satisfies_llamafactory_python": true,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": false,
+        "accelerate": false,
+        "peft": false,
+        "trl": false
+      },
+      "all_training_packages_present": false
+    },
+    {
+      "path": "C:\\Users\\haolin6\\anaconda3\\envs\\minimind\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\anaconda3\\envs\\minimind\\python.exe",
+      "version": "3.10.19 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 16:41:31) [MSC v.1929 64 bit (AMD64)]",
+      "version_short": "3.10.19",
+      "satisfies_llamafactory_python": false,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": true,
+        "accelerate": true,
+        "peft": true,
+        "trl": true
+      },
+      "all_training_packages_present": true
+    },
+    {
+      "path": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+      "exists": true,
+      "inspection_returncode": 0,
+      "inspection_error": "",
+      "stderr": "",
+      "executable": "C:\\Users\\haolin6\\Desktop\\new project\\.venv_full_ml_cleanroom\\Scripts\\python.exe",
+      "version": "3.10.19 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 16:41:31) [MSC v.1929 64 bit (AMD64)]",
+      "version_short": "3.10.19",
+      "satisfies_llamafactory_python": false,
+      "training_packages_present": {
+        "torch": true,
+        "transformers": true,
+        "datasets": true,
+        "accelerate": true,
+        "peft": true,
+        "trl": true
+      },
+      "all_training_packages_present": true
+    }
+  ],
+  "conda_checks": [
+    {
+      "command": [
+        "conda",
+        "--version"
+      ],
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.9294781000353396,
+      "stdout": "conda 25.5.1\n",
+      "stderr": "",
+      "error": ""
+    },
+    {
+      "command": [
+        "conda",
+        "env",
+        "list"
+      ],
+      "returncode": 1,
+      "passed": false,
+      "elapsed_seconds": 0.959565700031817,
+      "stdout": "If submitted, this report will be used by core maintainers to improve\nfuture releases of conda.\nWould you like conda to send this report to the core maintainers? [y/N]: ",
+      "stderr": "WARNING conda.exception_handler:print_unexpected_error_report(192): KeyError('user_agent')\nTraceback (most recent call last):\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\exception_handler.py\", line 28, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main.py\", line 61, in main_subshell\n    exit_code = do_call(args, parser)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\conda_argparse.py\", line 206, in do_call\n    result = getattr(module, func_name)(args, parser)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 565, in execute\n    renderer = InfoRenderer(context)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 424, in __init__\n    self._info_dict = get_info_dict()\n                      ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 227, in get_info_dict\n    _supplement_index_with_system(virtual_pkg_index)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\deprecations.py\", line 118, in inner\n    return func(*args, **kwargs)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\core\\index.py\", line 804, in _supplement_index_with_system\n    for package in context.plugin_manager.get_virtual_package_records():\n                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 438, in get_virtual_package_records\n    for hook in self.get_hook_results(\"virtual_packages\")\n                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 269, in get_hook_results\n    plugins = [item for items in hook(**kwargs) for item in items]\n                                                            ^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 66, in conda_virtual_packages\n    cuda_version = cached_cuda_version()\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 61, in cached_cuda_version\n    return cuda_version()\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 36, in cuda_version\n    queue = context.SimpleQueue()\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\context.py\", line 113, in SimpleQueue\n    return SimpleQueue(ctx=self.get_context())\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\queues.py\", line 360, in __init__\n    self._reader, self._writer = connection.Pipe(duplex=False)\n                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\connection.py\", line 575, in Pipe\n    h2 = _winapi.CreateFile(\n        address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,\n        _winapi.FILE_FLAG_OVERLAPPED, _winapi.NULL\n        )\nPermissionError: [WinError 5] 拒绝访问。\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\exception_handler.py\", line 189, in print_unexpected_error_report\n    get_main_info_str(error_report[\"conda_info\"])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 404, in get_main_info_str\n    display_info = get_main_info_display(info_dict)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\anaconda_anon_usage\\patch.py\", line 42, in _new_get_main_info_str\n    ua = info_dict[\"user_agent\"]\n         ~~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'user_agent'\n\n# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<\n\n    Traceback (most recent call last):\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\exception_handler.py\", line 28, in __call__\n        return func(*args, **kwargs)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main.py\", line 61, in main_subshell\n        exit_code = do_call(args, parser)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\conda_argparse.py\", line 206, in do_call\n        result = getattr(module, func_name)(args, parser)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 565, in execute\n        renderer = InfoRenderer(context)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 424, in __init__\n        self._info_dict = get_info_dict()\n                          ~~~~~~~~~~~~~^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 227, in get_info_dict\n        _supplement_index_with_system(virtual_pkg_index)\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\deprecations.py\", line 118, in inner\n        return func(*args, **kwargs)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\core\\index.py\", line 804, in _supplement_index_with_system\n        for package in context.plugin_manager.get_virtual_package_records():\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 438, in get_virtual_package_records\n        for hook in self.get_hook_results(\"virtual_packages\")\n                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 269, in get_hook_results\n        plugins = [item for items in hook(**kwargs) for item in items]\n                                                                ^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 66, in conda_virtual_packages\n        cuda_version = cached_cuda_version()\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 61, in cached_cuda_version\n        return cuda_version()\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 36, in cuda_version\n        queue = context.SimpleQueue()\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\context.py\", line 113, in SimpleQueue\n        return SimpleQueue(ctx=self.get_context())\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\queues.py\", line 360, in __init__\n        self._reader, self._writer = connection.Pipe(duplex=False)\n                                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\connection.py\", line 575, in Pipe\n        h2 = _winapi.CreateFile(\n            address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,\n            _winapi.FILE_FLAG_OVERLAPPED, _winapi.NULL\n            )\n    PermissionError: [WinError 5] 拒绝访问。\n\n`$ C:\\Users\\haolin6\\anaconda3\\Scripts\\conda-script.py env list`\n\n  environment variables:\nconda info could not be constructed.\nKeyError('user_agent')\n\nAn unexpected error has occurred. Conda has prepared the above report.\nIf you suspect this error is being caused by a malfunctioning plugin,\nconsider using the --no-plugins option to turn off plugins.\n\nExample: conda --no-plugins install <package>\n\nAlternatively, you can set the CONDA_NO_PLUGINS environment variable on\nthe command line to run the command without plugins enabled.\n\nExample: CONDA_NO_PLUGINS=true conda install <package>\n\n\nNo report sent. To permanently opt-out, use\n\n    $ conda config --set report_errors false\n\n",
+      "error": ""
+    },
+    {
+      "command": [
+        "conda",
+        "--no-plugins",
+        "env",
+        "list"
+      ],
+      "returncode": 1,
+      "passed": false,
+      "elapsed_seconds": 0.9303818999323994,
+      "stdout": "If submitted, this report will be used by core maintainers to improve\nfuture releases of conda.\nWould you like conda to send this report to the core maintainers? [y/N]: ",
+      "stderr": "WARNING conda.exception_handler:print_unexpected_error_report(192): KeyError('active_prefix_name')\nTraceback (most recent call last):\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\exception_handler.py\", line 28, in __call__\n    return func(*args, **kwargs)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main.py\", line 61, in main_subshell\n    exit_code = do_call(args, parser)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\conda_argparse.py\", line 206, in do_call\n    result = getattr(module, func_name)(args, parser)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 565, in execute\n    renderer = InfoRenderer(context)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 424, in __init__\n    self._info_dict = get_info_dict()\n                      ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 227, in get_info_dict\n    _supplement_index_with_system(virtual_pkg_index)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\deprecations.py\", line 118, in inner\n    return func(*args, **kwargs)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\core\\index.py\", line 804, in _supplement_index_with_system\n    for package in context.plugin_manager.get_virtual_package_records():\n                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 438, in get_virtual_package_records\n    for hook in self.get_hook_results(\"virtual_packages\")\n                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 269, in get_hook_results\n    plugins = [item for items in hook(**kwargs) for item in items]\n                                                            ^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 66, in conda_virtual_packages\n    cuda_version = cached_cuda_version()\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 61, in cached_cuda_version\n    return cuda_version()\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 36, in cuda_version\n    queue = context.SimpleQueue()\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\context.py\", line 113, in SimpleQueue\n    return SimpleQueue(ctx=self.get_context())\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\queues.py\", line 360, in __init__\n    self._reader, self._writer = connection.Pipe(duplex=False)\n                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\connection.py\", line 575, in Pipe\n    h2 = _winapi.CreateFile(\n        address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,\n        _winapi.FILE_FLAG_OVERLAPPED, _winapi.NULL\n        )\nPermissionError: [WinError 5] 拒绝访问。\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\exception_handler.py\", line 189, in print_unexpected_error_report\n    get_main_info_str(error_report[\"conda_info\"])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 404, in get_main_info_str\n    display_info = get_main_info_display(info_dict)\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 394, in get_main_info_display\n    return {key: value for key, value in builder()}\n                                         ~~~~~~~^^\n  File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 354, in builder\n    if info_dict[\"active_prefix_name\"]:\n       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'active_prefix_name'\n\n# >>>>>>>>>>>>>>>>>>>>>> ERROR REPORT <<<<<<<<<<<<<<<<<<<<<<\n\n    Traceback (most recent call last):\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\exception_handler.py\", line 28, in __call__\n        return func(*args, **kwargs)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main.py\", line 61, in main_subshell\n        exit_code = do_call(args, parser)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\conda_argparse.py\", line 206, in do_call\n        result = getattr(module, func_name)(args, parser)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 565, in execute\n        renderer = InfoRenderer(context)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 424, in __init__\n        self._info_dict = get_info_dict()\n                          ~~~~~~~~~~~~~^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\cli\\main_info.py\", line 227, in get_info_dict\n        _supplement_index_with_system(virtual_pkg_index)\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\deprecations.py\", line 118, in inner\n        return func(*args, **kwargs)\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\core\\index.py\", line 804, in _supplement_index_with_system\n        for package in context.plugin_manager.get_virtual_package_records():\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 438, in get_virtual_package_records\n        for hook in self.get_hook_results(\"virtual_packages\")\n                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\manager.py\", line 269, in get_hook_results\n        plugins = [item for items in hook(**kwargs) for item in items]\n                                                                ^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 66, in conda_virtual_packages\n        cuda_version = cached_cuda_version()\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 61, in cached_cuda_version\n        return cuda_version()\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\site-packages\\conda\\plugins\\virtual_packages\\cuda.py\", line 36, in cuda_version\n        queue = context.SimpleQueue()\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\context.py\", line 113, in SimpleQueue\n        return SimpleQueue(ctx=self.get_context())\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\queues.py\", line 360, in __init__\n        self._reader, self._writer = connection.Pipe(duplex=False)\n                                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n      File \"C:\\Users\\haolin6\\anaconda3\\Lib\\multiprocessing\\connection.py\", line 575, in Pipe\n        h2 = _winapi.CreateFile(\n            address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,\n            _winapi.FILE_FLAG_OVERLAPPED, _winapi.NULL\n            )\n    PermissionError: [WinError 5] 拒绝访问。\n\n`$ C:\\Users\\haolin6\\anaconda3\\Scripts\\conda-script.py --no-plugins env list`\n\n  environment variables:\nconda info could not be constructed.\nKeyError('active_prefix_name')\n\nAn unexpected error has occurred. Conda has prepared the above report.\nIf you suspect this error is being caused by a malfunctioning plugin,\nconsider using the --no-plugins option to turn off plugins.\n\nExample: conda --no-plugins install <package>\n\nAlternatively, you can set the CONDA_NO_PLUGINS environment variable on\nthe command line to run the command without plugins enabled.\n\nExample: CONDA_NO_PLUGINS=true conda install <package>\n\n\nNo report sent. To permanently opt-out, use\n\n    $ conda config --set report_errors false\n\n",
+      "error": ""
+    }
+  ],
+  "recommendation": "create_dedicated_py311_or_py312_training_env",
+  "decision": {
+    "should_pollute_base_env": false,
+    "should_install_in_current_py310_full_ml_venv": false,
+    "preferred_next_env": "Python 3.11 or 3.12 dedicated LlamaFactory training env",
+    "reason": "Base Python 3.13 satisfies the Python version but lacks training packages and should not be polluted; current full-ML venv has training packages but fails the upstream Python/dependency spec."
+  }
+}

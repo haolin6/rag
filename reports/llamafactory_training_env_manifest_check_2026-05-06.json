@@ -1,0 +1,18 @@
+{
+  "generated_date": "2026-05-06",
+  "manifest": "environment-llamafactory-train.yml",
+  "name": "llamafactory-train",
+  "name_ok": true,
+  "python_specs": [
+    "python=3.11"
+  ],
+  "python_ok": true,
+  "has_pip": true,
+  "pip_entries": [
+    "-e ./repos/LlamaFactory"
+  ],
+  "has_editable_llamafactory": true,
+  "passed": true,
+  "status": "manifest_shape_passed",
+  "claim_boundary": "This validates manifest shape only; it does not create the environment or run training."
+}

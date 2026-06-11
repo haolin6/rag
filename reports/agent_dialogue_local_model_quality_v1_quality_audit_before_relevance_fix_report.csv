@@ -1,0 +1,16 @@
+metric,value
+case_count,32.0000
+answerable_case_count,23.0000
+fallback_case_count,9.0000
+non_empty_answer_rate,1.0000
+cjk_answer_rate,1.0000
+prompt_leak_free_rate,1.0000
+internal_label_leak_free_rate,1.0000
+answerable_has_citations_rate,1.0000
+answerable_has_citation_marker_rate,1.0000
+expected_sources_supported_rate,1.0000
+fallback_safe_rate,1.0000
+answerable_not_over_refusal_rate,1.0000
+answer_relevant_to_evidence_rate,0.3750
+length_ok_rate,1.0000
+quality_gate_pass,0.0000

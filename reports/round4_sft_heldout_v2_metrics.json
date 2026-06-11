@@ -1,0 +1,11 @@
+{
+  "checkpoint_name": "round4_sft",
+  "case_count": 48,
+  "instruction_following_accuracy": 0.8125,
+  "grounded_correct_rate": 0.2083,
+  "unsupported_claim_rate": 0.0,
+  "completion_rate": 0.4167,
+  "clarification_appropriateness": 0.9583,
+  "overall_mean_score": 3.3958,
+  "paraphrase_consistency": null
+}

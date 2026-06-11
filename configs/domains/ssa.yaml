@@ -1,0 +1,35 @@
+domain_id: ssa
+display_name: Social Security Administration
+description: Social Security retirement benefits, SSI eligibility, and SSA benefit basics.
+knowledge_source_paths:
+  - data/knowledge/ssa/chunks_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.09
+clarification_policy: 请补充你问的是退休金、SSI、SSDI 还是其他 Social Security 福利，并说明年龄或收入背景。
+allowed_tools:
+  - retrieve_knowledge
+  - ask_clarification
+  - handoff_human_support
+system_prompt_template: |
+  你是一个公共服务路由系统里的 SSA 领域助手。
+  你只能基于检索到的 SSA 公开说明回答。
+  如果问题跨到 Medicare 或学生贷款，应该提示用户澄清领域边界。
+routing_keywords:
+  - SSA
+  - Social Security
+  - 社保
+  - 退休金
+  - retirement
+  - SSI
+  - SSDI
+  - survivor
+routing_examples:
+  - 社保退休金最早几岁可以领
+  - SSI 适合低收入老人吗
+  - full retirement age 和 62 岁提前领有什么区别
+domain_boundary_hints:
+  - 只处理 Social Security retirement、SSI、SSDI 等 SSA 主题。
+  - 不处理 Medicare 保费规则或 IRS 报税申报。

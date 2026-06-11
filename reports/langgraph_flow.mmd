@@ -1,0 +1,42 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	route(route)
+	fallback(fallback)
+	select_agent(select_agent)
+	tool_policy(tool_policy)
+	tool_boundary_response(tool_boundary_response)
+	prepare_retrieval(prepare_retrieval)
+	retrieve(retrieve)
+	no_evidence_refusal(no_evidence_refusal)
+	draft_answer(draft_answer)
+	grounding_verify(grounding_verify)
+	grounding_refusal(grounding_refusal)
+	review(review)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> route;
+	draft_answer --> grounding_verify;
+	fallback --> review;
+	grounding_refusal --> review;
+	grounding_verify -.-> grounding_refusal;
+	grounding_verify -.-> review;
+	no_evidence_refusal --> review;
+	prepare_retrieval --> retrieve;
+	retrieve -.-> draft_answer;
+	retrieve -.-> no_evidence_refusal;
+	review --> finalize;
+	route -.-> fallback;
+	route -.-> select_agent;
+	select_agent --> tool_policy;
+	tool_boundary_response --> review;
+	tool_policy -.-> prepare_retrieval;
+	tool_policy -.-> tool_boundary_response;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

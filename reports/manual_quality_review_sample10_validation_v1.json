@@ -1,0 +1,94 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "complete_valid_review_values",
+  "total_rows": 10,
+  "missing_columns": [],
+  "fully_valid_rows": 10,
+  "rows_with_provenance": 10,
+  "rows_with_any_review_value": 10,
+  "rows_with_missing_values": 0,
+  "rows_with_invalid_values": 0,
+  "rows_with_warnings": 0,
+  "row_results": [
+    {
+      "row_number": 2,
+      "case_id": "local_quality_v1_001",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 3,
+      "case_id": "local_quality_v1_003",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 4,
+      "case_id": "local_quality_v1_004",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 5,
+      "case_id": "local_quality_v1_006",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 6,
+      "case_id": "local_quality_v1_008",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 7,
+      "case_id": "boundary_para_v1_001",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 8,
+      "case_id": "boundary_para_v1_003",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 9,
+      "case_id": "boundary_para_v1_011",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 10,
+      "case_id": "boundary_para_v1_014",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 11,
+      "case_id": "boundary_para_v1_012",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    }
+  ]
+}

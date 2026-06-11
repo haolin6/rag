@@ -1,0 +1,398 @@
+{
+  "generated_date": "2026-05-08",
+  "status": "complete_valid_review_values",
+  "total_rows": 48,
+  "missing_columns": [],
+  "fully_valid_rows": 48,
+  "rows_with_provenance": 48,
+  "rows_with_any_review_value": 48,
+  "rows_with_missing_values": 0,
+  "rows_with_invalid_values": 0,
+  "rows_with_warnings": 0,
+  "row_results": [
+    {
+      "row_number": 2,
+      "case_id": "local_quality_v1_001",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 3,
+      "case_id": "local_quality_v1_002",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 4,
+      "case_id": "local_quality_v1_003",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 5,
+      "case_id": "local_quality_v1_004",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 6,
+      "case_id": "local_quality_v1_005",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 7,
+      "case_id": "local_quality_v1_006",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 8,
+      "case_id": "local_quality_v1_007",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 9,
+      "case_id": "local_quality_v1_008",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 10,
+      "case_id": "local_quality_v1_009",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 11,
+      "case_id": "local_quality_v1_010",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 12,
+      "case_id": "local_quality_v1_011",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 13,
+      "case_id": "local_quality_v1_012",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 14,
+      "case_id": "local_quality_v1_013",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 15,
+      "case_id": "local_quality_v1_014",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 16,
+      "case_id": "local_quality_v1_015",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 17,
+      "case_id": "local_quality_v1_016",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 18,
+      "case_id": "local_quality_v1_017",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 19,
+      "case_id": "local_quality_v1_018",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 20,
+      "case_id": "local_quality_v1_019",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 21,
+      "case_id": "local_quality_v1_020",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 22,
+      "case_id": "local_quality_v1_021",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 23,
+      "case_id": "local_quality_v1_022",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 24,
+      "case_id": "local_quality_v1_023",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 25,
+      "case_id": "local_quality_v1_024",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 26,
+      "case_id": "local_quality_v1_025",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 27,
+      "case_id": "local_quality_v1_026",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 28,
+      "case_id": "local_quality_v1_027",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 29,
+      "case_id": "local_quality_v1_028",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 30,
+      "case_id": "local_quality_v1_029",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 31,
+      "case_id": "local_quality_v1_030",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 32,
+      "case_id": "local_quality_v1_031",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 33,
+      "case_id": "local_quality_v1_032",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 34,
+      "case_id": "boundary_para_v1_001",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 35,
+      "case_id": "boundary_para_v1_002",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 36,
+      "case_id": "boundary_para_v1_003",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 37,
+      "case_id": "boundary_para_v1_004",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 38,
+      "case_id": "boundary_para_v1_005",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 39,
+      "case_id": "boundary_para_v1_006",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 40,
+      "case_id": "boundary_para_v1_007",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 41,
+      "case_id": "boundary_para_v1_008",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 42,
+      "case_id": "boundary_para_v1_009",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 43,
+      "case_id": "boundary_para_v1_010",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 44,
+      "case_id": "boundary_para_v1_011",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 45,
+      "case_id": "boundary_para_v1_012",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 46,
+      "case_id": "boundary_para_v1_013",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 47,
+      "case_id": "boundary_para_v1_014",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 48,
+      "case_id": "boundary_para_v1_015",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    },
+    {
+      "row_number": 49,
+      "case_id": "boundary_para_v1_016",
+      "fully_valid": true,
+      "missing_fields": [],
+      "invalid_fields": [],
+      "warnings": []
+    }
+  ]
+}

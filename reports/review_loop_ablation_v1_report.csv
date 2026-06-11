@@ -1,0 +1,8 @@
+metric,value
+case_count,6.0000
+unsupported_draft_count,2.0000
+unsupported_draft_rate,0.3333
+unsupported_detected_count,2.0000
+review_override_count,2.0000
+review_corrected_unsupported_count,2.0000
+reviewed_final_supported_rate,1.0000

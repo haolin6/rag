@@ -1,0 +1,55 @@
+{
+  "generated_date": "2026-05-08",
+  "manifest": "environment-llamafactory-train.yml",
+  "name": "llamafactory-train",
+  "name_ok": true,
+  "python_specs": [
+    "python=3.11"
+  ],
+  "python_ok": true,
+  "has_pip": true,
+  "pip_entries": [
+    "--extra-index-url https://download.pytorch.org/whl/cu130",
+    "torch==2.11.0+cu130",
+    "torchvision==0.26.0+cu130",
+    "torchaudio==2.11.0+cu130",
+    "transformers==5.2.0",
+    "datasets==4.0.0",
+    "accelerate==1.11.0",
+    "peft==0.18.1",
+    "trl==0.24.0",
+    "-e ./repos/LlamaFactory"
+  ],
+  "has_editable_llamafactory": true,
+  "has_cuda_torch_index": true,
+  "has_cuda_torch_pin": true,
+  "required_cuda_pins": [
+    "torch",
+    "torchvision",
+    "torchaudio"
+  ],
+  "present_cuda_pins": {
+    "torch": true,
+    "torchvision": true,
+    "torchaudio": true
+  },
+  "has_required_cuda_pins": true,
+  "required_training_pins": [
+    "transformers",
+    "datasets",
+    "accelerate",
+    "peft",
+    "trl"
+  ],
+  "present_training_pins": {
+    "transformers": true,
+    "datasets": true,
+    "accelerate": true,
+    "peft": true,
+    "trl": true
+  },
+  "has_required_training_pins": true,
+  "passed": true,
+  "status": "manifest_shape_passed",
+  "claim_boundary": "This validates manifest shape and declared CUDA torch target only; it does not create the environment, prove the installed env matches the manifest, or run training."
+}

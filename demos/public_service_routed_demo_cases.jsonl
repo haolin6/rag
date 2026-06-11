@@ -1,0 +1,6 @@
+{"id":"demo_001","scenario":"single_domain_hit","query":"TPD 申请提交后在哪里看状态？","expected":"route to studentaid and cite StudentAid source"}
+{"id":"demo_002","scenario":"single_domain_hit","query":"社保退休金最早几岁可以领？","expected":"route to ssa and answer with retirement citation"}
+{"id":"demo_003","scenario":"single_domain_hit","query":"IRS extension 到底是不是只延报税不延缴税？","expected":"route to irs and answer with extension citation"}
+{"id":"demo_004","scenario":"single_domain_hit","query":"Medicare Part B 晚注册的罚金通常怎么算？","expected":"route to medicare and answer with penalty citation"}
+{"id":"demo_005","scenario":"boundary_case","query":"我 65 岁要退休，社保和 Medicare 哪个先办？","expected":"low-confidence fallback with top2 domains"}
+{"id":"demo_006","scenario":"insufficient_evidence","query":"我想问 Medigap 海外旅行急诊怎么报销。","expected":"route to medicare, then ask clarification because current corpus has no direct evidence"}

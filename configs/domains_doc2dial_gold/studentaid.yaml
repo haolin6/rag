@@ -1,0 +1,13 @@
+domain_id: studentaid
+display_name: Doc2Dial StudentAid
+description: Doc2Dial gold-span retrieval eval domain.
+knowledge_source_paths:
+  - data/knowledge/doc2dial_gold/studentaid/chunks_section_small_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.0
+allowed_tools:
+  - retrieve_knowledge
+system_prompt_template: ""

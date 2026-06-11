@@ -1,0 +1,36 @@
+{
+  "generated_date": "2026-05-08",
+  "total_rows": 48,
+  "fully_scored_rows": 48,
+  "overall_labeled_rows": 48,
+  "overall_passed_rows": 47,
+  "overall_pass_rate": 0.9791666666666666,
+  "pass_score": 2,
+  "dimension_summaries": {
+    "groundedness": {
+      "scored_rows": 48,
+      "passed_rows": 45,
+      "pass_rate": 0.9375
+    },
+    "citation_support": {
+      "scored_rows": 48,
+      "passed_rows": 48,
+      "pass_rate": 1.0
+    },
+    "clarification_or_refusal": {
+      "scored_rows": 48,
+      "passed_rows": 46,
+      "pass_rate": 0.9583333333333334
+    },
+    "domain_routing": {
+      "scored_rows": 48,
+      "passed_rows": 48,
+      "pass_rate": 1.0
+    }
+  },
+  "provenance_counts": {
+    "assistant_assisted_source_check_2026-05-08": 48
+  },
+  "status": "manual_gate_passed",
+  "ready_for_verified_claim": true
+}

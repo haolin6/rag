@@ -1,0 +1,12 @@
+{"id":"router_v1_001","query":"TPD 减免申请提交后一般去哪里看状态？","dialog_history":[],"expected_domain":"studentaid","should_abstain":false}
+{"id":"router_v1_002","query":"FAFSA 里的 eligible noncitizen 会不会影响我拿联邦学生资助？","dialog_history":[],"expected_domain":"studentaid","should_abstain":false}
+{"id":"router_v1_003","query":"StudentAid.gov 账号是不是一定要有 SSN 才能创建？","dialog_history":[],"expected_domain":"studentaid","should_abstain":false}
+{"id":"router_v1_004","query":"社保退休金最早几岁可以开始领？","dialog_history":[],"expected_domain":"ssa","should_abstain":false}
+{"id":"router_v1_005","query":"我 67 岁而且收入很低，SSA 的 SSI 大概是给什么人的？","dialog_history":[],"expected_domain":"ssa","should_abstain":false}
+{"id":"router_v1_006","query":"如果我今年报税来不及了，IRS 的 extension 到底只是延申报还是也延缴税？","dialog_history":[],"expected_domain":"irs","should_abstain":false}
+{"id":"router_v1_007","query":"我欠 IRS 一笔税，能不能按月做 payment plan？","dialog_history":[],"expected_domain":"irs","should_abstain":false}
+{"id":"router_v1_008","query":"Medicare Part B 晚注册一般会不会有罚金？","dialog_history":[],"expected_domain":"medicare","should_abstain":false}
+{"id":"router_v1_009","query":"我刚离开公司保险，Medicare 还有 special enrollment period 吗？","dialog_history":[],"expected_domain":"medicare","should_abstain":false}
+{"id":"router_v1_010","query":"我 65 岁准备退休，想知道该先办社保退休金还是先看 Medicare 投保。","dialog_history":[],"expected_domain":"","should_abstain":true}
+{"id":"router_v1_011","query":"我因为残疾想知道是先申请 SSI 还是先问学生贷款减免。","dialog_history":[],"expected_domain":"","should_abstain":true}
+{"id":"router_v1_012","query":"我想申请退款，但商品已经发货了。","dialog_history":[],"expected_domain":"","should_abstain":true}
