@@ -1,0 +1,34 @@
+{
+  "case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "created_at": "2026-06-15T05:17:03+00:00",
+  "default_runtime_changed": false,
+  "domain_set_id": "doc2dial_aligned_v1",
+  "notes": {
+    "default_runtime_changed": false,
+    "hit_rule_changed": false,
+    "reranker_used_for_conclusion": false
+  },
+  "output_paths": {
+    "candidate_depth_curve": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/candidate_depth_curve.csv",
+    "chunk_variant_comparison": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/chunk_variant_comparison.csv",
+    "comparison": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+    "index_size_latency": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/index_size_latency.csv",
+    "report": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/report.json"
+  },
+  "result_type": "formal",
+  "run_id": "chunk_index_candidate_depth_ablation_v1",
+  "runtime_config_path": "reports/experiments/optimization/router_tuning_v1/candidate_configs/alias_expansion/runtime.yaml",
+  "runtime_profile": "doc2dial_aligned_chunk_index_candidate_depth_ablation_v1",
+  "schema_version": "eval_run_manifest_v1",
+  "selected_variant": "tfidf_top100",
+  "track": "doc2dial_aligned_runtime",
+  "variants": [
+    "chunk_current_top20",
+    "chunk_small_overlap_top20",
+    "chunk_section_medium_top20",
+    "tfidf_top50",
+    "tfidf_top100",
+    "bm25_tuned_top50",
+    "hybrid_candidate_union_top50"
+  ]
+}

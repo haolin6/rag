@@ -1,0 +1,126 @@
+schema_version: eval_goal_state_v1
+updated_at: 2026-06-15
+current_goal: null
+global_spec: docs/eval_system_rebuild_spec_zh.md
+execution_protocol: docs/eval_goals/00_goal_execution_protocol.md
+
+goal_index:
+  G01_inventory_boundary_freeze: docs/eval_goals/01_inventory_boundary_freeze.md
+  G02_runtime_alignment_gate: docs/eval_goals/02_runtime_alignment_gate.md
+  G03_eval_contract_schema: docs/eval_goals/03_eval_contract_schema.md
+  G04_thin_vertical_slice: docs/eval_goals/04_thin_vertical_slice.md
+  G05_report_scorecard: docs/eval_goals/05_report_scorecard.md
+  G06_data_gap_badcase_inbox: docs/eval_goals/06_data_gap_badcase_inbox.md
+  G07_langgraph_eval_flow: docs/eval_goals/07_langgraph_eval_flow.md
+
+domain_tracks:
+  doc2dial_aligned_runtime:
+    domain_set_id: doc2dial_aligned_v1
+    domains:
+      - dmv
+      - ssa
+      - studentaid
+      - va
+    purpose: main_eval_gold_retrieval_and_future_data_loop
+    enters_main_scorecard: true
+  legacy_curated_runtime:
+    domain_set_id: legacy_curated_v1
+    domains:
+      - studentaid
+      - ssa
+      - irs
+      - medicare
+    purpose: historical_demo_and_migration_comparison
+    enters_main_scorecard: false
+
+active_constraints:
+  - do_not_mix_legacy_and_aligned_scorecards
+  - do_not_use_runtime_results_before_alignment_as_aligned_baseline
+  - do_not_promote_heldout_or_hidden_cases_to_training
+  - do_not_merge_badcase_pools_across_runtime_tracks
+  - do_not_make_langgraph_default_runtime_in_first_eval_rebuild
+  - keep_generation_eval_answer_level_and_preference_level
+  - keep_retrieval_eval_span_doc_hit_and_latency_level
+
+active_goal:
+  id: G07_langgraph_eval_flow
+  status: completed
+  started_at: null
+  owner: main_agent
+  doc: docs/eval_goals/07_langgraph_eval_flow.md
+
+completed_goals:
+  - G01_inventory_boundary_freeze
+  - G02_runtime_alignment_gate
+  - G03_eval_contract_schema
+  - G04_thin_vertical_slice
+  - G05_report_scorecard
+  - G06_data_gap_badcase_inbox
+  - G07_langgraph_eval_flow
+
+artifacts:
+  inventory: docs/eval_goals/artifacts/G01_eval_asset_inventory.md
+  domain_boundary_report: docs/eval_goals/artifacts/G01_domain_boundary_report.md
+  runtime_alignment_smoke: docs/eval_goals/artifacts/G02_runtime_alignment_smoke.md
+  eval_contract: docs/eval_goals/artifacts/G03_eval_contract_v1.md
+  schema_examples: docs/eval_goals/artifacts/G03_schema_examples_v1.md
+  thin_slice_case_map: docs/eval_goals/artifacts/G04_thin_slice_case_map_v1.md
+  thin_slice_report: docs/eval_goals/artifacts/G04_thin_slice_report_v1.md
+  mini_scorecard: docs/eval_goals/artifacts/G04_mini_scorecard_v1.md
+  unified_report_template: docs/eval_goals/artifacts/G05_unified_report_template_v1.md
+  project_scorecard: docs/eval_goals/artifacts/G05_project_scorecard_v1.md
+  claim_boundary_summary: docs/eval_goals/artifacts/G05_claim_boundary_summary_v1.md
+  data_gap_report: docs/eval_goals/artifacts/G06_data_gap_report_v1.md
+  badcase_lifecycle: docs/eval_goals/artifacts/G06_badcase_lifecycle_v1.md
+  badcase_triage_rubric: docs/eval_goals/artifacts/G06_badcase_triage_rubric_v1.md
+  dataset_creation_rules: docs/eval_goals/artifacts/G06_dataset_creation_rules_v1.md
+  badcase_inbox: docs/eval_goals/artifacts/G06_badcase_inbox_registry_v1.md
+  langgraph_eval_design: docs/eval_goals/artifacts/G07_langgraph_eval_design_v1.md
+  langgraph_state_schema: docs/eval_goals/artifacts/G07_langgraph_state_schema_v1.md
+  langgraph_eval_report: docs/eval_goals/artifacts/G07_badcase_routing_report_v1.md
+
+last_verified:
+  at: 2026-06-15
+  goal_id: G07_langgraph_eval_flow
+  commands:
+    - Get-Content docs/eval_goals/07_langgraph_eval_flow.md
+    - Get-Content docs/eval_goals/artifacts/G03_eval_contract_v1.md
+    - Get-Content docs/eval_goals/artifacts/G06_badcase_lifecycle_v1.md
+    - Get-Content docs/eval_goals/artifacts/G06_badcase_triage_rubric_v1.md
+    - rg -n "LangGraph|langgraph|run_graph|StateGraph|graph" src docs/eval_system_rebuild_spec_zh.md
+    - same-case classic-vs-langgraph read-only Python smoke for g04_dmv_address_change
+    - rg --glob "G07_*.md" -n "LangGraph|graph state|route_badcase|condition edge|default runtime|autonomous|eval_contract_v1|gate_status|owner_layer|classic|LangGraph|pass_archive|auto_training_trigger|auto_dataset_write" docs/eval_goals/artifacts
+    - Get-ChildItem docs/eval_goals/artifacts/G07_*.md | Select-Object Name,Length
+    - rg -n "domain_config_dir|profile_id|domain_set_id|runtime_track|orchestration|response_mode|rerank_backend" configs/runtime/default.yaml configs/runtime/doc2dial_aligned.yaml
+    - git -c safe.directory="C:/Users/haolin6/Desktop/new project" status --short
+  result: passed_langgraph_eval_flow_setup
+
+open_blockers: []
+
+decision_log:
+  - date: 2026-06-15
+    decision: initialize_goal_execution_layer
+    rationale: split long eval rebuild spec into resumable Codex goal documents
+  - date: 2026-06-15
+    decision: complete_G01_inventory_boundary_freeze
+    rationale: documented current eval assets, report classification rules, legacy/aligned domain tracks, and runtime-sensitive rerun boundary without modifying runtime, data, configs, or reports
+  - date: 2026-06-15
+    decision: complete_G02_runtime_alignment_gate
+    rationale: added a separate Doc2Dial-aligned runtime profile and runtime-complete aligned domain configs; smoke proved four-domain load, DMV routing, Doc2Dial retrieval, and legacy profile preservation without creating a formal baseline
+  - date: 2026-06-15
+    decision: complete_G03_eval_contract_schema
+    rationale: defined shared case, prediction, trace, score, run manifest, report, gate, and layer-specific label contracts with examples and explicit legacy/aligned track fields
+  - date: 2026-06-15
+    decision: complete_G04_thin_vertical_slice
+    rationale: ran four aligned smoke cases across dmv, ssa, studentaid, and va and documented case map, traceable report, and mini scorecard for E1/E2/E4/E7 without creating a formal dataset
+  - date: 2026-06-15
+    decision: complete_G05_report_scorecard
+    rationale: created unified report template, project scorecard, and claim-boundary summary with source paths, metric types, gate statuses, owner layers, and explicit separation of smoke, legacy, retrieval-only, and single-domain generation evidence
+  - date: 2026-06-15
+    decision: complete_G06_data_gap_badcase_inbox
+    rationale: documented prioritized data gaps, dataset construction rules, badcase lifecycle, triage rubric, and empty controlled inboxes without creating candidate, heldout, hidden, or training data
+  - date: 2026-06-15
+    decision: complete_G07_langgraph_eval_flow
+    rationale: documented LangGraph eval orchestration, graph state schema, deterministic badcase routing, and same-case classic-vs-LangGraph smoke parity without changing default runtime or creating datasets
+
+next_action: eval rebuild documentation split is complete; next implementation step should start from the smallest not-yet-run aligned gate, likely aligned router eval or aligned runtime retrieval mapping

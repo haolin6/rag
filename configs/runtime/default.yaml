@@ -6,6 +6,9 @@ knowledge_variant: v1
 embedding_backend: tfidf
 sentence_transformer_model: ""
 dense_index_backend: none
+router_backend: keyword_tfidf
+router_embedding_backend: tfidf
+router_sentence_transformer_model: ""
 agent_backend: native
 response_mode: template
 model_path: ""

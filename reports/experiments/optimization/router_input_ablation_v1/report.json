@@ -1,0 +1,895 @@
+{
+  "case_set_id": "aligned_router_eval_dev_v1",
+  "case_source_path": "data/eval/aligned_router_eval_dev_v1.jsonl",
+  "claim_boundary": {
+    "allowed_claims": [
+      "Router input variants were compared on the same D01 aligned router dev set.",
+      "All variants used fixed keyword_tfidf router backend and TF-IDF router profiles.",
+      "Metrics describe domain/fallback routing only."
+    ],
+    "disallowed_claims": [
+      "Retrieval quality improved.",
+      "Generation quality improved.",
+      "Default runtime router input changed."
+    ]
+  },
+  "created_at": "2026-06-15T04:16:40+00:00",
+  "dataset_composition": {
+    "case_count": 120,
+    "class_distribution": {
+      "boundary_or_fallback": 24,
+      "context_dependent_domain": 24,
+      "direct_single_domain": 72
+    },
+    "construction_methods": {
+      "codex_rubric_authored": 24,
+      "dataset_native": 96
+    },
+    "domains": {
+      "dmv": 26,
+      "fallback": 18,
+      "ssa": 25,
+      "studentaid": 26,
+      "va": 25
+    },
+    "heldout_or_hidden_involved": false,
+    "label_strengths": {
+      "rubric_only": 24,
+      "source_checked": 96
+    },
+    "splits": {
+      "dev": 120
+    }
+  },
+  "details_path": "variant_specific",
+  "domain_config_dir": "configs/domains_doc2dial_runtime",
+  "domain_set_id": "doc2dial_aligned_v1",
+  "failure_slices": [
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "current_runtime_input.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/current_runtime_input/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "current_runtime_input.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/current_runtime_input/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "current_runtime_input.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/current_runtime_input/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "current_runtime_input.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/current_runtime_input/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 4,
+      "failure_tag": "current_runtime_input.context_dependent_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/current_runtime_input/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "current_runtime_input.direct_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/current_runtime_input/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "query_only.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/query_only/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "query_only.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/query_only/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "query_only.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/query_only/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "query_only.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/query_only/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 14,
+      "failure_tag": "query_only.context_dependent_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/query_only/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 34,
+      "failure_tag": "query_only.direct_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/query_only/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "last_user_plus_query.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/last_user_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "last_user_plus_query.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/last_user_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "last_user_plus_query.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/last_user_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "last_user_plus_query.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/last_user_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "last_user_plus_query.context_dependent_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/last_user_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 32,
+      "failure_tag": "last_user_plus_query.direct_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/last_user_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "recent_2_turns_plus_query.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_2_turns_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "recent_2_turns_plus_query.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_2_turns_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "recent_2_turns_plus_query.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_2_turns_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "recent_2_turns_plus_query.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_2_turns_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 14,
+      "failure_tag": "recent_2_turns_plus_query.context_dependent_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_2_turns_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 27,
+      "failure_tag": "recent_2_turns_plus_query.direct_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_2_turns_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "recent_4_messages_plus_query.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_4_messages_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "recent_4_messages_plus_query.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_4_messages_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "recent_4_messages_plus_query.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_4_messages_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "recent_4_messages_plus_query.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_4_messages_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 9,
+      "failure_tag": "recent_4_messages_plus_query.context_dependent_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_4_messages_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 26,
+      "failure_tag": "recent_4_messages_plus_query.direct_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/recent_4_messages_plus_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "rule_resolved_query.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/rule_resolved_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "rule_resolved_query.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/rule_resolved_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "rule_resolved_query.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/rule_resolved_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "rule_resolved_query.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/rule_resolved_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "rule_resolved_query.context_dependent_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/rule_resolved_query/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 34,
+      "failure_tag": "rule_resolved_query.direct_single_domain",
+      "fix_route": "router_profile_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/rule_resolved_query/details.jsonl"
+    }
+  ],
+  "ingestion": {
+    "ingestion_status": "ready_for_scorecard_ingestion",
+    "rejection_reasons": [],
+    "required_fields_present": true,
+    "scorecard_namespace": "aligned_main"
+  },
+  "metrics": [
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "current_runtime_input.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "Router input variant=current_runtime_input; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.813725
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "current_runtime_input.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=current_runtime_input; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.931373
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "current_runtime_input.aligned_fallback_abstain_rate",
+      "metric_type": "gate",
+      "notes": "Router input variant=current_runtime_input; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "current_runtime_input.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=current_runtime_input; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.156863
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "current_runtime_input.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=current_runtime_input; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.833333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "current_runtime_input.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=current_runtime_input; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "query_only.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "Router input variant=query_only; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.509804
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "query_only.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=query_only; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.705882
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "query_only.aligned_fallback_abstain_rate",
+      "metric_type": "gate",
+      "notes": "Router input variant=query_only; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "query_only.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=query_only; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.470588
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "query_only.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=query_only; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.416667
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "query_only.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=query_only; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "last_user_plus_query.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "Router input variant=last_user_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.539216
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "last_user_plus_query.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=last_user_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.705882
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "last_user_plus_query.aligned_fallback_abstain_rate",
+      "metric_type": "gate",
+      "notes": "Router input variant=last_user_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "last_user_plus_query.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=last_user_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.45098
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "last_user_plus_query.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=last_user_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.458333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "last_user_plus_query.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=last_user_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_2_turns_plus_query.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "Router input variant=recent_2_turns_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578431
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_2_turns_plus_query.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_2_turns_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.745098
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_2_turns_plus_query.aligned_fallback_abstain_rate",
+      "metric_type": "gate",
+      "notes": "Router input variant=recent_2_turns_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_2_turns_plus_query.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_2_turns_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.411765
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_2_turns_plus_query.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_2_turns_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.416667
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_2_turns_plus_query.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_2_turns_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_4_messages_plus_query.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "Router input variant=recent_4_messages_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.637255
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_4_messages_plus_query.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_4_messages_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.833333
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_4_messages_plus_query.aligned_fallback_abstain_rate",
+      "metric_type": "gate",
+      "notes": "Router input variant=recent_4_messages_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_4_messages_plus_query.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_4_messages_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.343137
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_4_messages_plus_query.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_4_messages_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.625
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "recent_4_messages_plus_query.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=recent_4_messages_plus_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "rule_resolved_query.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "Router input variant=rule_resolved_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.519608
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "rule_resolved_query.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=rule_resolved_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.715686
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "rule_resolved_query.aligned_fallback_abstain_rate",
+      "metric_type": "gate",
+      "notes": "Router input variant=rule_resolved_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "rule_resolved_query.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=rule_resolved_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.470588
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "rule_resolved_query.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=rule_resolved_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.458333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "rule_resolved_query.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "Router input variant=rule_resolved_query; fixed router_backend=keyword_tfidf",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_input_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    }
+  ],
+  "prediction_path": "variant_specific",
+  "report_id": "router_input_ablation_v1_report",
+  "report_source_path": "reports/experiments/optimization/router_input_ablation_v1/report.json",
+  "result_type": "formal",
+  "run_id": "router_input_ablation_v1",
+  "runtime_profile": "doc2dial_aligned_router_input_ablation_v1",
+  "schema_version": "eval_report_v1",
+  "score_path": "variant_specific",
+  "trace_path": "variant_specific",
+  "track": "doc2dial_aligned_runtime"
+}

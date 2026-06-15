@@ -6,6 +6,9 @@ knowledge_variant: v1
 embedding_backend: hybrid
 sentence_transformer_model: models/bge-small-zh-v1.5
 dense_index_backend: none
+router_backend: keyword_tfidf
+router_embedding_backend: tfidf
+router_sentence_transformer_model: ""
 agent_backend: native
 response_mode: template
 model_path: models/Qwen3-4B-Instruct-2507

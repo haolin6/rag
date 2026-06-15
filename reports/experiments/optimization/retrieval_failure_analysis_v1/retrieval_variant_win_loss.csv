@@ -1,0 +1,4 @@
+variant_a,variant_b,both_hit,a_only_hit,b_only_hit,both_miss,route_correct_case_count
+tfidf,bm25_only,586,98,67,257,1008
+tfidf,dense_only,390,294,34,290,1008
+tfidf,hybrid_rrf,586,98,70,254,1008

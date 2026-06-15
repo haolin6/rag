@@ -1,0 +1,222 @@
+schema_version: eval_dataset_build_state_v1
+updated_at: 2026-06-15
+current_stage: completed
+parent_eval_state: docs/eval_goals/eval_goal_state.yaml
+main_spec: docs/eval_dataset_build/dataset_build_spec_zh.md
+execution_protocol: docs/eval_dataset_build/00_dataset_build_protocol.md
+
+global_required_docs:
+  - docs/eval_dataset_build/00_dataset_build_protocol.md
+  - docs/eval_dataset_build/04_runner_adapter_and_report_output.md
+  - docs/eval_goals/artifacts/G03_eval_contract_v1.md
+  - docs/eval_goals/artifacts/G05_unified_report_template_v1.md
+  - docs/eval_goals/artifacts/G06_dataset_creation_rules_v1.md
+
+stage_index:
+  D01_aligned_router_eval_dataset: docs/eval_dataset_build/01_aligned_router_eval_dataset.md
+  D02_routed_runtime_retrieval_scorecards: docs/eval_dataset_build/02_routed_runtime_retrieval_scorecards.md
+  D03_oracle_generation_4domain_dataset: docs/eval_dataset_build/03_oracle_generation_4domain_dataset.md
+  D04_runner_adapter_and_report_output: docs/eval_dataset_build/04_runner_adapter_and_report_output.md
+
+domain_set:
+  track: doc2dial_aligned_runtime
+  domain_set_id: doc2dial_aligned_v1
+  domains:
+    - dmv
+    - ssa
+    - studentaid
+    - va
+
+active_constraints:
+  - do_not_create_hidden_set_in_this_phase
+  - do_not_mix_legacy_domains_with_aligned_domains
+  - codex_boundary_cases_require_rubric_before_generation
+  - codex_boundary_cases_do_not_require_user_manual_approval
+  - router_eval_uses_domain_labels_not_answer_correctness
+  - retrieval_eval_uses_doc_id_and_span_ids_overlap
+  - generation_eval_uses_oracle_evidence_and_answer_level_metrics
+  - official_scorecard_ingestion_requires_eval_report_v1
+  - runner_inputs_must_support_eval_case_v1_or_explicit_adapter
+  - review_loop_and_safety_are_deferred
+
+completed_stages:
+  - D01_aligned_router_eval_dataset
+  - D02_routed_runtime_retrieval_scorecards
+  - D03_oracle_generation_4domain_dataset
+  - D04_runner_adapter_and_report_output
+
+planned_outputs:
+  router_smoke_cases: data/eval/aligned_router_eval_smoke_v1.jsonl
+  router_dev_cases: data/eval/aligned_router_eval_dev_v1.jsonl
+  router_boundary_candidates: data/eval/aligned_router_eval_boundary_candidate_v1.jsonl
+  router_dataset_manifest: data/eval/aligned_router_eval_v1_manifest.json
+  router_dev_schema: data/eval/aligned_router_eval_dev_v1_schema.md
+  router_smoke_report: reports/experiments/aligned_router_eval_v1/smoke/report.json
+  router_formal_report: reports/experiments/aligned_router_eval_v1/formal/report.json
+  router_ablation_report: reports/experiments/aligned_router_ablation_v1/report.json
+  router_ablation_comparison: reports/experiments/aligned_router_ablation_v1/comparison.csv
+  router_ablation_ingestion_manifest: reports/experiments/aligned_router_ablation_ingestion_manifest_v1.yaml
+  routed_runtime_retrieval_predictions: reports/experiments/aligned_runtime_retrieval_v1/predictions.jsonl
+  routed_runtime_retrieval_scorecard: reports/experiments/aligned_runtime_retrieval_v1/scorecard.csv
+  oracle_retrieval_scorecard: reports/experiments/aligned_runtime_retrieval_v1/oracle_scorecard.csv
+  routed_retrieval_scorecard: reports/experiments/aligned_runtime_retrieval_v1/routed_scorecard.csv
+  failure_attribution_report: reports/experiments/aligned_runtime_retrieval_v1/failure_attribution.jsonl
+  routed_runtime_retrieval_eval_report: reports/experiments/aligned_runtime_retrieval_v1/report.json
+  routed_runtime_retrieval_ablation_report: reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json
+  routed_runtime_retrieval_ablation_comparison: reports/experiments/aligned_runtime_retrieval_ablation_v1/comparison.csv
+  routed_runtime_retrieval_fixed_router_ingestion_manifest: reports/experiments/aligned_runtime_retrieval_fixed_router_ingestion_manifest_v1.yaml
+  oracle_generation_dev_cases: data/eval/aligned_oracle_generation_dev_v1.jsonl
+  oracle_generation_dev_schema: data/eval/aligned_oracle_generation_dev_v1_schema.md
+  oracle_generation_dev_manifest: data/eval/aligned_oracle_generation_dev_v1_manifest.json
+  oracle_generation_eval_report: reports/experiments/aligned_generation_oracle_v1/report.json
+  oracle_generation_model_compare_report: reports/experiments/aligned_generation_model_compare_v1/report.json
+  oracle_generation_model_compare_comparison: reports/experiments/aligned_generation_model_compare_v1/comparison.csv
+  report_contract: docs/eval_dataset_build/04_runner_adapter_and_report_output.md
+  scorecard_ingestion_manifest: reports/experiments/aligned_scorecard_ingestion_manifest_v1.yaml
+  ablation_and_model_compare_ingestion_manifest: reports/experiments/aligned_ablation_and_model_compare_ingestion_manifest_v1.yaml
+  extension_ingestion_manifest: reports/experiments/aligned_extension_ingestion_manifest_v1.yaml
+
+design_artifacts:
+  dataset_build_spec: docs/eval_dataset_build/dataset_build_spec_zh.md
+  router_stage_spec: docs/eval_dataset_build/01_aligned_router_eval_dataset.md
+  retrieval_stage_spec: docs/eval_dataset_build/02_routed_runtime_retrieval_scorecards.md
+  generation_stage_spec: docs/eval_dataset_build/03_oracle_generation_4domain_dataset.md
+  runner_adapter_report_stage_spec: docs/eval_dataset_build/04_runner_adapter_and_report_output.md
+
+artifacts:
+  D01_aligned_router_eval_dataset:
+    dataset_builder: src/eval/aligned_router_eval_dataset.py
+    dataset_inspector: src/eval/inspect_eval_dataset.py
+    router_runner: src/eval/aligned_router_eval_runner.py
+    router_ablation_runner: src/eval/aligned_router_ablation_runner.py
+    smoke_cases: data/eval/aligned_router_eval_smoke_v1.jsonl
+    dev_cases: data/eval/aligned_router_eval_dev_v1.jsonl
+    boundary_candidates: data/eval/aligned_router_eval_boundary_candidate_v1.jsonl
+    dataset_manifest: data/eval/aligned_router_eval_v1_manifest.json
+    dataset_schema: data/eval/aligned_router_eval_dev_v1_schema.md
+    smoke_report: reports/experiments/aligned_router_eval_v1/smoke/report.json
+    formal_report: reports/experiments/aligned_router_eval_v1/formal/report.json
+    ablation_report: reports/experiments/aligned_router_ablation_v1/report.json
+    ablation_comparison: reports/experiments/aligned_router_ablation_v1/comparison.csv
+    tests:
+      - tests/test_aligned_router_eval_dataset.py
+  D02_routed_runtime_retrieval_scorecards:
+    runtime_retrieval_runner: src/eval/aligned_runtime_retrieval_runner.py
+    runtime_retrieval_ablation_runner: src/eval/aligned_runtime_retrieval_ablation_runner.py
+    predictions: reports/experiments/aligned_runtime_retrieval_v1/predictions.jsonl
+    details: reports/experiments/aligned_runtime_retrieval_v1/details.jsonl
+    scores: reports/experiments/aligned_runtime_retrieval_v1/scores.jsonl
+    oracle_scorecard: reports/experiments/aligned_runtime_retrieval_v1/oracle_scorecard.csv
+    routed_scorecard: reports/experiments/aligned_runtime_retrieval_v1/routed_scorecard.csv
+    combined_scorecard: reports/experiments/aligned_runtime_retrieval_v1/scorecard.csv
+    failure_attribution: reports/experiments/aligned_runtime_retrieval_v1/failure_attribution.jsonl
+    report: reports/experiments/aligned_runtime_retrieval_v1/report.json
+    ablation_report: reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json
+    ablation_comparison: reports/experiments/aligned_runtime_retrieval_ablation_v1/comparison.csv
+    fixed_router_ingestion_manifest: reports/experiments/aligned_runtime_retrieval_fixed_router_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_aligned_runtime_retrieval_runner.py
+  D03_oracle_generation_4domain_dataset:
+    dataset_builder: src/eval/aligned_oracle_generation_dataset.py
+    generation_runner: src/eval/aligned_oracle_generation_runner.py
+    real_model_prediction_runner: src/inference/run_aligned_oracle_generation_models.py
+    model_compare_runner: src/eval/aligned_oracle_generation_model_compare_runner.py
+    dev_cases: data/eval/aligned_oracle_generation_dev_v1.jsonl
+    dataset_schema: data/eval/aligned_oracle_generation_dev_v1_schema.md
+    dataset_manifest: data/eval/aligned_oracle_generation_dev_v1_manifest.json
+    dataset_stats: reports/experiments/aligned_generation_oracle_v1/dataset_stats.json
+    predictions: reports/experiments/aligned_generation_oracle_v1/predictions.jsonl
+    traces: reports/experiments/aligned_generation_oracle_v1/traces.jsonl
+    details: reports/experiments/aligned_generation_oracle_v1/details.jsonl
+    scores: reports/experiments/aligned_generation_oracle_v1/scores.jsonl
+    manifest: reports/experiments/aligned_generation_oracle_v1/manifest.json
+    report: reports/experiments/aligned_generation_oracle_v1/report.json
+    model_compare_predictions:
+      base: reports/experiments/aligned_generation_model_compare_v1/predictions/base_predictions.jsonl
+      sft: reports/experiments/aligned_generation_model_compare_v1/predictions/sft_predictions.jsonl
+      dpo: reports/experiments/aligned_generation_model_compare_v1/predictions/dpo_predictions.jsonl
+    model_compare_report: reports/experiments/aligned_generation_model_compare_v1/report.json
+    model_compare_comparison: reports/experiments/aligned_generation_model_compare_v1/comparison.csv
+    tests:
+      - tests/test_aligned_oracle_generation.py
+  D04_runner_adapter_and_report_output:
+    scorecard_ingestion_validator: src/eval/scorecard_ingestion.py
+    scorecard_ingestion_manifest: reports/experiments/aligned_scorecard_ingestion_manifest_v1.yaml
+    extension_ingestion_manifest: reports/experiments/aligned_extension_ingestion_manifest_v1.yaml
+    accepted_reports:
+      - reports/experiments/aligned_router_eval_v1/formal/report.json
+      - reports/experiments/aligned_runtime_retrieval_v1/report.json
+      - reports/experiments/aligned_generation_oracle_v1/report.json
+    extension_accepted_reports:
+      - reports/experiments/aligned_router_ablation_v1/report.json
+      - reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json
+      - reports/experiments/aligned_generation_model_compare_v1/report.json
+    rejected_reports:
+      - reports/experiments/aligned_router_eval_v1/smoke/report.json
+      - reports/experiments/aligned_runtime_retrieval_v1_smoke/report.json
+    tests:
+      - tests/test_scorecard_ingestion.py
+
+last_verified:
+  at: 2026-06-15
+  stage_id: D04_runner_adapter_and_report_output
+  commands:
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/aligned_router_eval_v1/formal/report.json reports/experiments/aligned_runtime_retrieval_v1/report.json reports/experiments/aligned_generation_oracle_v1/report.json reports/experiments/aligned_router_eval_v1/smoke/report.json reports/experiments/aligned_runtime_retrieval_v1_smoke/report.json --output reports/experiments/aligned_scorecard_ingestion_manifest_v1.yaml
+    - structured Python D04 acceptance check for scorecard_ingestion_manifest_v1, accepted/rejected report counts, formal report paths, smoke rejection, and no direct case/details ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_aligned_oracle_generation.py tests\test_scorecard_ingestion.py tests\test_aligned_router_eval_dataset.py tests\test_aligned_runtime_retrieval_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.aligned_runtime_retrieval_ablation_runner --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --runtime-config configs/runtime/doc2dial_aligned.yaml --output-dir reports/experiments/aligned_runtime_retrieval_ablation_v1 --run-id aligned_runtime_retrieval_ablation_v1 --top-k 20
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.inference.run_aligned_oracle_generation_models --cases data/eval/aligned_oracle_generation_dev_v1.jsonl --output-dir reports/experiments/aligned_generation_model_compare_v1/predictions --models base sft dpo --max-new-tokens 96
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.aligned_oracle_generation_model_compare_runner --cases data/eval/aligned_oracle_generation_dev_v1.jsonl --output-dir reports/experiments/aligned_generation_model_compare_v1 --run-id aligned_generation_model_compare_v1 --prediction-dir reports/experiments/aligned_generation_model_compare_v1/predictions
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json reports/experiments/aligned_generation_model_compare_v1/report.json --output reports/experiments/aligned_ablation_and_model_compare_ingestion_manifest_v1.yaml
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_aligned_runtime_retrieval_runner.py tests\test_aligned_oracle_generation.py tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.aligned_router_ablation_runner --cases data/eval/aligned_router_eval_dev_v1.jsonl --runtime-config configs/runtime/doc2dial_aligned.yaml --output-dir reports/experiments/aligned_router_ablation_v1 --run-id aligned_router_ablation_v1 --validation-profile formal
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/aligned_router_ablation_v1/report.json --output reports/experiments/aligned_router_ablation_ingestion_manifest_v1.yaml
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.aligned_runtime_retrieval_ablation_runner --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --runtime-config configs/runtime/doc2dial_aligned.yaml --output-dir reports/experiments/aligned_runtime_retrieval_ablation_v1 --run-id aligned_runtime_retrieval_ablation_v1 --top-k 20
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json --output reports/experiments/aligned_runtime_retrieval_fixed_router_ingestion_manifest_v1.yaml
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/aligned_router_ablation_v1/report.json reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json reports/experiments/aligned_generation_model_compare_v1/report.json --output reports/experiments/aligned_extension_ingestion_manifest_v1.yaml
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_aligned_router_eval_dataset.py tests\test_aligned_runtime_retrieval_runner.py tests\test_scorecard_ingestion.py
+  result: D04 completed; D01/D02/D03 formal eval_report_v1 outputs are validated as aligned_main-ready. 2026-06-15 extensions add D01 router ablation, fixed-router D02 retrieval ablation, and D03 real-model comparison aggregate reports; extension reports pass scorecard_ingestion. D02 retrieval ablation fixes router_backend=keyword_tfidf and router_embedding_backend=tfidf, so retriever variants can be compared without changing route_accuracy.
+
+open_decisions: []
+
+decision_log:
+  - date: 2026-06-15
+    decision: start_dataset_build_layer
+    rationale: G05 scorecard scaffold is ready; next bottleneck is formal aligned case construction and runtime retrieval runner linkage.
+  - date: 2026-06-15
+    decision: add_runner_adapter_and_unified_report_stage
+    rationale: dataset cases must flow through normalized runner inputs, scores, and eval_report_v1 before G05 scorecard ingestion.
+  - date: 2026-06-15
+    decision: codex_boundary_cases_do_not_require_user_manual_approval
+    rationale: boundary cases may be generated and promoted by Codex if rubric-first construction, schema checks, duplicate checks, contamination checks, and forbidden-use boundaries pass.
+  - date: 2026-06-15
+    decision: d01_execute_40_case_smoke_before_120_case_dev
+    rationale: the 40-case smoke validates schema, ratio logic, boundary rubric, runner adapter, and report path before constructing the formal 120-case router dev set.
+  - date: 2026-06-15
+    decision: complete_D01_and_advance_to_D02
+    rationale: D01 acceptance criteria are satisfied by validated smoke/dev/candidate datasets, a schema and manifest, an eval_case_v1 router adapter, smoke/formal eval_report_v1 outputs, and regression tests.
+  - date: 2026-06-15
+    decision: complete_D02_and_advance_to_D03
+    rationale: D02 acceptance criteria are satisfied by a runtime retrieval runner that uses doc2dial_aligned.yaml, preserves doc_id+span_ids hit logic, separates oracle and routed scorecards, emits per-case failure attribution, and writes a unified eval_report_v1.
+  - date: 2026-06-15
+    decision: complete_D03_and_advance_to_D04
+    rationale: D03 acceptance criteria are satisfied by a 96-case four-domain oracle-evidence generation dev set, source_checked_gold labels, no training/hidden use, a generation-only runner, and a formal eval_report_v1 with oracle_evidence_generation boundaries.
+  - date: 2026-06-15
+    decision: complete_D04_and_finish_dataset_build_layer
+    rationale: D04 acceptance criteria are satisfied by explicit normalizer designs, unified report requirements, scorecard ingestion validation, smoke rejection, and a manifest that accepts only formal eval_report_v1 files without copying test cases or details into G05.
+  - date: 2026-06-15
+    decision: add_D02_routed_runtime_retrieval_ablation
+    rationale: D02 now compares tfidf, bm25_only, dense_only, and hybrid_rrf through the same routed runtime runner and publishes a formal aggregate eval_report_v1 while keeping per-variant reports diagnostic.
+  - date: 2026-06-15
+    decision: fix_D02_router_for_retrieval_ablation
+    rationale: D02 retrieval ablation now holds router_backend=keyword_tfidf and router_embedding_backend=tfidf constant, then varies only the retriever fields; current formal run has identical route_accuracy 0.781910 across all retrieval variants.
+  - date: 2026-06-15
+    decision: add_D03_real_model_oracle_generation_compare
+    rationale: D03 now evaluates base, SFT, and DPO predictions on the same 96 oracle-evidence cases through the same scorer and publishes a formal aggregate eval_report_v1 while keeping per-model reports diagnostic.
+  - date: 2026-06-15
+    decision: add_D01_router_backend_ablation
+    rationale: D01 now compares tfidf, bm25, keyword_tfidf, keyword_bm25, dense, and hybrid router backends on the same 120-case router dev set; keyword_tfidf remains the best baseline with domain_accuracy 0.813725 and cross_domain_misroute_rate 0.156863.
+
+next_action: dataset build layer complete; if updating G05 later, use eval_report_v1 reports or scorecard ingestion manifests as the input boundary and do not ingest cases, predictions, details, or scores directly.

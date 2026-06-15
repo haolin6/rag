@@ -42,8 +42,12 @@ class RoutedAgentEngine:
         *,
         domain_config_dir: Path | None = None,
         embedding_backend: str = "auto",
+        retrieval_variant: str | None = None,
         sentence_transformer_model: str | None = None,
         dense_index_backend: str = "none",
+        router_backend: str = "keyword_tfidf",
+        router_embedding_backend: str | None = None,
+        router_sentence_transformer_model: str | None = None,
         response_mode: str = "template",
         agent_backend: str = "native",
         model_path: Path | None = None,
@@ -70,6 +74,13 @@ class RoutedAgentEngine:
             return build_embedder(
                 backend=embedding_backend,
                 sentence_transformer_model=sentence_transformer_model,
+            )
+
+        def router_embedder_builder():
+            return build_embedder(
+                backend=router_embedding_backend or embedding_backend,
+                sentence_transformer_model=router_sentence_transformer_model
+                or sentence_transformer_model,
             )
 
         def reranker_builder():
@@ -103,11 +114,13 @@ class RoutedAgentEngine:
             query_rewrite_backend=query_rewrite_backend,
             retrieval_repair_config=retrieval_repair_config or RetrievalRepairConfig(),
             dense_index_backend=dense_index_backend,
+            retrieval_variant=retrieval_variant,
         )
         router = DomainRouter(
             specs=specs,
-            embedder_builder=embedder_builder,
+            embedder_builder=router_embedder_builder,
             query_expansion_mode=query_expansion_mode,
+            router_backend=router_backend,
         )
         fallback = FallbackAgent(
             domain_labels={spec.domain_id: spec.display_name for spec in registry.list_domains()}

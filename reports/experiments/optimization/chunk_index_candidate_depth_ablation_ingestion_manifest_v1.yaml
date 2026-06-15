@@ -1,0 +1,61 @@
+schema_version: "scorecard_ingestion_manifest_v1"
+created_at: "2026-06-15T05:17:20+00:00"
+track: "doc2dial_aligned_runtime"
+domain_set_id: "doc2dial_aligned_v1"
+target_scorecard_namespace: "aligned_main"
+details_are_not_ingested: true
+cases_are_not_ingested: true
+accepted_report_count: 1
+rejected_report_count: 0
+accepted_reports:
+  -
+    report_path: "reports\\experiments\\optimization\\chunk_index_candidate_depth_ablation_v1\\report.json"
+    run_id: "chunk_index_candidate_depth_ablation_v1"
+    track: "doc2dial_aligned_runtime"
+    domain_set_id: "doc2dial_aligned_v1"
+    result_type: "formal"
+    runtime_profile: "doc2dial_aligned_chunk_index_candidate_depth_ablation_v1"
+    case_set_id: "doc2dial_gold_retrieval_validation_v1"
+    scorecard_namespace: "aligned_main"
+    metric_count: 28
+    metric_names:
+      - "chunk_current_top20.oracle_span_hit_at_k"
+      - "chunk_current_top20.routed_span_hit_at_k"
+      - "chunk_current_top20.p95_latency_ms"
+      - "chunk_current_top20.avg_unique_doc_ratio"
+      - "chunk_small_overlap_top20.oracle_span_hit_at_k"
+      - "chunk_small_overlap_top20.routed_span_hit_at_k"
+      - "chunk_small_overlap_top20.p95_latency_ms"
+      - "chunk_small_overlap_top20.avg_unique_doc_ratio"
+      - "chunk_section_medium_top20.oracle_span_hit_at_k"
+      - "chunk_section_medium_top20.routed_span_hit_at_k"
+      - "chunk_section_medium_top20.p95_latency_ms"
+      - "chunk_section_medium_top20.avg_unique_doc_ratio"
+      - "tfidf_top50.oracle_span_hit_at_k"
+      - "tfidf_top50.routed_span_hit_at_k"
+      - "tfidf_top50.p95_latency_ms"
+      - "tfidf_top50.avg_unique_doc_ratio"
+      - "tfidf_top100.oracle_span_hit_at_k"
+      - "tfidf_top100.routed_span_hit_at_k"
+      - "tfidf_top100.p95_latency_ms"
+      - "tfidf_top100.avg_unique_doc_ratio"
+      - "bm25_tuned_top50.oracle_span_hit_at_k"
+      - "bm25_tuned_top50.routed_span_hit_at_k"
+      - "bm25_tuned_top50.p95_latency_ms"
+      - "bm25_tuned_top50.avg_unique_doc_ratio"
+      - "hybrid_candidate_union_top50.oracle_span_hit_at_k"
+      - "hybrid_candidate_union_top50.routed_span_hit_at_k"
+      - "hybrid_candidate_union_top50.p95_latency_ms"
+      - "hybrid_candidate_union_top50.avg_unique_doc_ratio"
+    accepted: true
+    rejection_reasons:
+rejected_reports:
+ingestion_boundary:
+  direct_inputs:
+    - "eval_report_v1 report.json"
+  non_inputs:
+    - "cases jsonl"
+    - "predictions jsonl"
+    - "details jsonl"
+    - "scores jsonl"
+  notes: "This manifest validates report readiness only; it does not write to G05."

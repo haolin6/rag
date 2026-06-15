@@ -1,0 +1,73 @@
+schema_version: "scorecard_ingestion_manifest_v1"
+created_at: "2026-06-15T04:55:51+00:00"
+track: "doc2dial_aligned_runtime"
+domain_set_id: "doc2dial_aligned_v1"
+target_scorecard_namespace: "aligned_main"
+details_are_not_ingested: true
+cases_are_not_ingested: true
+accepted_report_count: 1
+rejected_report_count: 0
+accepted_reports:
+  -
+    report_path: "reports\\experiments\\optimization\\retrieval_query_ablation_v1\\report.json"
+    run_id: "retrieval_query_ablation_v1"
+    track: "doc2dial_aligned_runtime"
+    domain_set_id: "doc2dial_aligned_v1"
+    result_type: "formal"
+    runtime_profile: "doc2dial_aligned_retrieval_query_ablation_v1"
+    case_set_id: "doc2dial_gold_retrieval_validation_v1"
+    scorecard_namespace: "aligned_main"
+    metric_count: 40
+    metric_names:
+      - "current_query_only.oracle_span_hit_at_20"
+      - "current_query_only.oracle_empty_result_rate"
+      - "current_query_only.oracle_context_span_hit_at_20"
+      - "current_query_only.oracle_direct_span_hit_at_20"
+      - "current_query_only.oracle_history_required_span_hit_at_20"
+      - "current_query_only.routed_runtime_span_hit_at_20"
+      - "current_query_only.routed_route_accuracy"
+      - "current_query_only.routed_span_hit_at_20_given_route_correct"
+      - "runtime_rewritten_query.oracle_span_hit_at_20"
+      - "runtime_rewritten_query.oracle_empty_result_rate"
+      - "runtime_rewritten_query.oracle_context_span_hit_at_20"
+      - "runtime_rewritten_query.oracle_direct_span_hit_at_20"
+      - "runtime_rewritten_query.oracle_history_required_span_hit_at_20"
+      - "runtime_rewritten_query.routed_runtime_span_hit_at_20"
+      - "runtime_rewritten_query.routed_route_accuracy"
+      - "runtime_rewritten_query.routed_span_hit_at_20_given_route_correct"
+      - "last_user_plus_query.oracle_span_hit_at_20"
+      - "last_user_plus_query.oracle_empty_result_rate"
+      - "last_user_plus_query.oracle_context_span_hit_at_20"
+      - "last_user_plus_query.oracle_direct_span_hit_at_20"
+      - "last_user_plus_query.oracle_history_required_span_hit_at_20"
+      - "last_user_plus_query.routed_runtime_span_hit_at_20"
+      - "last_user_plus_query.routed_route_accuracy"
+      - "last_user_plus_query.routed_span_hit_at_20_given_route_correct"
+      - "recent_2_turns_plus_query.oracle_span_hit_at_20"
+      - "recent_2_turns_plus_query.oracle_empty_result_rate"
+      - "recent_2_turns_plus_query.oracle_context_span_hit_at_20"
+      - "recent_2_turns_plus_query.oracle_direct_span_hit_at_20"
+      - "recent_2_turns_plus_query.oracle_history_required_span_hit_at_20"
+      - "recent_2_turns_plus_query.routed_runtime_span_hit_at_20"
+      - "recent_2_turns_plus_query.routed_route_accuracy"
+      - "recent_2_turns_plus_query.routed_span_hit_at_20_given_route_correct"
+      - "rule_resolved_retrieval_query.oracle_span_hit_at_20"
+      - "rule_resolved_retrieval_query.oracle_empty_result_rate"
+      - "rule_resolved_retrieval_query.oracle_context_span_hit_at_20"
+      - "rule_resolved_retrieval_query.oracle_direct_span_hit_at_20"
+      - "rule_resolved_retrieval_query.oracle_history_required_span_hit_at_20"
+      - "rule_resolved_retrieval_query.routed_runtime_span_hit_at_20"
+      - "rule_resolved_retrieval_query.routed_route_accuracy"
+      - "rule_resolved_retrieval_query.routed_span_hit_at_20_given_route_correct"
+    accepted: true
+    rejection_reasons:
+rejected_reports:
+ingestion_boundary:
+  direct_inputs:
+    - "eval_report_v1 report.json"
+  non_inputs:
+    - "cases jsonl"
+    - "predictions jsonl"
+    - "details jsonl"
+    - "scores jsonl"
+  notes: "This manifest validates report readiness only; it does not write to G05."

@@ -62,6 +62,8 @@ class DomainAgent:
     def retriever_trace_notes(self) -> list[str]:
         return [
             *self.retriever.embedder.notes,
+            f"retrieval_variant={self.retriever.retrieval_variant or 'default'}",
+            f"dense_index_backend={self.retriever.dense_index_backend}",
             f"rerank={self.retriever.reranker.backend_name}",
             *self.retriever.reranker.notes,
         ]

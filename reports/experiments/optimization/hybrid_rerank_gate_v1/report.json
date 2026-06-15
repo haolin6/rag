@@ -1,0 +1,582 @@
+{
+  "case_set_id": "doc2dial_gold_retrieval_validation_v1",
+  "case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "claim_boundary": {
+    "can_claim": [
+      "Layered router and retrieval diagnosis, optimization, and recomposition were evaluated.",
+      "Final selected profile is an eval candidate, not a committed production default."
+    ],
+    "cannot_claim": [
+      "Optional reranker is default unless separately enabled and validated.",
+      "Generation quality improved."
+    ]
+  },
+  "created_at": "2026-06-15T05:32:03+00:00",
+  "dataset_composition": {
+    "case_count": 1183,
+    "class_distribution": {
+      "answerable": 1183
+    },
+    "construction_methods": {
+      "dataset_native": 1183
+    },
+    "domains": {
+      "dmv": 359,
+      "ssa": 338,
+      "studentaid": 200,
+      "va": 286
+    },
+    "heldout_or_hidden_involved": false,
+    "label_strengths": {
+      "gold_span": 1183
+    },
+    "splits": {
+      "validation": 1183
+    }
+  },
+  "details_path": "variant_specific",
+  "domain_config_dir": "candidate_specific",
+  "domain_set_id": "doc2dial_aligned_v1",
+  "failure_slices": [],
+  "ingestion": {
+    "ingestion_status": "ready_for_scorecard_ingestion",
+    "rejection_reasons": [],
+    "required_fields_present": true,
+    "scorecard_namespace": "aligned_main"
+  },
+  "metrics": [
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_baseline_retriever.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.530854
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_baseline_retriever.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_baseline_retriever.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.78191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_baseline_retriever.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678919
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_baseline_retriever.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.352696
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_baseline_retriever.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 27.19365
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_baseline_retriever.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_baseline_retriever.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_baseline_retriever.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_baseline_retriever.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678571
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_baseline_retriever.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.352696
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_baseline_retriever.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 23.15626
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_optimized_retriever.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.530854
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_optimized_retriever.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_optimized_retriever.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.78191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_optimized_retriever.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678919
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_optimized_retriever.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.352696
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_router_optimized_retriever.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 27.41523
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_optimized_retriever.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_optimized_retriever.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_optimized_retriever.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_optimized_retriever.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678571
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_optimized_retriever.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.352696
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_optimized_retriever.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 24.88741
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_tfidf_top100_lexical_reranker.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.601014
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_tfidf_top100_lexical_reranker.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.702451
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_tfidf_top100_lexical_reranker.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_tfidf_top100_lexical_reranker.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.705357
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_tfidf_top100_lexical_reranker.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.400623
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_tfidf_top100_lexical_reranker.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 69.10538
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.553677
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.644125
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.649802
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.28278
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 17.92427
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50_lexical_reranker.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.588335
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50_lexical_reranker.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.688081
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50_lexical_reranker.route_accuracy",
+      "metric_type": "gate",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50_lexical_reranker.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.690476
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50_lexical_reranker.span_mrr",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.392901
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "optimized_router_hybrid_top50_lexical_reranker.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O08 final router/retrieval gate; optional reranker is not default unless selected.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv",
+      "threshold": null,
+      "value": 34.25072
+    }
+  ],
+  "prediction_path": "variant_specific",
+  "report_id": "hybrid_rerank_gate_v1_report",
+  "report_source_path": "reports/experiments/optimization/hybrid_rerank_gate_v1/report.json",
+  "result_type": "formal",
+  "run_id": "hybrid_rerank_gate_v1",
+  "runtime_profile": "doc2dial_aligned_hybrid_rerank_final_gate_v1",
+  "schema_version": "eval_report_v1",
+  "score_path": "variant_specific",
+  "selected_final_profile": {
+    "default_profile_change": false,
+    "final_report": "reports/experiments/optimization/final_router_retrieval_v1/report.json",
+    "interview_claim_boundary": {
+      "can_claim": [
+        "Layered router and retrieval diagnosis, optimization, and recomposition were evaluated.",
+        "Final selected profile is an eval candidate, not a committed production default."
+      ],
+      "cannot_claim": [
+        "Optional reranker is default unless separately enabled and validated.",
+        "Generation quality improved."
+      ]
+    },
+    "optional_profile_change": true,
+    "optional_variant": "optimized_router_tfidf_top100_lexical_reranker",
+    "selected_reranker": "none",
+    "selected_retriever": "tfidf_top20",
+    "selected_router": "alias_expansion"
+  },
+  "trace_path": "not_applicable",
+  "track": "doc2dial_aligned_runtime"
+}
