@@ -1,0 +1,1341 @@
+{
+  "case_set_id": "aligned_router_eval_dev_v1",
+  "case_source_path": "data/eval/aligned_router_eval_dev_v1.jsonl",
+  "claim_boundary": {
+    "allowed_claims": [
+      "O03 compared router profile/threshold candidates on the same D01 router dev set.",
+      "Only selected candidates and baseline were checked on D02 fixed TF-IDF routed retrieval.",
+      "No default runtime config, retriever variant, reranker, or generation path was changed."
+    ],
+    "disallowed_claims": [
+      "Generation quality improved.",
+      "A hidden set was created.",
+      "Regression candidates are training data.",
+      "A candidate should replace the runtime default without a later final gate."
+    ]
+  },
+  "created_at": "2026-06-15T04:33:16+00:00",
+  "dataset_composition": {
+    "case_count": 120,
+    "class_distribution": {
+      "boundary_or_fallback": 24,
+      "context_dependent_domain": 24,
+      "direct_single_domain": 72
+    },
+    "construction_methods": {
+      "codex_rubric_authored": 24,
+      "dataset_native": 96
+    },
+    "domains": {
+      "dmv": 26,
+      "fallback": 18,
+      "ssa": 25,
+      "studentaid": 26,
+      "va": 25
+    },
+    "heldout_or_hidden_involved": false,
+    "label_strengths": {
+      "rubric_only": 24,
+      "source_checked": 96
+    },
+    "splits": {
+      "dev": 120
+    }
+  },
+  "details_path": "candidate_specific",
+  "domain_config_dir": "candidate_specific",
+  "domain_set_id": "doc2dial_aligned_v1",
+  "failure_slices": [
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "baseline.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/baseline/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "baseline.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/baseline/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "baseline.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/baseline/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "baseline.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/baseline/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 4,
+      "failure_tag": "baseline.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/baseline/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "baseline.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/baseline/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "alias_expansion.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_expansion/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "alias_expansion.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_expansion/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "alias_expansion.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_expansion/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "alias_expansion.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_expansion/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 3,
+      "failure_tag": "alias_expansion.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_expansion/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 5,
+      "failure_tag": "alias_expansion.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_expansion/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 8,
+      "failure_tag": "threshold_0_25.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "threshold_0_25.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 6,
+      "failure_tag": "threshold_0_25.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 3,
+      "failure_tag": "threshold_0_25.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 4,
+      "failure_tag": "threshold_0_25.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "threshold_0_25.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "threshold_0_45.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "threshold_0_45.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 1,
+      "failure_tag": "threshold_0_45.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 4,
+      "failure_tag": "threshold_0_45.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "threshold_0_45.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 4,
+      "failure_tag": "threshold_0_55.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_55/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "threshold_0_55.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_55/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 4,
+      "failure_tag": "threshold_0_55.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_55/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 13,
+      "failure_tag": "threshold_0_55.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/threshold_0_55/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 8,
+      "failure_tag": "alias_threshold_0_25.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "alias_threshold_0_25.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 6,
+      "failure_tag": "alias_threshold_0_25.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 3,
+      "failure_tag": "alias_threshold_0_25.boundary_or_fallback.underspecified_short_query",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 3,
+      "failure_tag": "alias_threshold_0_25.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 5,
+      "failure_tag": "alias_threshold_0_25.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_25/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 7,
+      "failure_tag": "alias_threshold_0_45.boundary_or_fallback.cross_domain_ambiguous",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 2,
+      "failure_tag": "alias_threshold_0_45.boundary_or_fallback.keyword_distractor_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 1,
+      "failure_tag": "alias_threshold_0_45.boundary_or_fallback.out_of_scope",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 3,
+      "failure_tag": "alias_threshold_0_45.context_dependent_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_45/d01_router/details.jsonl"
+    },
+    {
+      "contributing_layers": [
+        "router"
+      ],
+      "count": 5,
+      "failure_tag": "alias_threshold_0_45.direct_single_domain",
+      "fix_route": "router_profile_threshold_or_boundary_rule_update",
+      "owner_layer": "router",
+      "primary_failure_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/alias_threshold_0_45/d01_router/details.jsonl"
+    }
+  ],
+  "ingestion": {
+    "ingestion_status": "ready_for_scorecard_ingestion",
+    "rejection_reasons": [],
+    "required_fields_present": true,
+    "scorecard_namespace": "aligned_main"
+  },
+  "metrics": [
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "baseline.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.813725
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "baseline.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.931373
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "baseline.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "baseline.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.156863
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "baseline.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.833333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "baseline.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline.d02_tfidf.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.530854
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline.d02_tfidf.route_accuracy",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.78191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline.d02_tfidf.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678919
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline.d02_tfidf.oracle_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline.d02_tfidf.routed_minus_oracle_gap",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.145393
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_expansion.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.901961
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_expansion.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.990196
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_expansion.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_expansion.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.068627
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_expansion.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.875
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_expansion.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.388889
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_expansion.d02_tfidf.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_expansion.d02_tfidf.route_accuracy",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_expansion.d02_tfidf.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678571
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_expansion.d02_tfidf.oracle_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_expansion.d02_tfidf.routed_minus_oracle_gap",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.098056
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_25.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.813725
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_25.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.931373
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_25.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.055556
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_25.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.156863
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_25.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.833333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_25.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.055556
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_45.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.813725
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_45.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.931373
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_45.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.555556
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_45.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.156863
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_45.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.833333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_45.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.555556
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_45.d02_tfidf.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.450549
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_45.d02_tfidf.route_accuracy",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.666948
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_45.d02_tfidf.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.675539
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_45.d02_tfidf.oracle_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_45.d02_tfidf.routed_minus_oracle_gap",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.225697
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_55.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.813725
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_55.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.931373
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_55.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.777778
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_55.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.156863
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_55.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.833333
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "threshold_0_55.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.777778
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_55.d02_tfidf.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.341505
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_55.d02_tfidf.route_accuracy",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.519019
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_55.d02_tfidf.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.65798
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_55.d02_tfidf.oracle_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "threshold_0_55.d02_tfidf.routed_minus_oracle_gap",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.334742
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_25.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.901961
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_25.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.990196
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_25.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.055556
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_25.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.068627
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_25.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.875
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_25.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.055556
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_45.aligned_domain_accuracy",
+      "metric_type": "gate",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.901961
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_45.aligned_top2_recall",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.990196
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_45.aligned_fallback_abstain_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.555556
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_45.aligned_cross_domain_misroute_rate",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.068627
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_45.aligned_context_domain_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.875
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E1 Router",
+      "metric_name": "alias_threshold_0_45.aligned_boundary_fallback_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O03 router candidate comparison; retrieval and generation are not changed.",
+      "owner_layer": "router",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.555556
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_threshold_0_45.d02_tfidf.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.504649
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_threshold_0_45.d02_tfidf.route_accuracy",
+      "metric_type": "gate",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.742181
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_threshold_0_45.d02_tfidf.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.679954
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_threshold_0_45.d02_tfidf.oracle_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "alias_threshold_0_45.d02_tfidf.routed_minus_oracle_gap",
+      "metric_type": "diagnostic",
+      "notes": "D02 fixed TF-IDF retrieval impact for selected router candidates.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.171598
+    }
+  ],
+  "prediction_path": "candidate_specific",
+  "regression_candidate_count": 27,
+  "report_id": "router_tuning_v1_report",
+  "report_source_path": "reports/experiments/optimization/router_tuning_v1/report.json",
+  "result_type": "formal",
+  "run_id": "router_tuning_v1",
+  "runtime_profile": "doc2dial_aligned_router_tuning_v1",
+  "schema_version": "eval_report_v1",
+  "score_path": "candidate_specific",
+  "selected_router_candidate": {
+    "acceptance": {
+      "minimum_d02_gate": true,
+      "minimum_router_gate": true,
+      "target_aligned_cross_domain_misroute_rate": true,
+      "target_aligned_domain_accuracy": true,
+      "target_aligned_top2_recall": true
+    },
+    "baseline_routed_retrieval": {
+      "aligned_runtime_span_hit_at_20": 0.530854,
+      "oracle_span_hit_at_20": 0.676247,
+      "route_accuracy": 0.78191,
+      "routed_minus_oracle_gap": 0.145393,
+      "span_hit_at_20_given_route_correct": 0.678919
+    },
+    "baseline_router_metrics": {
+      "aligned_boundary_fallback_accuracy": 0.388889,
+      "aligned_context_domain_accuracy": 0.833333,
+      "aligned_cross_domain_misroute_rate": 0.156863,
+      "aligned_domain_accuracy": 0.813725,
+      "aligned_fallback_abstain_rate": 0.388889,
+      "aligned_top2_recall": 0.931373,
+      "router_all_case_accuracy": 0.75
+    },
+    "candidate": "alias_expansion",
+    "default_runtime_changed": false,
+    "routed_retrieval_impact": {
+      "aligned_runtime_span_hit_at_20": 0.578191,
+      "oracle_span_hit_at_20": 0.676247,
+      "route_accuracy": 0.852071,
+      "routed_minus_oracle_gap": 0.098056,
+      "span_hit_at_20_given_route_correct": 0.678571
+    },
+    "router_metrics": {
+      "aligned_boundary_fallback_accuracy": 0.388889,
+      "aligned_context_domain_accuracy": 0.875,
+      "aligned_cross_domain_misroute_rate": 0.068627,
+      "aligned_domain_accuracy": 0.901961,
+      "aligned_fallback_abstain_rate": 0.388889,
+      "aligned_top2_recall": 0.990196,
+      "router_all_case_accuracy": 0.825
+    },
+    "schema_version": "selected_router_candidate_v1",
+    "selected_at": "2026-06-15T04:33:16+00:00",
+    "selected_router_backend": "keyword_tfidf",
+    "selected_router_config_path": "reports/experiments/optimization/router_tuning_v1/candidate_configs/alias_expansion/runtime.yaml",
+    "selected_router_input_variant": "current_runtime_input",
+    "selection_reason": "Best non-baseline candidate passed D01 and D02 minimum gates.",
+    "stage_id": "O03_router_keyword_profile_threshold_tuning"
+  },
+  "trace_path": "candidate_specific",
+  "track": "doc2dial_aligned_runtime"
+}

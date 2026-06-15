@@ -1,0 +1,411 @@
+{
+  "case_set_id": "doc2dial_gold_retrieval_validation_v1",
+  "case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "claim_boundary": {
+    "allowed_claims": [
+      "Candidate-depth, chunk variant, and index variant recall were compared without reranker conclusions.",
+      "Top50/top100 metrics are candidate-pool recall, not top20 answer evidence quality."
+    ],
+    "disallowed_claims": [
+      "Top100 result is a top20 baseline.",
+      "Reranker improved final quality.",
+      "Default runtime chunk or depth changed."
+    ]
+  },
+  "created_at": "2026-06-15T05:17:03+00:00",
+  "dataset_composition": {
+    "case_count": 1183,
+    "class_distribution": {
+      "answerable": 1183
+    },
+    "construction_methods": {
+      "dataset_native": 1183
+    },
+    "domains": {
+      "dmv": 359,
+      "ssa": 338,
+      "studentaid": 200,
+      "va": 286
+    },
+    "heldout_or_hidden_involved": false,
+    "label_strengths": {
+      "gold_span": 1183
+    },
+    "splits": {
+      "validation": 1183
+    }
+  },
+  "details_path": "variant_specific",
+  "domain_config_dir": "candidate_specific",
+  "domain_set_id": "doc2dial_aligned_v1",
+  "failure_slices": [],
+  "ingestion": {
+    "ingestion_status": "ready_for_scorecard_ingestion",
+    "rejection_reasons": [],
+    "required_fields_present": true,
+    "scorecard_namespace": "aligned_main"
+  },
+  "metrics": [
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_current_top20.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_current_top20.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_current_top20.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 25.1354
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_current_top20.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.594795
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_small_overlap_top20.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.480981
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_small_overlap_top20.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.408284
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_small_overlap_top20.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 62.50315
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_small_overlap_top20.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.34355
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_section_medium_top20.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.685545
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_section_medium_top20.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.584954
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_section_medium_top20.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 22.41741
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "chunk_section_medium_top20.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.629715
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top50.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.773457
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top50.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.666103
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top50.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 25.5992
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top50.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.502687
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top100.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.849535
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top100.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.726965
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top100.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 25.72429
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "tfidf_top100.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.430071
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "bm25_tuned_top50.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.759087
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "bm25_tuned_top50.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.650042
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "bm25_tuned_top50.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 5.8504
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "bm25_tuned_top50.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.581878
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "hybrid_candidate_union_top50.oracle_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.748098
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "hybrid_candidate_union_top50.routed_span_hit_at_k",
+      "metric_type": "gate",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.639899
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "hybrid_candidate_union_top50.p95_latency_ms",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 16.33368
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "hybrid_candidate_union_top50.avg_unique_doc_ratio",
+      "metric_type": "diagnostic",
+      "notes": "O07 candidate-depth/chunk/index ablation; reranker and generation are not part of the conclusion.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.517865
+    }
+  ],
+  "prediction_path": "variant_specific",
+  "report_id": "chunk_index_candidate_depth_ablation_v1_report",
+  "report_source_path": "reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/report.json",
+  "result_type": "formal",
+  "run_id": "chunk_index_candidate_depth_ablation_v1",
+  "runtime_profile": "doc2dial_aligned_chunk_index_candidate_depth_ablation_v1",
+  "schema_version": "eval_report_v1",
+  "score_path": "variant_specific",
+  "selected_candidate_depth": {
+    "candidate_recall_curve": "see candidate_depth_curve.csv",
+    "default_runtime_changed": false,
+    "latency_tradeoff": {
+      "baseline_p95_latency_ms": 25.1354,
+      "selected_p95_latency_ms": 25.72429
+    },
+    "oracle_gain": 0.173288,
+    "routed_gain": 0.148774,
+    "selected_candidate_depth": 100,
+    "selected_chunk_variant": "section_small",
+    "selected_index_variant": "tfidf_section_small",
+    "selected_variant": "tfidf_top100",
+    "selection_reason": "Best candidate-depth or chunk/index variant passed oracle and routed minimum gates."
+  },
+  "trace_path": "not_applicable",
+  "track": "doc2dial_aligned_runtime"
+}

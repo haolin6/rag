@@ -6,8 +6,18 @@ from collections.abc import Callable
 from sklearn.metrics.pairwise import cosine_similarity
 
 from src.rag.embeddings import Embedder
+from src.rag.retriever import Bm25Index
 from src.runtime.query_expansion import expand_query_for_routing, uses_routing_expansion
 from src.runtime.types import DomainSpec, RouterDecision
+
+ROUTER_BACKENDS = (
+    "tfidf_profile",
+    "bm25_profile",
+    "keyword_tfidf",
+    "keyword_bm25",
+    "dense_profile",
+    "hybrid_profile",
+)
 
 
 def _match_keywords(query_text: str, keywords: tuple[str, ...]) -> list[str]:
@@ -155,14 +165,19 @@ class DomainRouter:
         specs: dict[str, DomainSpec],
         embedder_builder: Callable[[], Embedder],
         query_expansion_mode: str = "adaptive",
+        router_backend: str = "keyword_tfidf",
     ) -> None:
         self.specs = specs
+        self.router_backend = router_backend.strip().lower()
+        if self.router_backend not in ROUTER_BACKENDS:
+            raise ValueError(f"Unsupported router backend: {router_backend}")
         self.embedder = embedder_builder()
         self.query_expansion_mode = query_expansion_mode
         self._domain_ids = sorted(specs)
         self._profile_texts = [self._build_profile_text(specs[item]) for item in self._domain_ids]
         self.embedder.fit(self._profile_texts)
         self._profile_embeddings = self.embedder.encode(self._profile_texts)
+        self._bm25_index = Bm25Index(self._profile_texts)
 
     def _build_profile_text(self, spec: DomainSpec) -> str:
         segments = [
@@ -195,14 +210,13 @@ class DomainRouter:
             scoring_query, expansion_rules = expand_query_for_routing(full_query)
         else:
             scoring_query, expansion_rules = full_query, ()
-        query_embedding = self.embedder.encode([scoring_query])
-        base_scores = cosine_similarity(query_embedding, self._profile_embeddings)[0]
+        base_scores = self._base_scores(scoring_query)
 
         scored_items: list[tuple[str, float, list[str]]] = []
         for domain_id, base_score in zip(self._domain_ids, base_scores, strict=True):
             spec = self.specs[domain_id]
             matched_keywords = _match_keywords(scoring_query, spec.routing_keywords)
-            keyword_boost = min(0.3, 0.08 * len(set(matched_keywords)))
+            keyword_boost = min(0.3, 0.08 * len(set(matched_keywords))) if self._uses_keyword_boost() else 0.0
             adjusted_score = max(0.0, float(base_score)) + keyword_boost
             scored_items.append((domain_id, adjusted_score, matched_keywords))
 
@@ -225,11 +239,16 @@ class DomainRouter:
         margin = max(0.0, top1_score - top2_score)
         confidence = min(0.99, max(0.05, 0.45 * softmax_top1 + 0.55 * min(1.0, top1_score + margin)))
 
-        reason_parts: list[str] = [f"top score {top1_score:.3f} vs {top2_domain} {top2_score:.3f}"]
+        reason_parts: list[str] = [
+            f"router_backend={self.router_backend}",
+            f"top score {top1_score:.3f} vs {top2_domain} {top2_score:.3f}",
+        ]
         if top1_keywords:
             reason_parts.append("matched keywords: " + ", ".join(top1_keywords))
-        else:
+        elif self.router_backend in {"tfidf_profile", "dense_profile", "hybrid_profile"}:
             reason_parts.append("semantic match from domain profile")
+        else:
+            reason_parts.append("lexical match from domain profile")
         matched_expansions = [rule.label for rule in expansion_rules if rule.domain == top1_domain]
         if matched_expansions:
             reason_parts.append("expanded signals: " + ", ".join(matched_expansions))
@@ -242,3 +261,31 @@ class DomainRouter:
             top2_domains=top2_domains,
             raw_scores={domain_id: score for domain_id, score, _ in ranked},
         )
+
+    def _uses_keyword_boost(self) -> bool:
+        return self.router_backend in {"keyword_tfidf", "keyword_bm25"}
+
+    def _vector_scores(self, scoring_query: str) -> list[float]:
+        query_embedding = self.embedder.encode([scoring_query])
+        return [float(score) for score in cosine_similarity(query_embedding, self._profile_embeddings)[0]]
+
+    def _bm25_scores(self, scoring_query: str) -> list[float]:
+        raw_scores = [float(score) for score in self._bm25_index.score(scoring_query)]
+        max_score = max(raw_scores, default=0.0)
+        if max_score <= 0.0:
+            return [0.0 for _ in raw_scores]
+        return [score / max_score for score in raw_scores]
+
+    def _base_scores(self, scoring_query: str) -> list[float]:
+        if self.router_backend in {"tfidf_profile", "keyword_tfidf", "dense_profile"}:
+            return self._vector_scores(scoring_query)
+        if self.router_backend in {"bm25_profile", "keyword_bm25"}:
+            return self._bm25_scores(scoring_query)
+        if self.router_backend == "hybrid_profile":
+            vector_scores = self._vector_scores(scoring_query)
+            bm25_scores = self._bm25_scores(scoring_query)
+            return [
+                0.5 * max(0.0, vector_score) + 0.5 * bm25_score
+                for vector_score, bm25_score in zip(vector_scores, bm25_scores, strict=True)
+            ]
+        raise ValueError(f"Unsupported router backend: {self.router_backend}")

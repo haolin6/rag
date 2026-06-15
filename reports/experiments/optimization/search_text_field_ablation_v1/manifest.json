@@ -1,0 +1,36 @@
+{
+  "case_set_id": "doc2dial_gold_retrieval_validation_v1",
+  "case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "created_at": "2026-06-15T05:03:21+00:00",
+  "default_runtime_changed": false,
+  "domain_set_id": "doc2dial_aligned_v1",
+  "notes": {
+    "candidate_indexes_are_temporary": true,
+    "chunk_boundaries_changed": false,
+    "generation_used": false,
+    "gold_labels_changed": false,
+    "query_variant_changed": false
+  },
+  "output_paths": {
+    "comparison": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+    "per_bucket_comparison": "reports/experiments/optimization/search_text_field_ablation_v1/per_bucket_comparison.csv",
+    "per_domain_comparison": "reports/experiments/optimization/search_text_field_ablation_v1/per_domain_comparison.csv",
+    "report": "reports/experiments/optimization/search_text_field_ablation_v1/report.json",
+    "selected_search_text_variant": "reports/experiments/optimization/search_text_field_ablation_v1/selected_search_text_variant.md"
+  },
+  "result_type": "formal",
+  "run_id": "search_text_field_ablation_v1",
+  "runtime_config_path": "reports/experiments/optimization/router_tuning_v1/candidate_configs/alias_expansion/runtime.yaml",
+  "runtime_profile": "doc2dial_aligned_search_text_field_ablation_v1",
+  "schema_version": "eval_run_manifest_v1",
+  "selected_search_text_variant": "baseline_search_text",
+  "track": "doc2dial_aligned_runtime",
+  "variants": [
+    "baseline_search_text",
+    "title_heading_augmented",
+    "neighbor_heading_augmented",
+    "metadata_augmented",
+    "field_weighted_title",
+    "policy_phrase_augmented"
+  ]
+}

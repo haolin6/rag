@@ -16,6 +16,7 @@ from src.runtime.config_loader import (
 from src.runtime.engine import RoutedAgentEngine
 from src.runtime.run_logging import write_run_log
 from src.runtime.types import AgentRequest
+from src.runtime.router import ROUTER_BACKENDS
 
 
 STATIC_DIR = REPO_ROOT / "web" / "static"
@@ -29,6 +30,9 @@ class ChatRequest(BaseModel):
     runtime_config: str = str(DEFAULT_RUNTIME_CONFIG_PATH)
     embedding_backend: str = ""
     sentence_transformer_model: str = ""
+    router_backend: str = ""
+    router_embedding_backend: str = ""
+    router_sentence_transformer_model: str = ""
     agent_backend: str = "native"
     response_mode: str = "template"
     orchestration: str = "classic"
@@ -52,6 +56,11 @@ def _resolve_settings(payload: ChatRequest) -> dict[str, Any]:
         "embedding_backend": payload.embedding_backend or config.embedding_backend,
         "sentence_transformer_model": payload.sentence_transformer_model
         or config.sentence_transformer_model,
+        "router_backend": payload.router_backend or config.router_backend,
+        "router_embedding_backend": payload.router_embedding_backend
+        or config.router_embedding_backend,
+        "router_sentence_transformer_model": payload.router_sentence_transformer_model
+        or config.router_sentence_transformer_model,
         "agent_backend": payload.agent_backend or config.agent_backend,
         "response_mode": payload.response_mode or config.response_mode,
         "orchestration": payload.orchestration or config.orchestration,
@@ -72,6 +81,15 @@ def _get_engine(payload: ChatRequest) -> RoutedAgentEngine:
     settings = _resolve_settings(payload)
     if settings["embedding_backend"] not in {"auto", "tfidf", "sentence-transformers", "hybrid"}:
         raise HTTPException(status_code=400, detail="Unsupported embedding backend.")
+    if settings["router_backend"] not in ROUTER_BACKENDS:
+        raise HTTPException(status_code=400, detail="Unsupported router backend.")
+    if settings["router_embedding_backend"] and settings["router_embedding_backend"] not in {
+        "auto",
+        "tfidf",
+        "sentence-transformers",
+        "hybrid",
+    }:
+        raise HTTPException(status_code=400, detail="Unsupported router embedding backend.")
     if settings["agent_backend"] not in {"native", "langchain"}:
         raise HTTPException(status_code=400, detail="Unsupported agent backend.")
     if settings["response_mode"] not in {"template", "local-model"}:
@@ -85,6 +103,9 @@ def _get_engine(payload: ChatRequest) -> RoutedAgentEngine:
         str(settings["domain_config_dir"]),
         settings["embedding_backend"],
         settings["sentence_transformer_model"],
+        settings["router_backend"],
+        settings["router_embedding_backend"],
+        settings["router_sentence_transformer_model"],
         settings["agent_backend"],
         settings["response_mode"],
         settings["orchestration"],
@@ -101,6 +122,9 @@ def _get_engine(payload: ChatRequest) -> RoutedAgentEngine:
             domain_config_dir=settings["domain_config_dir"],
             embedding_backend=settings["embedding_backend"],
             sentence_transformer_model=settings["sentence_transformer_model"],
+            router_backend=settings["router_backend"],
+            router_embedding_backend=settings["router_embedding_backend"] or None,
+            router_sentence_transformer_model=settings["router_sentence_transformer_model"] or None,
             response_mode=settings["response_mode"],
             agent_backend=settings["agent_backend"],
             model_path=Path(settings["model_path"]) if settings["response_mode"] == "local-model" else None,
@@ -145,7 +169,7 @@ def health() -> dict[str, Any]:
 def model_tiers() -> dict[str, Any]:
     return {
         "default": {
-            "domain_router": "hybrid dense router",
+            "domain_router": "keyword + TF-IDF domain-profile router",
             "retrieval": "hybrid BM25 + sentence-transformers + RRF RAG + cross-encoder rerank",
             "domain_agent": "template generator",
             "reviewers": "small deterministic reviewer agents",

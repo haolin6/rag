@@ -1,0 +1,572 @@
+{
+  "case_set_id": "doc2dial_gold_retrieval_validation_v1",
+  "case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "claim_boundary": {
+    "allowed_claims": [
+      "Retrieval query construction variants were compared on oracle-domain retrieval and routed runtime simulation.",
+      "Router candidate, retriever backend, search_text, chunks, reranker, and generation remained unchanged."
+    ],
+    "disallowed_claims": [
+      "Default runtime query rewriting changed.",
+      "Search_text or chunking improved.",
+      "Generation quality improved."
+    ]
+  },
+  "created_at": "2026-06-15T04:55:29+00:00",
+  "dataset_composition": {
+    "case_count": 1183,
+    "class_distribution": {
+      "answerable": 1183
+    },
+    "construction_methods": {
+      "dataset_native": 1183
+    },
+    "domains": {
+      "dmv": 359,
+      "ssa": 338,
+      "studentaid": 200,
+      "va": 286
+    },
+    "heldout_or_hidden_involved": false,
+    "label_strengths": {
+      "gold_span": 1183
+    },
+    "splits": {
+      "validation": 1183
+    }
+  },
+  "details_path": "variant_specific",
+  "domain_config_dir": "reports/experiments/optimization/router_tuning_v1/candidate_configs/alias_expansion/domains",
+  "domain_set_id": "doc2dial_aligned_v1",
+  "failure_slices": [],
+  "ingestion": {
+    "ingestion_status": "ready_for_scorecard_ingestion",
+    "rejection_reasons": [],
+    "required_fields_present": true,
+    "scorecard_namespace": "aligned_main"
+  },
+  "metrics": [
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.oracle_empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.oracle_context_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.oracle_direct_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.897868
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.oracle_history_required_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.routed_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.routed_route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "current_query_only.routed_span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678571
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.oracle_empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.oracle_context_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.oracle_direct_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.897868
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.oracle_history_required_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.routed_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.routed_route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "runtime_rewritten_query.routed_span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678571
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.71344
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.oracle_empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.oracle_context_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.318493
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.oracle_direct_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.842873
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.oracle_history_required_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.318493
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.routed_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.612003
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.routed_route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "last_user_plus_query.routed_span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.718254
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.71344
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.oracle_empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.oracle_context_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.585616
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.oracle_direct_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.755331
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.oracle_history_required_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.585616
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.routed_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.611158
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.routed_route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "recent_2_turns_plus_query.routed_span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.717262
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.728656
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.oracle_empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.oracle_context_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.386986
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.oracle_direct_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.840629
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.oracle_history_required_span_hit_at_20",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.386986
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.routed_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.625528
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.routed_route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "rule_resolved_retrieval_query.routed_span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O05 retrieval query construction ablation; router, search_text, chunking, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.734127
+    }
+  ],
+  "prediction_path": "variant_specific",
+  "report_id": "retrieval_query_ablation_v1_report",
+  "report_source_path": "reports/experiments/optimization/retrieval_query_ablation_v1/report.json",
+  "result_type": "formal",
+  "run_id": "retrieval_query_ablation_v1",
+  "runtime_profile": "doc2dial_aligned_retrieval_query_ablation_v1",
+  "schema_version": "eval_report_v1",
+  "score_path": "variant_specific",
+  "selected_retrieval_query_variant": {
+    "baseline_oracle": {
+      "oracle_context_span_hit_at_20": 0.0,
+      "oracle_direct_span_hit_at_20": 0.897868,
+      "oracle_empty_result_rate": 0.0,
+      "oracle_history_required_span_hit_at_20": 0.0,
+      "oracle_span_hit_at_20": 0.676247
+    },
+    "baseline_routed": {
+      "routed_route_accuracy": 0.852071,
+      "routed_runtime_span_hit_at_20": 0.578191,
+      "routed_span_hit_at_20_given_route_correct": 0.678571
+    },
+    "default_runtime_changed": false,
+    "oracle_impact": {
+      "oracle_context_span_hit_at_20": 0.0,
+      "oracle_direct_span_hit_at_20": 0.897868,
+      "oracle_empty_result_rate": 0.0,
+      "oracle_history_required_span_hit_at_20": 0.0,
+      "oracle_span_hit_at_20": 0.676247
+    },
+    "routed_impact": {
+      "routed_route_accuracy": 0.852071,
+      "routed_runtime_span_hit_at_20": 0.578191,
+      "routed_span_hit_at_20_given_route_correct": 0.678571
+    },
+    "schema_version": "selected_retrieval_query_variant_v1",
+    "selected_at": "2026-06-15T04:55:29+00:00",
+    "selected_retrieval_query_variant": "current_query_only",
+    "selection_reason": "No non-baseline query construction variant passed the oracle gate.",
+    "stage_id": "O05_retrieval_query_construction_ablation"
+  },
+  "trace_path": "not_applicable",
+  "track": "doc2dial_aligned_runtime"
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "hybrid_rerank_gate_v1_final",
+  "schema_version": "eval_run_manifest_v1",
+  "selected": {
+    "default_profile_change": false,
+    "final_report": "reports/experiments/optimization/final_router_retrieval_v1/report.json",
+    "interview_claim_boundary": {
+      "can_claim": [
+        "Layered router and retrieval diagnosis, optimization, and recomposition were evaluated.",
+        "Final selected profile is an eval candidate, not a committed production default."
+      ],
+      "cannot_claim": [
+        "Optional reranker is default unless separately enabled and validated.",
+        "Generation quality improved."
+      ]
+    },
+    "optional_profile_change": true,
+    "optional_variant": "optimized_router_tfidf_top100_lexical_reranker",
+    "selected_reranker": "none",
+    "selected_retriever": "tfidf_top20",
+    "selected_router": "alias_expansion"
+  }
+}

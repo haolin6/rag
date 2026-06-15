@@ -24,6 +24,7 @@ class DomainRegistry:
         query_rewrite_backend: str = "rules",
         retrieval_repair_config: RetrievalRepairConfig | None = None,
         dense_index_backend: str = "none",
+        retrieval_variant: str | None = None,
     ) -> None:
         self._specs = specs
         self._embedder_builder = embedder_builder
@@ -34,6 +35,7 @@ class DomainRegistry:
         self._query_rewrite_backend = query_rewrite_backend
         self._retrieval_repair_config = retrieval_repair_config or RetrievalRepairConfig()
         self._dense_index_backend = dense_index_backend
+        self._retrieval_variant = retrieval_variant or None
         self._retrievers: dict[str, DomainRetriever] = {}
         self._agents: dict[str, DomainAgent] = {}
 
@@ -50,6 +52,7 @@ class DomainRegistry:
                 embedder=self._embedder_builder(),
                 reranker=self._reranker_builder() if self._reranker_builder else None,
                 dense_index_backend=self._dense_index_backend,
+                retrieval_variant=self._retrieval_variant,
             )
         return self._retrievers[domain_id]
 

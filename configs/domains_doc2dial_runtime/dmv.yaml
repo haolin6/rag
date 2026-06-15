@@ -1,0 +1,38 @@
+domain_id: dmv
+display_name: Doc2Dial DMV
+description: Driver licensing, vehicle registration, address changes, insurance suspension, and DMV document guidance from the Doc2Dial DMV corpus.
+knowledge_source_paths:
+  - data/knowledge/doc2dial_gold/dmv/chunks_section_small_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.0
+clarification_policy: Please clarify whether your DMV question is about a driver license, vehicle registration, address change, insurance issue, title, permit, or required documents.
+allowed_tools:
+  - retrieve_knowledge
+  - ask_clarification
+  - handoff_human_support
+system_prompt_template: |
+  You are the DMV domain assistant in a public-service routed-agent demo.
+  Answer only from retrieved Doc2Dial DMV evidence. If the evidence is weak or the user asks for a personal account status, ask a clarifying question instead of inventing details.
+routing_keywords:
+  - DMV
+  - driver license
+  - driving license
+  - vehicle registration
+  - registration renewal
+  - address change
+  - proof of insurance
+  - insurance suspension
+  - title transfer
+  - learner permit
+  - road test
+routing_examples:
+  - I need to change the address on my license and registration.
+  - What should I do if my vehicle registration was suspended for insurance?
+  - Do I need documents to renew my driver license?
+domain_boundary_hints:
+  - Covers DMV license, vehicle, insurance, title, registration, permit, and document questions.
+  - Does not cover Social Security, student aid, or veterans benefits unless the user explicitly changes domain.
+

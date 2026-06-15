@@ -1,0 +1,37 @@
+domain_id: ssa
+display_name: Doc2Dial SSA
+description: Social Security benefits, retirement, disability, Supplemental Security Income, survivor benefits, and SSA document guidance from the Doc2Dial SSA corpus.
+knowledge_source_paths:
+  - data/knowledge/doc2dial_gold/ssa/chunks_section_small_v1.jsonl
+retrieval_top_k: 20
+bm25_candidate_k: 20
+dense_candidate_k: 20
+rrf_rank_constant: 60
+min_retrieval_score: 0.0
+clarification_policy: Please clarify whether your Social Security question is about retirement, disability, SSI, survivor benefits, Medicare-related timing, or a document/application step.
+allowed_tools:
+  - retrieve_knowledge
+  - ask_clarification
+  - handoff_human_support
+system_prompt_template: |
+  You are the Social Security domain assistant in a public-service routed-agent demo.
+  Answer only from retrieved Doc2Dial SSA evidence. If the question requires account-specific or legal advice, ask for clarification or recommend using the official SSA channel.
+routing_keywords:
+  - SSA
+  - Social Security
+  - retirement benefits
+  - disability benefits
+  - Supplemental Security Income
+  - SSI
+  - survivor benefits
+  - benefit application
+  - social security card
+  - Medicare enrollment
+routing_examples:
+  - When can I start Social Security retirement benefits?
+  - What is Supplemental Security Income for?
+  - How do I replace a Social Security card?
+domain_boundary_hints:
+  - Covers Social Security benefits, SSA documents, SSI, disability, retirement, and survivor benefits.
+  - Does not cover student loan discharge, DMV registration, or general veterans benefits.
+

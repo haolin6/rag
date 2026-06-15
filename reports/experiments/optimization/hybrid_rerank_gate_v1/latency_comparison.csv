@@ -1,0 +1,8 @@
+variant,p95_latency_ms
+baseline_router_baseline_retriever,27.19365
+optimized_router_baseline_retriever,23.15626
+baseline_router_optimized_retriever,27.41523
+optimized_router_optimized_retriever,24.88741
+optimized_router_tfidf_top100_lexical_reranker,69.10538
+optimized_router_hybrid_top50,17.92427
+optimized_router_hybrid_top50_lexical_reranker,34.25072

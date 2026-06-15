@@ -1,0 +1,43 @@
+schema_version: selected_router_candidate_v1
+selected_at: '2026-06-15T04:33:16+00:00'
+stage_id: O03_router_keyword_profile_threshold_tuning
+candidate: alias_expansion
+selected_router_input_variant: current_runtime_input
+selected_router_backend: keyword_tfidf
+selected_router_config_path: reports/experiments/optimization/router_tuning_v1/candidate_configs/alias_expansion/runtime.yaml
+default_runtime_changed: false
+selection_reason: Best non-baseline candidate passed D01 and D02 minimum gates.
+router_metrics:
+  router_all_case_accuracy: 0.825
+  aligned_domain_accuracy: 0.901961
+  aligned_top2_recall: 0.990196
+  aligned_fallback_abstain_rate: 0.388889
+  aligned_cross_domain_misroute_rate: 0.068627
+  aligned_context_domain_accuracy: 0.875
+  aligned_boundary_fallback_accuracy: 0.388889
+routed_retrieval_impact:
+  aligned_runtime_span_hit_at_20: 0.578191
+  route_accuracy: 0.852071
+  span_hit_at_20_given_route_correct: 0.678571
+  oracle_span_hit_at_20: 0.676247
+  routed_minus_oracle_gap: 0.098056
+baseline_router_metrics:
+  router_all_case_accuracy: 0.75
+  aligned_domain_accuracy: 0.813725
+  aligned_top2_recall: 0.931373
+  aligned_fallback_abstain_rate: 0.388889
+  aligned_cross_domain_misroute_rate: 0.156863
+  aligned_context_domain_accuracy: 0.833333
+  aligned_boundary_fallback_accuracy: 0.388889
+baseline_routed_retrieval:
+  aligned_runtime_span_hit_at_20: 0.530854
+  route_accuracy: 0.78191
+  span_hit_at_20_given_route_correct: 0.678919
+  oracle_span_hit_at_20: 0.676247
+  routed_minus_oracle_gap: 0.145393
+acceptance:
+  target_aligned_domain_accuracy: true
+  target_aligned_cross_domain_misroute_rate: true
+  target_aligned_top2_recall: true
+  minimum_router_gate: true
+  minimum_d02_gate: true

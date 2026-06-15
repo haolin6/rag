@@ -1,0 +1,94 @@
+schema_version: "scorecard_ingestion_manifest_v1"
+created_at: "2026-06-15T05:32:17+00:00"
+track: "doc2dial_aligned_runtime"
+domain_set_id: "doc2dial_aligned_v1"
+target_scorecard_namespace: "aligned_main"
+details_are_not_ingested: true
+cases_are_not_ingested: true
+accepted_report_count: 2
+rejected_report_count: 0
+accepted_reports:
+  -
+    report_path: "reports\\experiments\\optimization\\hybrid_rerank_gate_v1\\report.json"
+    run_id: "hybrid_rerank_gate_v1"
+    track: "doc2dial_aligned_runtime"
+    domain_set_id: "doc2dial_aligned_v1"
+    result_type: "formal"
+    runtime_profile: "doc2dial_aligned_hybrid_rerank_final_gate_v1"
+    case_set_id: "doc2dial_gold_retrieval_validation_v1"
+    scorecard_namespace: "aligned_main"
+    metric_count: 42
+    metric_names:
+      - "baseline_router_baseline_retriever.aligned_runtime_span_hit_at_20"
+      - "baseline_router_baseline_retriever.oracle_span_hit_at_20"
+      - "baseline_router_baseline_retriever.route_accuracy"
+      - "baseline_router_baseline_retriever.span_hit_at_20_given_route_correct"
+      - "baseline_router_baseline_retriever.span_mrr"
+      - "baseline_router_baseline_retriever.p95_latency_ms"
+      - "optimized_router_baseline_retriever.aligned_runtime_span_hit_at_20"
+      - "optimized_router_baseline_retriever.oracle_span_hit_at_20"
+      - "optimized_router_baseline_retriever.route_accuracy"
+      - "optimized_router_baseline_retriever.span_hit_at_20_given_route_correct"
+      - "optimized_router_baseline_retriever.span_mrr"
+      - "optimized_router_baseline_retriever.p95_latency_ms"
+      - "baseline_router_optimized_retriever.aligned_runtime_span_hit_at_20"
+      - "baseline_router_optimized_retriever.oracle_span_hit_at_20"
+      - "baseline_router_optimized_retriever.route_accuracy"
+      - "baseline_router_optimized_retriever.span_hit_at_20_given_route_correct"
+      - "baseline_router_optimized_retriever.span_mrr"
+      - "baseline_router_optimized_retriever.p95_latency_ms"
+      - "optimized_router_optimized_retriever.aligned_runtime_span_hit_at_20"
+      - "optimized_router_optimized_retriever.oracle_span_hit_at_20"
+      - "optimized_router_optimized_retriever.route_accuracy"
+      - "optimized_router_optimized_retriever.span_hit_at_20_given_route_correct"
+      - "optimized_router_optimized_retriever.span_mrr"
+      - "optimized_router_optimized_retriever.p95_latency_ms"
+      - "optimized_router_tfidf_top100_lexical_reranker.aligned_runtime_span_hit_at_20"
+      - "optimized_router_tfidf_top100_lexical_reranker.oracle_span_hit_at_20"
+      - "optimized_router_tfidf_top100_lexical_reranker.route_accuracy"
+      - "optimized_router_tfidf_top100_lexical_reranker.span_hit_at_20_given_route_correct"
+      - "optimized_router_tfidf_top100_lexical_reranker.span_mrr"
+      - "optimized_router_tfidf_top100_lexical_reranker.p95_latency_ms"
+      - "optimized_router_hybrid_top50.aligned_runtime_span_hit_at_20"
+      - "optimized_router_hybrid_top50.oracle_span_hit_at_20"
+      - "optimized_router_hybrid_top50.route_accuracy"
+      - "optimized_router_hybrid_top50.span_hit_at_20_given_route_correct"
+      - "optimized_router_hybrid_top50.span_mrr"
+      - "optimized_router_hybrid_top50.p95_latency_ms"
+      - "optimized_router_hybrid_top50_lexical_reranker.aligned_runtime_span_hit_at_20"
+      - "optimized_router_hybrid_top50_lexical_reranker.oracle_span_hit_at_20"
+      - "optimized_router_hybrid_top50_lexical_reranker.route_accuracy"
+      - "optimized_router_hybrid_top50_lexical_reranker.span_hit_at_20_given_route_correct"
+      - "optimized_router_hybrid_top50_lexical_reranker.span_mrr"
+      - "optimized_router_hybrid_top50_lexical_reranker.p95_latency_ms"
+    accepted: true
+    rejection_reasons:
+  -
+    report_path: "reports\\experiments\\optimization\\final_router_retrieval_v1\\report.json"
+    run_id: "hybrid_rerank_gate_v1_final"
+    track: "doc2dial_aligned_runtime"
+    domain_set_id: "doc2dial_aligned_v1"
+    result_type: "formal"
+    runtime_profile: "doc2dial_aligned_final_router_retrieval_v1"
+    case_set_id: "doc2dial_gold_retrieval_validation_v1"
+    scorecard_namespace: "aligned_main"
+    metric_count: 6
+    metric_names:
+      - "optimized_router_baseline_retriever.aligned_runtime_span_hit_at_20"
+      - "optimized_router_baseline_retriever.oracle_span_hit_at_20"
+      - "optimized_router_baseline_retriever.route_accuracy"
+      - "optimized_router_baseline_retriever.span_hit_at_20_given_route_correct"
+      - "optimized_router_baseline_retriever.span_mrr"
+      - "optimized_router_baseline_retriever.p95_latency_ms"
+    accepted: true
+    rejection_reasons:
+rejected_reports:
+ingestion_boundary:
+  direct_inputs:
+    - "eval_report_v1 report.json"
+  non_inputs:
+    - "cases jsonl"
+    - "predictions jsonl"
+    - "details jsonl"
+    - "scores jsonl"
+  notes: "This manifest validates report readiness only; it does not write to G05."

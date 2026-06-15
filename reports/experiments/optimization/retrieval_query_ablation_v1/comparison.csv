@@ -1,0 +1,6 @@
+variant,selected,oracle_gate,oracle_span_hit_at_20,oracle_empty_result_rate,oracle_context_span_hit_at_20,oracle_direct_span_hit_at_20,oracle_history_required_span_hit_at_20,routed_runtime_span_hit_at_20,routed_route_accuracy,routed_span_hit_at_20_given_route_correct,history_helpful_count,history_harmful_count,selection_notes
+current_query_only,True,pass,0.676247,0.0,0.0,0.897868,0.0,0.578191,0.852071,0.678571,0,0,No non-baseline query construction variant passed the oracle gate.
+runtime_rewritten_query,False,fail,0.676247,0.0,0.0,0.897868,0.0,0.578191,0.852071,0.678571,0,0,
+last_user_plus_query,False,fail,0.71344,0.0,0.318493,0.842873,0.318493,0.612003,0.852071,0.718254,111,67,
+recent_2_turns_plus_query,False,fail,0.71344,0.0,0.585616,0.755331,0.585616,0.611158,0.852071,0.717262,220,176,
+rule_resolved_retrieval_query,False,fail,0.728656,0.0,0.386986,0.840629,0.386986,0.625528,0.852071,0.734127,130,68,

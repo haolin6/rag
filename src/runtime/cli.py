@@ -29,6 +29,7 @@ from src.runtime.query_expansion import (
     QUERY_REWRITE_BACKENDS,
     rewrite_query_for_domain,
 )
+from src.runtime.router import ROUTER_BACKENDS
 from src.runtime.config_loader import (
     DEFAULT_RUNTIME_CONFIG_PATH,
     REPO_ROOT,
@@ -56,8 +57,12 @@ def _resolve_runtime_args(args: argparse.Namespace) -> RuntimeConfig:
     args.domain_config_dir = str(_pick_arg(args, "domain_config_dir", config))
     args.knowledge_variant = _pick_arg(args, "knowledge_variant", config)
     args.embedding_backend = _pick_arg(args, "embedding_backend", config)
+    args.retrieval_variant = _pick_arg(args, "retrieval_variant", config)
     args.sentence_transformer_model = _pick_arg(args, "sentence_transformer_model", config)
     args.dense_index_backend = _pick_arg(args, "dense_index_backend", config)
+    args.router_backend = _pick_arg(args, "router_backend", config)
+    args.router_embedding_backend = _pick_arg(args, "router_embedding_backend", config)
+    args.router_sentence_transformer_model = _pick_arg(args, "router_sentence_transformer_model", config)
     args.agent_backend = _pick_arg(args, "agent_backend", config)
     args.response_mode = _pick_arg(args, "response_mode", config)
     args.model_path = str(_pick_arg(args, "model_path", config))
@@ -121,8 +126,12 @@ def _load_engine(args: argparse.Namespace) -> RoutedAgentEngine:
     return RoutedAgentEngine.from_defaults(
         domain_config_dir=Path(args.domain_config_dir),
         embedding_backend=args.embedding_backend,
+        retrieval_variant=args.retrieval_variant or None,
         sentence_transformer_model=args.sentence_transformer_model,
         dense_index_backend=args.dense_index_backend,
+        router_backend=args.router_backend,
+        router_embedding_backend=args.router_embedding_backend or None,
+        router_sentence_transformer_model=args.router_sentence_transformer_model or None,
         response_mode=args.response_mode,
         agent_backend=args.agent_backend,
         model_path=Path(args.model_path) if args.model_path else None,
@@ -159,8 +168,12 @@ def _runtime_log_metadata(args: argparse.Namespace) -> dict[str, Any]:
         "domain_config_dir": args.domain_config_dir,
         "knowledge_variant": args.knowledge_variant,
         "embedding_backend": args.embedding_backend,
+        "retrieval_variant": args.retrieval_variant,
         "sentence_transformer_model": args.sentence_transformer_model,
         "dense_index_backend": args.dense_index_backend,
+        "router_backend": args.router_backend,
+        "router_embedding_backend": args.router_embedding_backend,
+        "router_sentence_transformer_model": args.router_sentence_transformer_model,
         "agent_backend": args.agent_backend,
         "response_mode": args.response_mode,
         "orchestration": getattr(args, "orchestration", "classic"),
@@ -493,6 +506,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Embedding backend for router and retrieval.",
     )
     common.add_argument(
+        "--retrieval-variant",
+        default=None,
+        choices=["", "bm25_only", "dense_only", "hybrid_rrf"],
+        help="Optional retriever variant override used by ablation runners.",
+    )
+    common.add_argument(
         "--sentence-transformer-model",
         default=None,
         help="Local sentence-transformers model path to enable dense retrieval.",
@@ -502,6 +521,23 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         choices=["none", "faiss"],
         help="Optional local dense vector index backend. Falls back to in-memory dense retrieval if unavailable.",
+    )
+    common.add_argument(
+        "--router-backend",
+        default=None,
+        choices=ROUTER_BACKENDS,
+        help="Router scoring backend for domain-profile matching.",
+    )
+    common.add_argument(
+        "--router-embedding-backend",
+        default=None,
+        choices=["", "auto", "tfidf", "sentence-transformers", "hybrid"],
+        help="Optional router-only embedding backend. Empty means reuse --embedding-backend.",
+    )
+    common.add_argument(
+        "--router-sentence-transformer-model",
+        default=None,
+        help="Optional router-only sentence-transformers model path for dense router variants.",
     )
     common.add_argument(
         "--agent-backend",

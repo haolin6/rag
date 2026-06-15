@@ -1,0 +1,69 @@
+schema_version: "scorecard_ingestion_manifest_v1"
+created_at: "2026-06-15T05:03:45+00:00"
+track: "doc2dial_aligned_runtime"
+domain_set_id: "doc2dial_aligned_v1"
+target_scorecard_namespace: "aligned_main"
+details_are_not_ingested: true
+cases_are_not_ingested: true
+accepted_report_count: 1
+rejected_report_count: 0
+accepted_reports:
+  -
+    report_path: "reports\\experiments\\optimization\\search_text_field_ablation_v1\\report.json"
+    run_id: "search_text_field_ablation_v1"
+    track: "doc2dial_aligned_runtime"
+    domain_set_id: "doc2dial_aligned_v1"
+    result_type: "formal"
+    runtime_profile: "doc2dial_aligned_search_text_field_ablation_v1"
+    case_set_id: "doc2dial_gold_retrieval_validation_v1"
+    scorecard_namespace: "aligned_main"
+    metric_count: 36
+    metric_names:
+      - "baseline_search_text.oracle_span_hit_at_20"
+      - "baseline_search_text.aligned_runtime_span_hit_at_20"
+      - "baseline_search_text.gold_chunk_coverage_rate"
+      - "baseline_search_text.empty_result_rate"
+      - "baseline_search_text.route_accuracy"
+      - "baseline_search_text.span_hit_at_20_given_route_correct"
+      - "title_heading_augmented.oracle_span_hit_at_20"
+      - "title_heading_augmented.aligned_runtime_span_hit_at_20"
+      - "title_heading_augmented.gold_chunk_coverage_rate"
+      - "title_heading_augmented.empty_result_rate"
+      - "title_heading_augmented.route_accuracy"
+      - "title_heading_augmented.span_hit_at_20_given_route_correct"
+      - "neighbor_heading_augmented.oracle_span_hit_at_20"
+      - "neighbor_heading_augmented.aligned_runtime_span_hit_at_20"
+      - "neighbor_heading_augmented.gold_chunk_coverage_rate"
+      - "neighbor_heading_augmented.empty_result_rate"
+      - "neighbor_heading_augmented.route_accuracy"
+      - "neighbor_heading_augmented.span_hit_at_20_given_route_correct"
+      - "metadata_augmented.oracle_span_hit_at_20"
+      - "metadata_augmented.aligned_runtime_span_hit_at_20"
+      - "metadata_augmented.gold_chunk_coverage_rate"
+      - "metadata_augmented.empty_result_rate"
+      - "metadata_augmented.route_accuracy"
+      - "metadata_augmented.span_hit_at_20_given_route_correct"
+      - "field_weighted_title.oracle_span_hit_at_20"
+      - "field_weighted_title.aligned_runtime_span_hit_at_20"
+      - "field_weighted_title.gold_chunk_coverage_rate"
+      - "field_weighted_title.empty_result_rate"
+      - "field_weighted_title.route_accuracy"
+      - "field_weighted_title.span_hit_at_20_given_route_correct"
+      - "policy_phrase_augmented.oracle_span_hit_at_20"
+      - "policy_phrase_augmented.aligned_runtime_span_hit_at_20"
+      - "policy_phrase_augmented.gold_chunk_coverage_rate"
+      - "policy_phrase_augmented.empty_result_rate"
+      - "policy_phrase_augmented.route_accuracy"
+      - "policy_phrase_augmented.span_hit_at_20_given_route_correct"
+    accepted: true
+    rejection_reasons:
+rejected_reports:
+ingestion_boundary:
+  direct_inputs:
+    - "eval_report_v1 report.json"
+  non_inputs:
+    - "cases jsonl"
+    - "predictions jsonl"
+    - "details jsonl"
+    - "scores jsonl"
+  notes: "This manifest validates report readiness only; it does not write to G05."

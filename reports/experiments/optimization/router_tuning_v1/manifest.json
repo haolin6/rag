@@ -1,0 +1,40 @@
+{
+  "base_runtime_config_path": "configs/runtime/doc2dial_aligned.yaml",
+  "candidates": [
+    "baseline",
+    "alias_expansion",
+    "threshold_0_25",
+    "threshold_0_45",
+    "threshold_0_55",
+    "alias_threshold_0_25",
+    "alias_threshold_0_45"
+  ],
+  "case_count": 120,
+  "case_set_id": "aligned_router_eval_dev_v1",
+  "case_source_path": "data/eval/aligned_router_eval_dev_v1.jsonl",
+  "created_at": "2026-06-15T04:33:16+00:00",
+  "default_runtime_changed": false,
+  "domain_set_id": "doc2dial_aligned_v1",
+  "git_sha": "not_available",
+  "notes": {
+    "d02_reports_are_diagnostic": true,
+    "generation_used": false,
+    "individual_router_reports_are_diagnostic": true,
+    "regression_candidates_are_not_training_or_hidden": true,
+    "retriever_variant_changed": false
+  },
+  "output_paths": {
+    "comparison": "reports/experiments/optimization/router_tuning_v1/comparison.csv",
+    "regression_cases": "reports/experiments/optimization/router_tuning_v1/regression_cases.jsonl",
+    "report": "reports/experiments/optimization/router_tuning_v1/report.json",
+    "selected_router_candidate": "reports/experiments/optimization/router_tuning_v1/selected_router_candidate.yaml"
+  },
+  "result_type": "formal",
+  "retrieval_case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "run_id": "router_tuning_v1",
+  "runtime_profile": "doc2dial_aligned_router_tuning_v1",
+  "schema_version": "eval_run_manifest_v1",
+  "selected_candidate": "alias_expansion",
+  "split": "dev",
+  "track": "doc2dial_aligned_runtime"
+}

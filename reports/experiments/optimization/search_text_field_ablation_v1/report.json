@@ -1,0 +1,501 @@
+{
+  "case_set_id": "doc2dial_gold_retrieval_validation_v1",
+  "case_source_path": "data/eval/doc2dial_gold_retrieval_validation_v1.jsonl",
+  "claim_boundary": {
+    "allowed_claims": [
+      "Search_text field candidates were evaluated with temporary variant indexes.",
+      "Gold doc_id/span_ids, chunk boundaries, query construction, router, reranker, and generation were unchanged."
+    ],
+    "disallowed_claims": [
+      "Default knowledge files were modified.",
+      "Generated answers or reference answers were added to search_text.",
+      "Generation quality improved."
+    ]
+  },
+  "created_at": "2026-06-15T05:03:21+00:00",
+  "dataset_composition": {
+    "case_count": 1183,
+    "class_distribution": {
+      "answerable": 1183
+    },
+    "construction_methods": {
+      "dataset_native": 1183
+    },
+    "domains": {
+      "dmv": 359,
+      "ssa": 338,
+      "studentaid": 200,
+      "va": 286
+    },
+    "heldout_or_hidden_involved": false,
+    "label_strengths": {
+      "gold_span": 1183
+    },
+    "splits": {
+      "validation": 1183
+    }
+  },
+  "details_path": "variant_specific",
+  "domain_config_dir": "candidate_specific",
+  "domain_set_id": "doc2dial_aligned_v1",
+  "failure_slices": [],
+  "ingestion": {
+    "ingestion_status": "ready_for_scorecard_ingestion",
+    "rejection_reasons": [],
+    "required_fields_present": true,
+    "scorecard_namespace": "aligned_main"
+  },
+  "metrics": [
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_search_text.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.676247
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_search_text.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.578191
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_search_text.gold_chunk_coverage_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 1.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_search_text.empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_search_text.route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "baseline_search_text.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.678571
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "title_heading_augmented.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.631445
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "title_heading_augmented.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.53508
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "title_heading_augmented.gold_chunk_coverage_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 1.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "title_heading_augmented.empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "title_heading_augmented.route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "title_heading_augmented.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.627976
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "neighbor_heading_augmented.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.579882
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "neighbor_heading_augmented.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.496196
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "neighbor_heading_augmented.gold_chunk_coverage_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 1.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "neighbor_heading_augmented.empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "neighbor_heading_augmented.route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "neighbor_heading_augmented.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.582341
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "metadata_augmented.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.610313
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "metadata_augmented.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.519865
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "metadata_augmented.gold_chunk_coverage_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 1.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "metadata_augmented.empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "metadata_augmented.route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "metadata_augmented.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.610119
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "field_weighted_title.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.57481
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "field_weighted_title.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.484362
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "field_weighted_title.gold_chunk_coverage_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 1.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "field_weighted_title.empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "field_weighted_title.route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "field_weighted_title.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.568452
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "policy_phrase_augmented.oracle_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.67202
+    },
+    {
+      "blocking_level": "warning",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "policy_phrase_augmented.aligned_runtime_span_hit_at_20",
+      "metric_type": "gate",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.572274
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "policy_phrase_augmented.gold_chunk_coverage_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 1.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "policy_phrase_augmented.empty_result_rate",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.0
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "policy_phrase_augmented.route_accuracy",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.852071
+    },
+    {
+      "blocking_level": "info",
+      "gate_status": "not_configured",
+      "layer": "E2 Retrieval",
+      "metric_name": "policy_phrase_augmented.span_hit_at_20_given_route_correct",
+      "metric_type": "diagnostic",
+      "notes": "O06 search_text field ablation; gold labels, chunk boundaries, query variant, router, and generation unchanged.",
+      "owner_layer": "retrieval",
+      "source_path": "reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv",
+      "threshold": null,
+      "value": 0.671627
+    }
+  ],
+  "prediction_path": "variant_specific",
+  "report_id": "search_text_field_ablation_v1_report",
+  "report_source_path": "reports/experiments/optimization/search_text_field_ablation_v1/report.json",
+  "result_type": "formal",
+  "run_id": "search_text_field_ablation_v1",
+  "runtime_profile": "doc2dial_aligned_search_text_field_ablation_v1",
+  "schema_version": "eval_report_v1",
+  "score_path": "variant_specific",
+  "selected_search_text_variant": {
+    "default_runtime_changed": false,
+    "fields_added": "none",
+    "fields_forbidden": "gold labels, generated answers, reference answers, hidden labels",
+    "oracle_gain": 0.0,
+    "routed_gain": 0.0,
+    "selected_search_text_variant": "baseline_search_text",
+    "selection_reason": "No non-baseline search_text variant passed oracle and routed minimum gates."
+  },
+  "trace_path": "not_applicable",
+  "track": "doc2dial_aligned_runtime"
+}

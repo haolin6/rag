@@ -1,0 +1,7 @@
+variant,run_id,aligned_boundary_fallback_accuracy,aligned_context_domain_accuracy,aligned_cross_domain_misroute_rate,aligned_domain_accuracy,aligned_fallback_abstain_rate,aligned_top2_recall
+current_runtime_input,router_input_ablation_v1_current_runtime_input,0.388889,0.833333,0.156863,0.813725,0.388889,0.931373
+query_only,router_input_ablation_v1_query_only,0.388889,0.416667,0.470588,0.509804,0.388889,0.705882
+last_user_plus_query,router_input_ablation_v1_last_user_plus_query,0.388889,0.458333,0.45098,0.539216,0.388889,0.705882
+recent_2_turns_plus_query,router_input_ablation_v1_recent_2_turns_plus_query,0.388889,0.416667,0.411765,0.578431,0.388889,0.745098
+recent_4_messages_plus_query,router_input_ablation_v1_recent_4_messages_plus_query,0.388889,0.625,0.343137,0.637255,0.388889,0.833333
+rule_resolved_query,router_input_ablation_v1_rule_resolved_query,0.388889,0.458333,0.470588,0.519608,0.388889,0.715686

@@ -1,0 +1,438 @@
+schema_version: eval_optimization_state_v1
+updated_at: 2026-06-15
+current_stage: completed
+status: completed
+parent_dataset_build_state: docs/eval_dataset_build/dataset_build_state.yaml
+main_spec: docs/eval_optimization/optimization_spec_zh.md
+execution_protocol: docs/eval_optimization/00_optimization_protocol.md
+readiness_check: docs/eval_optimization/09_goal_mode_readiness_check.md
+
+domain_set:
+  track: doc2dial_aligned_runtime
+  domain_set_id: doc2dial_aligned_v1
+  domains:
+    - dmv
+    - ssa
+    - studentaid
+    - va
+
+baseline_evidence:
+  router_best_baseline:
+    variant: keyword_tfidf
+    source_path: reports/experiments/aligned_router_ablation_v1/comparison.csv
+    aligned_domain_accuracy: 0.813725
+    aligned_top2_recall: 0.931373
+    aligned_cross_domain_misroute_rate: 0.156863
+    aligned_context_domain_accuracy: 0.833333
+    aligned_boundary_fallback_accuracy: 0.388889
+  retrieval_best_baseline:
+    variant: tfidf
+    source_path: reports/experiments/aligned_runtime_retrieval_ablation_v1/comparison.csv
+    aligned_runtime_span_hit_at_20: 0.530854
+    oracle_span_hit_at_20: 0.676247
+    route_accuracy: 0.781910
+    span_hit_at_20_given_route_correct: 0.678919
+    routed_minus_oracle_gap: 0.145393
+  fixed_router_constraint:
+    router_backend: keyword_tfidf
+    router_embedding_backend: tfidf
+    source_path: reports/experiments/aligned_runtime_retrieval_ablation_v1/report.json
+
+active_constraints:
+  - current_stage_scoped_implementation
+  - do_not_modify_runtime_code_until_stage_implementation_starts
+  - do_not_modify_configs_until_stage_acceptance_requires_variant_config
+  - do_not_create_hidden_set
+  - do_not_use_eval_failures_as_training_data
+  - keep_router_and_retrieval_metrics_separate
+  - retrieval_hit_requires_doc_id_plus_span_ids_overlap
+  - official_scorecard_ingestion_requires_eval_report_v1
+  - generation_review_loop_and_safety_are_out_of_scope
+  - failed_optimization_keeps_baseline_unless_gate_passes
+  - implementation_stage_must_add_tests_before_claiming_improvement
+
+stage_index:
+  O01_router_failure_analysis: docs/eval_optimization/01_router_failure_analysis.md
+  O02_router_input_resolution_ablation: docs/eval_optimization/02_router_input_resolution_ablation.md
+  O03_router_keyword_profile_threshold_tuning: docs/eval_optimization/03_router_keyword_profile_threshold_tuning.md
+  O04_retrieval_failure_analysis: docs/eval_optimization/04_retrieval_failure_analysis.md
+  O05_retrieval_query_construction_ablation: docs/eval_optimization/05_retrieval_query_construction_ablation.md
+  O06_search_text_field_ablation: docs/eval_optimization/06_search_text_field_ablation.md
+  O07_chunk_index_candidate_depth_ablation: docs/eval_optimization/07_chunk_index_candidate_depth_ablation.md
+  O08_hybrid_rerank_final_gate: docs/eval_optimization/08_hybrid_rerank_final_gate.md
+
+planned_outputs:
+  goal_mode_readiness_check: docs/eval_optimization/09_goal_mode_readiness_check.md
+  router_failure_analysis_report: reports/experiments/optimization/router_failure_analysis_v1/report.md
+  router_failure_slices: reports/experiments/optimization/router_failure_analysis_v1/router_failure_slices.csv
+  router_confusion_matrix: reports/experiments/optimization/router_failure_analysis_v1/router_confusion_matrix.csv
+  router_input_ablation_report: reports/experiments/optimization/router_input_ablation_v1/report.json
+  router_input_ablation_comparison: reports/experiments/optimization/router_input_ablation_v1/comparison.csv
+  router_input_ablation_bucket_comparison: reports/experiments/optimization/router_input_ablation_v1/bucket_comparison.csv
+  router_input_ablation_ingestion_manifest: reports/experiments/optimization/router_input_ablation_ingestion_manifest_v1.yaml
+  router_tuning_report: reports/experiments/optimization/router_tuning_v1/report.json
+  router_tuning_ingestion_manifest: reports/experiments/optimization/router_tuning_ingestion_manifest_v1.yaml
+  router_boundary_regression_candidates: data/eval/router_boundary_regression_candidate_v1.jsonl
+  retrieval_failure_analysis_report: reports/experiments/optimization/retrieval_failure_analysis_v1/report.md
+  retrieval_failure_slices: reports/experiments/optimization/retrieval_failure_analysis_v1/retrieval_failure_slices.csv
+  retrieval_variant_win_loss: reports/experiments/optimization/retrieval_failure_analysis_v1/retrieval_variant_win_loss.csv
+  retrieval_failure_examples: reports/experiments/optimization/retrieval_failure_analysis_v1/retrieval_failure_examples.jsonl
+  retrieval_hard_regression_candidates: data/eval/retrieval_hard_regression_candidate_v1.jsonl
+  retrieval_query_ablation_report: reports/experiments/optimization/retrieval_query_ablation_v1/report.json
+  retrieval_query_ablation_ingestion_manifest: reports/experiments/optimization/retrieval_query_ablation_ingestion_manifest_v1.yaml
+  search_text_field_ablation_report: reports/experiments/optimization/search_text_field_ablation_v1/report.json
+  search_text_field_ablation_ingestion_manifest: reports/experiments/optimization/search_text_field_ablation_ingestion_manifest_v1.yaml
+  chunk_index_candidate_depth_ablation_report: reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/report.json
+  chunk_index_candidate_depth_ablation_ingestion_manifest: reports/experiments/optimization/chunk_index_candidate_depth_ablation_ingestion_manifest_v1.yaml
+  hybrid_rerank_gate_report: reports/experiments/optimization/hybrid_rerank_gate_v1/report.json
+  final_router_retrieval_report: reports/experiments/optimization/final_router_retrieval_v1/report.json
+  final_router_retrieval_comparison: reports/experiments/optimization/final_router_retrieval_v1/comparison.csv
+  final_router_retrieval_ingestion_manifest: reports/experiments/optimization/final_router_retrieval_ingestion_manifest_v1.yaml
+
+completed_stages:
+  - O01_router_failure_analysis
+  - O02_router_input_resolution_ablation
+  - O03_router_keyword_profile_threshold_tuning
+  - O04_retrieval_failure_analysis
+  - O05_retrieval_query_construction_ablation
+  - O06_search_text_field_ablation
+  - O07_chunk_index_candidate_depth_ablation
+  - O08_hybrid_rerank_final_gate
+
+artifacts:
+  O01_router_failure_analysis:
+    status: completed
+    stage_doc: docs/eval_optimization/01_router_failure_analysis.md
+    analyzer: src/eval/router_failure_analysis.py
+    outputs:
+      report: reports/experiments/optimization/router_failure_analysis_v1/report.md
+      router_confusion_matrix: reports/experiments/optimization/router_failure_analysis_v1/router_confusion_matrix.csv
+      router_failure_slices: reports/experiments/optimization/router_failure_analysis_v1/router_failure_slices.csv
+      router_failure_examples: reports/experiments/optimization/router_failure_analysis_v1/router_failure_examples.jsonl
+      runtime_router_failure_overlap: reports/experiments/optimization/router_failure_analysis_v1/runtime_router_failure_overlap.csv
+    tests:
+      - tests/test_router_failure_analysis.py
+    result:
+      d01_router_cases: 120
+      d01_router_failures: 30
+      d01_failures_with_gold_in_top2: 12
+      d02_runtime_cases: 1183
+      d02_primary_router_failures: 258
+      next_hypothesis: O02 should test history-aware router input, but O03 keyword/profile/boundary tuning remains required because direct and boundary failures are at least as prominent as context failures.
+  O02_router_input_resolution_ablation:
+    status: completed_no_change
+    stage_doc: docs/eval_optimization/02_router_input_resolution_ablation.md
+    runner: src/eval/router_input_ablation_runner.py
+    outputs:
+      report: reports/experiments/optimization/router_input_ablation_v1/report.json
+      comparison: reports/experiments/optimization/router_input_ablation_v1/comparison.csv
+      bucket_comparison: reports/experiments/optimization/router_input_ablation_v1/bucket_comparison.csv
+      history_helpful_cases: reports/experiments/optimization/router_input_ablation_v1/history_helpful_cases.jsonl
+      history_harmful_cases: reports/experiments/optimization/router_input_ablation_v1/history_harmful_cases.jsonl
+      ingestion_manifest: reports/experiments/optimization/router_input_ablation_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_router_input_ablation_runner.py
+      - tests/test_scorecard_ingestion.py
+    selected_candidate:
+      router_input_variant: current_runtime_input
+      default_runtime_changed: false
+    result:
+      current_runtime_input_domain_accuracy: 0.813725
+      current_runtime_input_context_accuracy: 0.833333
+      best_non_current_variant: recent_4_messages_plus_query
+      best_non_current_domain_accuracy: 0.637255
+      best_non_current_context_accuracy: 0.625
+      conclusion: No reduced-history or query-only input variant passed the baseline gate; keep current runtime input and move to O03 keyword/profile/threshold tuning.
+  O03_router_keyword_profile_threshold_tuning:
+    status: completed_candidate_selected
+    stage_doc: docs/eval_optimization/03_router_keyword_profile_threshold_tuning.md
+    runner: src/eval/router_tuning_runner.py
+    outputs:
+      report: reports/experiments/optimization/router_tuning_v1/report.json
+      comparison: reports/experiments/optimization/router_tuning_v1/comparison.csv
+      selected_router_candidate: reports/experiments/optimization/router_tuning_v1/selected_router_candidate.yaml
+      regression_cases: reports/experiments/optimization/router_tuning_v1/regression_cases.jsonl
+      data_eval_regression_candidates: data/eval/router_boundary_regression_candidate_v1.jsonl
+      ingestion_manifest: reports/experiments/optimization/router_tuning_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_router_tuning_runner.py
+      - tests/test_scorecard_ingestion.py
+    selected_candidate:
+      candidate: alias_expansion
+      selected_router_input_variant: current_runtime_input
+      selected_router_backend: keyword_tfidf
+      selected_router_config_path: reports/experiments/optimization/router_tuning_v1/candidate_configs/alias_expansion/runtime.yaml
+      default_runtime_changed: false
+    result:
+      baseline_aligned_domain_accuracy: 0.813725
+      selected_aligned_domain_accuracy: 0.901961
+      baseline_aligned_top2_recall: 0.931373
+      selected_aligned_top2_recall: 0.990196
+      baseline_aligned_cross_domain_misroute_rate: 0.156863
+      selected_aligned_cross_domain_misroute_rate: 0.068627
+      baseline_aligned_boundary_fallback_accuracy: 0.388889
+      selected_aligned_boundary_fallback_accuracy: 0.388889
+      baseline_d02_tfidf_hit_at_20: 0.530854
+      selected_d02_tfidf_hit_at_20: 0.578191
+      baseline_d02_route_accuracy: 0.78191
+      selected_d02_route_accuracy: 0.852071
+      regression_candidate_count: 27
+      conclusion: Alias/profile expansion passed router and D02 TF-IDF runtime retrieval minimum gates; threshold-only candidates either damaged D02 routed retrieval or degraded fallback behavior, so threshold was not selected.
+  O04_retrieval_failure_analysis:
+    status: completed
+    stage_doc: docs/eval_optimization/04_retrieval_failure_analysis.md
+    analyzer: src/eval/retrieval_failure_analysis.py
+    outputs:
+      report: reports/experiments/optimization/retrieval_failure_analysis_v1/report.md
+      manifest: reports/experiments/optimization/retrieval_failure_analysis_v1/manifest.json
+      retrieval_failure_slices: reports/experiments/optimization/retrieval_failure_analysis_v1/retrieval_failure_slices.csv
+      retrieval_variant_win_loss: reports/experiments/optimization/retrieval_failure_analysis_v1/retrieval_variant_win_loss.csv
+      retrieval_failure_examples: reports/experiments/optimization/retrieval_failure_analysis_v1/retrieval_failure_examples.jsonl
+      hard_regression_candidates: data/eval/retrieval_hard_regression_candidate_v1.jsonl
+      runtime_variants:
+        tfidf: reports/experiments/optimization/retrieval_failure_analysis_v1/runtime_variants/tfidf
+        bm25_only: reports/experiments/optimization/retrieval_failure_analysis_v1/runtime_variants/bm25_only
+        dense_only: reports/experiments/optimization/retrieval_failure_analysis_v1/runtime_variants/dense_only
+        hybrid_rrf: reports/experiments/optimization/retrieval_failure_analysis_v1/runtime_variants/hybrid_rrf
+        tfidf_top100: reports/experiments/optimization/retrieval_failure_analysis_v1/runtime_variants_top100/tfidf
+    tests:
+      - tests/test_retrieval_failure_analysis.py
+    result:
+      route_correct_cases: 1008
+      tfidf_route_correct_retriever_misses: 324
+      hard_regression_candidate_count: 320
+      top_retrieval_failure_buckets:
+        history_required_miss: 292
+        all_sparse_miss: 257
+        candidate_depth_miss: 176
+        true_hard_miss: 135
+        dense_rescue: 78
+        metadata_missing_miss: 77
+        bm25_only_hit: 67
+      query_construction_priority: high
+      search_text_priority: medium
+      chunk_or_candidate_depth_priority: high
+      hybrid_rerank_priority: medium
+      conclusion: O05 should prioritize history-aware retrieval query construction; O06 should inspect title/section/search_text coverage; O07 should test candidate depth because 176 misses are recoverable by TF-IDF top100; O08 should consider hybrid/rerank only after query and index-side diagnostics.
+  O05_retrieval_query_construction_ablation:
+    status: completed_no_change
+    stage_doc: docs/eval_optimization/05_retrieval_query_construction_ablation.md
+    runner: src/eval/retrieval_query_ablation_runner.py
+    outputs:
+      report: reports/experiments/optimization/retrieval_query_ablation_v1/report.json
+      comparison: reports/experiments/optimization/retrieval_query_ablation_v1/comparison.csv
+      bucket_comparison: reports/experiments/optimization/retrieval_query_ablation_v1/bucket_comparison.csv
+      selected_retrieval_query_variant: reports/experiments/optimization/retrieval_query_ablation_v1/selected_retrieval_query_variant.json
+      history_helpful_retrieval_cases: reports/experiments/optimization/retrieval_query_ablation_v1/history_helpful_retrieval_cases.jsonl
+      history_harmful_retrieval_cases: reports/experiments/optimization/retrieval_query_ablation_v1/history_harmful_retrieval_cases.jsonl
+      ingestion_manifest: reports/experiments/optimization/retrieval_query_ablation_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_retrieval_query_ablation_runner.py
+      - tests/test_scorecard_ingestion.py
+    selected_candidate:
+      selected_retrieval_query_variant: current_query_only
+      default_runtime_changed: false
+    result:
+      baseline_oracle_span_hit_at_20: 0.676247
+      best_non_baseline_oracle_variant: rule_resolved_retrieval_query
+      best_non_baseline_oracle_span_hit_at_20: 0.728656
+      best_non_baseline_routed_span_hit_at_20: 0.625528
+      baseline_direct_span_hit_at_20: 0.897868
+      rule_resolved_direct_span_hit_at_20: 0.840629
+      recent_2_turns_history_required_span_hit_at_20: 0.585616
+      history_helpful_case_count: 461
+      history_harmful_case_count: 311
+      conclusion: History-aware query variants improve overall oracle and routed hit rates but cause a material direct-slice regression, so no unconditional retrieval query variant is selected. Keep current_query_only and move to O06/O07 for safer search_text and candidate-depth optimization.
+  O06_search_text_field_ablation:
+    status: completed_no_change
+    stage_doc: docs/eval_optimization/06_search_text_field_ablation.md
+    runner: src/eval/search_text_field_ablation_runner.py
+    outputs:
+      report: reports/experiments/optimization/search_text_field_ablation_v1/report.json
+      comparison: reports/experiments/optimization/search_text_field_ablation_v1/comparison.csv
+      per_domain_comparison: reports/experiments/optimization/search_text_field_ablation_v1/per_domain_comparison.csv
+      per_bucket_comparison: reports/experiments/optimization/search_text_field_ablation_v1/per_bucket_comparison.csv
+      selected_search_text_variant: reports/experiments/optimization/search_text_field_ablation_v1/selected_search_text_variant.md
+      ingestion_manifest: reports/experiments/optimization/search_text_field_ablation_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_search_text_field_ablation_runner.py
+      - tests/test_scorecard_ingestion.py
+    selected_candidate:
+      selected_search_text_variant: baseline_search_text
+      default_runtime_changed: false
+    result:
+      baseline_oracle_span_hit_at_20: 0.676247
+      baseline_routed_hit_at_20: 0.578191
+      best_nonbaseline_variant: policy_phrase_augmented
+      best_nonbaseline_oracle_span_hit_at_20: 0.67202
+      best_nonbaseline_routed_hit_at_20: 0.572274
+      conclusion: Simple title/section/metadata/neighbor/policy-phrase search_text augmentation produced local bucket rescues but lowered overall oracle and routed hit rates, so no search_text field variant is selected.
+  O07_chunk_index_candidate_depth_ablation:
+    status: completed_candidate_selected
+    stage_doc: docs/eval_optimization/07_chunk_index_candidate_depth_ablation.md
+    runner: src/eval/chunk_index_candidate_depth_ablation_runner.py
+    outputs:
+      report: reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/report.json
+      comparison: reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/comparison.csv
+      candidate_depth_curve: reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/candidate_depth_curve.csv
+      chunk_variant_comparison: reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/chunk_variant_comparison.csv
+      index_size_latency: reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/index_size_latency.csv
+      ingestion_manifest: reports/experiments/optimization/chunk_index_candidate_depth_ablation_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_chunk_index_candidate_depth_ablation_runner.py
+      - tests/test_scorecard_ingestion.py
+    selected_candidate:
+      selected_variant: tfidf_top100
+      selected_chunk_variant: section_small
+      selected_candidate_depth: 100
+      selected_index_variant: tfidf_section_small
+      default_runtime_changed: false
+    result:
+      baseline_oracle_span_hit_at_20: 0.676247
+      baseline_routed_hit_at_20: 0.578191
+      selected_oracle_span_hit_at_k: 0.849535
+      selected_routed_span_hit_at_k: 0.726965
+      oracle_gain: 0.173288
+      routed_gain: 0.148774
+      selected_p95_latency_ms: 22.76264
+      baseline_p95_latency_ms: 21.16001
+      selected_avg_unique_doc_ratio: 0.430071
+      baseline_avg_unique_doc_ratio: 0.594795
+      conclusion: TF-IDF top100 should be treated as a candidate pool for O08 rerank/final gate, not as a top20 answer-evidence default. Span-atomic chunks regress badly; section-medium gives only small top20 gains.
+  O08_hybrid_rerank_final_gate:
+    status: completed
+    stage_doc: docs/eval_optimization/08_hybrid_rerank_final_gate.md
+    runner: src/eval/hybrid_rerank_final_gate_runner.py
+    outputs:
+      hybrid_rerank_report: reports/experiments/optimization/hybrid_rerank_gate_v1/report.json
+      hybrid_rerank_comparison: reports/experiments/optimization/hybrid_rerank_gate_v1/comparison.csv
+      latency_comparison: reports/experiments/optimization/hybrid_rerank_gate_v1/latency_comparison.csv
+      rerank_tradeoff: reports/experiments/optimization/hybrid_rerank_gate_v1/rerank_tradeoff.csv
+      final_report: reports/experiments/optimization/final_router_retrieval_v1/report.json
+      final_comparison: reports/experiments/optimization/final_router_retrieval_v1/comparison.csv
+      final_failure_attribution: reports/experiments/optimization/final_router_retrieval_v1/failure_attribution.jsonl
+      final_ingestion_manifest: reports/experiments/optimization/final_router_retrieval_ingestion_manifest_v1.yaml
+    tests:
+      - tests/test_hybrid_rerank_final_gate_runner.py
+      - tests/test_scorecard_ingestion.py
+    selected_final_profile:
+      selected_router: alias_expansion
+      selected_retriever: tfidf_top20
+      selected_reranker: none
+      default_profile_change: false
+      optional_profile_change: true
+      optional_variant: optimized_router_tfidf_top100_lexical_reranker
+    result:
+      baseline_runtime_hit_at_20: 0.530854
+      final_default_runtime_hit_at_20: 0.578191
+      baseline_route_accuracy: 0.78191
+      final_default_route_accuracy: 0.852071
+      baseline_routed_minus_oracle_gap: 0.145393
+      final_default_routed_minus_oracle_gap: 0.098056
+      optional_lexical_top100_hit_at_20: 0.601014
+      optional_lexical_top100_mrr: 0.400623
+      default_reranker: none
+      optional_reranker: lexical
+      conclusion: Final conservative default candidate is alias router plus TF-IDF top20 retrieval, with no reranker and no committed runtime config change. TF-IDF top100 plus lexical reranker is kept as an optional profile because it improves hit@20 and MRR but increases p95 latency.
+
+last_verified:
+  at: 2026-06-15
+  stage_id: O08_hybrid_rerank_final_gate
+  commands:
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\router_failure_analysis.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_router_failure_analysis.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.router_failure_analysis --output-dir reports\experiments\optimization\router_failure_analysis_v1 --run-id router_failure_analysis_v1
+    - structured Python O01 acceptance check for D01 failure count, D2 runtime router failure count, required slice types, failure examples, and report output
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\router_input_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_router_input_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.router_input_ablation_runner --cases data/eval/aligned_router_eval_dev_v1.jsonl --runtime-config configs/runtime/doc2dial_aligned.yaml --output-dir reports\experiments\optimization\router_input_ablation_v1 --run-id router_input_ablation_v1 --validation-profile formal
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/optimization/router_input_ablation_v1/report.json --output reports/experiments/optimization/router_input_ablation_ingestion_manifest_v1.yaml
+    - structured Python O02 acceptance check for baseline reproduction, formal eval_report_v1, and scorecard ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_router_failure_analysis.py tests\test_router_input_ablation_runner.py tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\router_tuning_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_router_tuning_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.router_tuning_runner --cases data/eval/aligned_router_eval_dev_v1.jsonl --runtime-config configs/runtime/doc2dial_aligned.yaml --retrieval-cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --output-dir reports\experiments\optimization\router_tuning_v1 --run-id router_tuning_v1 --validation-profile formal --top-k 20
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/optimization/router_tuning_v1/report.json --output reports/experiments/optimization/router_tuning_ingestion_manifest_v1.yaml
+    - structured Python O03 acceptance check for selected candidate, router gates, D02 TF-IDF hit@20 impact, regression candidate boundaries, and scorecard ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_router_failure_analysis.py tests\test_router_input_ablation_runner.py tests\test_router_tuning_runner.py tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\retrieval_failure_analysis.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_retrieval_failure_analysis.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.retrieval_failure_analysis --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --selected-runtime-config reports\experiments\optimization\router_tuning_v1\candidate_configs\alias_expansion\runtime.yaml --output-dir reports\experiments\optimization\retrieval_failure_analysis_v1 --run-id retrieval_failure_analysis_v1 --hard-candidates-out data\eval\retrieval_hard_regression_candidate_v1.jsonl --top-k 20 --depth-top-k 100
+    - structured Python O04 acceptance check for route-correct miss count, required buckets, win/loss matrix, hard candidate boundaries, and report priorities
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_retrieval_failure_analysis.py tests\test_router_tuning_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\retrieval_query_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_retrieval_query_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.retrieval_query_ablation_runner --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --runtime-config reports\experiments\optimization\router_tuning_v1\candidate_configs\alias_expansion\runtime.yaml --output-dir reports\experiments\optimization\retrieval_query_ablation_v1 --run-id retrieval_query_ablation_v1 --o04-examples reports\experiments\optimization\retrieval_failure_analysis_v1\retrieval_failure_examples.jsonl --top-k 20
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/optimization/retrieval_query_ablation_v1/report.json --output reports/experiments/optimization/retrieval_query_ablation_ingestion_manifest_v1.yaml
+    - structured Python O05 acceptance check for selected baseline, non-baseline direct regression explanation, helpful/harmful outputs, and scorecard ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_retrieval_query_ablation_runner.py tests\test_retrieval_failure_analysis.py tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\search_text_field_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_search_text_field_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.search_text_field_ablation_runner --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --runtime-config reports\experiments\optimization\router_tuning_v1\candidate_configs\alias_expansion\runtime.yaml --output-dir reports\experiments\optimization\search_text_field_ablation_v1 --run-id search_text_field_ablation_v1 --o04-examples reports\experiments\optimization\retrieval_failure_analysis_v1\retrieval_failure_examples.jsonl --top-k 20
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/optimization/search_text_field_ablation_v1/report.json --output reports/experiments/optimization/search_text_field_ablation_ingestion_manifest_v1.yaml
+    - structured Python O06 acceptance check for selected baseline, non-baseline oracle/routed regressions, formal report, and scorecard ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_search_text_field_ablation_runner.py tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\chunk_index_candidate_depth_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_chunk_index_candidate_depth_ablation_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.chunk_index_candidate_depth_ablation_runner --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --runtime-config reports\experiments\optimization\router_tuning_v1\candidate_configs\alias_expansion\runtime.yaml --output-dir reports\experiments\optimization\chunk_index_candidate_depth_ablation_v1 --run-id chunk_index_candidate_depth_ablation_v1
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/optimization/chunk_index_candidate_depth_ablation_v1/report.json --output reports/experiments/optimization/chunk_index_candidate_depth_ablation_ingestion_manifest_v1.yaml
+    - structured Python O07 acceptance check for selected tfidf_top100, candidate depth curve, unique-doc ratio gate, formal report, and scorecard ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_chunk_index_candidate_depth_ablation_runner.py tests\test_scorecard_ingestion.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m py_compile src\eval\hybrid_rerank_final_gate_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_hybrid_rerank_final_gate_runner.py
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.hybrid_rerank_final_gate_runner --cases data/eval/doc2dial_gold_retrieval_validation_v1.jsonl --base-runtime configs\runtime\doc2dial_aligned.yaml --optimized-router-runtime reports\experiments\optimization\router_tuning_v1\candidate_configs\alias_expansion\runtime.yaml --output-dir reports\experiments\optimization\hybrid_rerank_gate_v1 --final-dir reports\experiments\optimization\final_router_retrieval_v1 --run-id hybrid_rerank_gate_v1
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m src.eval.scorecard_ingestion --reports reports/experiments/optimization/hybrid_rerank_gate_v1/report.json reports/experiments/optimization/final_router_retrieval_v1/report.json --output reports/experiments/optimization/final_router_retrieval_ingestion_manifest_v1.yaml
+    - structured Python O08 acceptance check for selected default, optional reranker boundary, final report, final failure attribution, and scorecard ingestion
+    - .venv_full_ml_cleanroom\Scripts\python.exe -m pytest tests\test_router_failure_analysis.py tests\test_router_input_ablation_runner.py tests\test_router_tuning_runner.py tests\test_retrieval_failure_analysis.py tests\test_retrieval_query_ablation_runner.py tests\test_search_text_field_ablation_runner.py tests\test_chunk_index_candidate_depth_ablation_runner.py tests\test_hybrid_rerank_final_gate_runner.py tests\test_scorecard_ingestion.py
+  result: O08 completed. Final conservative default candidate is alias_expansion router with TF-IDF top20 retrieval and no reranker, improving routed hit@20 from 0.530854 to 0.578191 and route accuracy from 0.781910 to 0.852071. Optional TF-IDF top100 plus lexical reranker improves hit@20 to 0.601014 and MRR to 0.400623 but is not marked as default because of added latency/complexity.
+
+open_decisions:
+  - whether O01 implementation should be pure notebook/report script or reusable eval runner
+  - whether O02 rule_resolved_query uses existing rewrite logic or a router-only lightweight resolver
+  - whether O06 search_text variants should live in config files or generated temporary indexes
+
+decision_log:
+  - date: 2026-06-15
+    decision: start_router_retrieval_optimization_layer
+    rationale: D01/D02 scorecards show both route loss and retriever ceiling issues; optimization should target these layers before generation or safety work.
+  - date: 2026-06-15
+    decision: optimize_router_before_retriever_defaults
+    rationale: D02 routed hit@20 is lower than oracle hit@20 and fixed-router route_accuracy is 0.781910, so domain selection loss must be diagnosed before changing downstream defaults.
+  - date: 2026-06-15
+    decision: keep_retrieval_optimization_after_router_diagnosis
+    rationale: Even oracle-domain TF-IDF hit@20 is only 0.676247, so retriever search_text/chunk/index optimization is still required after route analysis.
+  - date: 2026-06-15
+    decision: split_retrieval_optimization_into_five_steps
+    rationale: Retrieval optimization should separate failure slicing, retrieval query construction, search_text field design, chunk/index/candidate depth, and hybrid/reranker/final routed gate instead of compressing them into three coarse stages.
+  - date: 2026-06-15
+    decision: doc_only_scaffold_for_current_request
+    rationale: User explicitly requested documentation generation first and no code modification.
+  - date: 2026-06-15
+    decision: add_goal_mode_readiness_and_failure_fallback_policy
+    rationale: Goal-mode execution needs an explicit fallback policy and implementation test matrix so optimization failures preserve baseline behavior instead of forcing default changes.
+  - date: 2026-06-15
+    decision: complete_O01_router_failure_analysis
+    rationale: O01 generated read-only router failure slices, confusion matrix, examples, runtime overlap, and report. Failures are split across direct, boundary, and context cases, so O02 history input ablation is necessary but not sufficient.
+  - date: 2026-06-15
+    decision: complete_O02_router_input_resolution_ablation_no_change
+    rationale: current_runtime_input is the only O02 variant matching the D01 baseline; reduced-history/query-only variants lower domain and context accuracy, so default router input should not be changed before O03.
+  - date: 2026-06-15
+    decision: complete_O03_router_tuning_select_alias_expansion
+    rationale: Alias/profile expansion improves D01 router metrics and D02 routed TF-IDF hit@20 without changing retriever/generation behavior or lowering fallback accuracy; threshold candidates are rejected unless they also preserve D02 routed retrieval and fallback behavior.
+  - date: 2026-06-15
+    decision: complete_O04_retrieval_failure_analysis
+    rationale: Retrieval misses under the selected router are dominated by history-required cases and candidate-depth losses, so query construction and candidate-depth ablations should run before changing search_text defaults or relying on hybrid/rerank.
+  - date: 2026-06-15
+    decision: complete_O05_retrieval_query_ablation_no_change
+    rationale: History-aware query construction has strong rescue signals but introduces too many direct-slice regressions, so it should not become an unconditional runtime default before a gated strategy exists.
+  - date: 2026-06-15
+    decision: complete_O06_search_text_ablation_no_change
+    rationale: Candidate search_text field augmentations add noise and reduce overall oracle/routed recall despite some local bucket rescues; preserve baseline search_text and move to candidate-depth testing.
+  - date: 2026-06-15
+    decision: complete_O07_select_tfidf_top100_candidate_pool
+    rationale: Increasing TF-IDF candidate depth to top100 gives the clearest candidate recall gain with modest latency increase, while chunk changes and simple search_text changes are weaker or harmful; O08 must decide whether rerank/final top20 can use this pool safely.
+  - date: 2026-06-15
+    decision: complete_O08_final_gate_conservative_default_optional_reranker
+    rationale: Alias router plus TF-IDF top20 gives a safe routed runtime improvement with no reranker complexity; TF-IDF top100 plus lexical reranker has better hit@20/MRR but should remain optional due latency and complexity.
+
+next_action: Goal complete. Use reports/experiments/optimization/final_router_retrieval_v1/report.json and docs/eval_optimization/optimization_state.yaml as the final scorecard/state handoff.

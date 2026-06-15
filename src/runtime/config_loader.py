@@ -19,8 +19,12 @@ class RuntimeConfig:
     domain_config_dir: Path = DEFAULT_DOMAIN_CONFIG_DIR
     knowledge_variant: str = "v1"
     embedding_backend: str = "hybrid"
+    retrieval_variant: str = ""
     sentence_transformer_model: str = str(REPO_ROOT / "models" / "bge-small-zh-v1.5")
     dense_index_backend: str = "none"
+    router_backend: str = "keyword_tfidf"
+    router_embedding_backend: str = ""
+    router_sentence_transformer_model: str = ""
     agent_backend: str = "native"
     response_mode: str = "template"
     model_path: Path = REPO_ROOT / "models" / "Qwen3-4B-Instruct-2507"
@@ -140,6 +144,9 @@ def load_runtime_config(path: Path | None = None) -> RuntimeConfig:
     sentence_transformer_model = str(payload.get("sentence_transformer_model", RuntimeConfig.sentence_transformer_model))
     if sentence_transformer_model:
         sentence_transformer_model = str(resolve_repo_path(sentence_transformer_model, base_dir))
+    router_sentence_transformer_model = str(payload.get("router_sentence_transformer_model", ""))
+    if router_sentence_transformer_model:
+        router_sentence_transformer_model = str(resolve_repo_path(router_sentence_transformer_model, base_dir))
     retrieval_repair_payload = payload.get("retrieval_repair", {}) or {}
     grounding_payload = payload.get("grounding", {}) or {}
     return RuntimeConfig(
@@ -149,8 +156,12 @@ def load_runtime_config(path: Path | None = None) -> RuntimeConfig:
         ),
         knowledge_variant=str(payload.get("knowledge_variant", "v1")),
         embedding_backend=str(payload.get("embedding_backend", "hybrid")),
+        retrieval_variant=str(payload.get("retrieval_variant", "")),
         sentence_transformer_model=sentence_transformer_model,
         dense_index_backend=str(payload.get("dense_index_backend", "none")),
+        router_backend=str(payload.get("router_backend", "keyword_tfidf")),
+        router_embedding_backend=str(payload.get("router_embedding_backend", "")),
+        router_sentence_transformer_model=router_sentence_transformer_model,
         agent_backend=str(payload.get("agent_backend", "native")),
         response_mode=str(payload.get("response_mode", "template")),
         model_path=resolve_repo_path(
