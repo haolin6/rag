@@ -33,6 +33,29 @@ class AlignedOracleGenerationTest(unittest.TestCase):
             },
         )
 
+    def test_final_dataset_can_exclude_existing_case_sources(self) -> None:
+        cases, _ = build_cases()
+        excluded_parent = cases[0]["parent_case_id"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            exclude_path = Path(tmpdir) / "exclude.jsonl"
+            exclude_path.write_text(json.dumps({"parent_case_id": excluded_parent}) + "\n", encoding="utf-8")
+
+            final_cases, manifest = build_cases(
+                dataset_id="aligned_oracle_generation_final_v1",
+                split="final",
+                case_id_prefix="aligned_generation_final",
+                exclude_case_paths=[exclude_path],
+                allowed_use=["final_model_comparison"],
+                forbidden_use=["training", "hidden"],
+            )
+
+        errors, stats = validate_cases(final_cases)
+        self.assertEqual(errors, [])
+        self.assertEqual(stats["case_count"], 96)
+        self.assertNotIn(excluded_parent, {row["parent_case_id"] for row in final_cases})
+        self.assertEqual(manifest["dataset_id"], "aligned_oracle_generation_final_v1")
+        self.assertGreater(manifest["exclusion_audit"]["excluded_source_key_count"], 0)
+
     def test_insufficient_info_answer_must_refuse_exact_detail(self) -> None:
         cases, _ = build_cases()
         raw_case = next(row for row in cases if row["category"] == "insufficient_info")

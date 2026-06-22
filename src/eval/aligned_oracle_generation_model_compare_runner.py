@@ -126,6 +126,9 @@ def _write_aggregate_report(
     _write_csv(comparison_path, comparison_rows)
 
     model_ids = list(prediction_map)
+    dataset_composition = _dataset_composition(cases_path)
+    split_counts = dataset_composition.get("splits", {})
+    split = next(iter(split_counts)) if len(split_counts) == 1 else "mixed"
     manifest = {
         "schema_version": "eval_run_manifest_v1",
         "run_id": run_id,
@@ -146,8 +149,8 @@ def _write_aggregate_report(
         "corpus_snapshot_id": CORPUS_SNAPSHOT_ID,
         "case_set_id": cases_path.stem,
         "case_source_path": _relative(cases_path),
-        "split": "dev",
-        "case_count": _dataset_composition(cases_path)["case_count"],
+        "split": split,
+        "case_count": dataset_composition["case_count"],
         "output_paths": {
             "comparison": _relative(comparison_path),
             "report": _relative(report_path),
@@ -179,12 +182,12 @@ def _write_aggregate_report(
         "score_path": "model_specific",
         "details_path": "model_specific",
         "report_source_path": _relative(report_path),
-        "dataset_composition": _dataset_composition(cases_path),
+        "dataset_composition": dataset_composition,
         "metrics": _aggregate_metric_rows(reports=reports, comparison_path=comparison_path),
         "failure_slices": _aggregate_failure_slices(reports, output_dir),
         "claim_boundary": {
             "allowed_claims": [
-                "Base, SFT, and DPO generators were compared on the same 96 oracle-evidence generation cases.",
+                "Generators were compared on the same oracle-evidence generation cases.",
                 "The comparison uses the same D03 scorer and fixed evidence for every model.",
                 "Metrics describe answer-level generation behavior, not retrieval quality.",
             ],

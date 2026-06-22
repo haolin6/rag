@@ -97,19 +97,43 @@ def _source_rows_by_domain(rows: list[dict[str, Any]]) -> dict[str, list[dict[st
     return by_domain
 
 
+def _source_key(row: dict[str, Any]) -> str:
+    return str(row.get("id") or row.get("source_id") or row.get("parent_case_id") or "")
+
+
+def _collect_source_keys_from_cases(paths: list[Path]) -> set[str]:
+    keys: set[str] = set()
+    for path in paths:
+        if not path.exists():
+            raise FileNotFoundError(f"Exclude case file does not exist: {path}")
+        for row in load_jsonl(path):
+            for key in ("id", "source_id", "parent_case_id"):
+                value = row.get(key)
+                if value:
+                    keys.add(str(value))
+            source = row.get("source") or {}
+            for key in ("source_case_id", "source_id", "parent_case_id"):
+                value = source.get(key)
+                if value:
+                    keys.add(str(value))
+    return keys
+
+
 def _select_rows(
     rows: list[dict[str, Any]],
     *,
     count: int,
     used_ids: set[str],
+    excluded_ids: set[str] | None = None,
     doc_index: dict[str, dict[str, dict[str, Any]]],
     category: str,
     require_multi_span: bool = False,
 ) -> list[dict[str, Any]]:
     selected: list[dict[str, Any]] = []
+    excluded = excluded_ids or set()
     for row in rows:
-        row_id = str(row.get("id", ""))
-        if row_id in used_ids:
+        row_id = _source_key(row)
+        if row_id in used_ids or row_id in excluded:
             continue
         if require_multi_span and len(row.get("gold_spans", []) or []) < 2:
             continue
@@ -244,6 +268,11 @@ def _case_from_row(
     doc_index: dict[str, dict[str, dict[str, Any]]],
     category: str,
     sequence: int,
+    split: str = "dev",
+    case_id_prefix: str = "aligned_generation",
+    allowed_use: list[str] | None = None,
+    forbidden_use: list[str] | None = None,
+    created_at: str = CREATED_AT,
 ) -> dict[str, Any]:
     domain = str(row["domain"])
     doc_id = str(row["doc_id"])
@@ -253,18 +282,18 @@ def _case_from_row(
         raise ValueError(f"No evidence text for {row.get('id')}")
     title = _doc_title(doc_index, domain, doc_id)
     behavior_flags, behavior_tags = _expected_behavior(category)
-    case_id = f"aligned_generation_{domain}_{category}_{sequence:03d}"
+    case_id = f"{case_id_prefix}_{domain}_{category}_{sequence:03d}"
     return {
         "id": case_id,
         "schema_version": "eval_case_v1",
         "case_id": case_id,
-        "case_family_id": f"aligned_generation_{domain}_{category}",
+        "case_family_id": f"{case_id_prefix}_{domain}_{category}",
         "parent_case_id": str(row.get("id", "")),
         "eval_layer": "generation",
         "track": TRACK,
         "domain_set_id": DOMAIN_SET_ID,
         "domain": domain,
-        "split": "dev",
+        "split": split,
         "category": category,
         "case_category": category,
         "difficulty": "medium" if category != "direct_grounded" else "easy",
@@ -303,7 +332,7 @@ def _case_from_row(
             "generation_prompt_version": "eval_dataset_build_d03_v1",
             "generation_seed": "",
             "created_by": "codex",
-            "created_at": CREATED_AT,
+            "created_at": created_at,
         },
         "qa": {
             "source_checked": True,
@@ -336,15 +365,25 @@ def _case_from_row(
                 "scope_control": "Clarify or state insufficient evidence when the snippets do not support a final answer.",
             },
         },
-        "allowed_use": ["dev_diagnostic", "model_comparison"],
-        "forbidden_use": ["training", "hidden"],
+        "allowed_use": allowed_use or ["dev_diagnostic", "model_comparison"],
+        "forbidden_use": forbidden_use or ["training", "hidden"],
         "notes": "Oracle-evidence generation case; retrieval is fixed by provided snippets.",
     }
 
 
-def build_cases() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def build_cases(
+    *,
+    dataset_id: str = "aligned_oracle_generation_dev_v1",
+    split: str = "dev",
+    case_id_prefix: str = "aligned_generation",
+    exclude_case_paths: list[Path] | None = None,
+    allowed_use: list[str] | None = None,
+    forbidden_use: list[str] | None = None,
+    created_at: str = CREATED_AT,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     doc_index = load_doc_index(DOC_JSON, DOMAINS)
     source_rows = _source_rows_by_domain(load_jsonl(GOLD_CASES))
+    excluded_ids = _collect_source_keys_from_cases(exclude_case_paths or [])
     cases: list[dict[str, Any]] = []
     for domain in DOMAINS:
         used_ids: set[str] = set()
@@ -354,13 +393,26 @@ def build_cases() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                 rows,
                 count=count,
                 used_ids=used_ids,
+                excluded_ids=excluded_ids,
                 doc_index=doc_index,
                 category=category,
                 require_multi_span=category == "multi_snippet_completion",
             )
             for index, row in enumerate(selected, start=1):
-                cases.append(_case_from_row(row=row, doc_index=doc_index, category=category, sequence=index))
-    manifest = build_manifest(cases)
+                cases.append(
+                    _case_from_row(
+                        row=row,
+                        doc_index=doc_index,
+                        category=category,
+                        sequence=index,
+                        split=split,
+                        case_id_prefix=case_id_prefix,
+                        allowed_use=allowed_use,
+                        forbidden_use=forbidden_use,
+                        created_at=created_at,
+                    )
+                )
+    manifest = build_manifest(cases, dataset_id=dataset_id, created_at=created_at, excluded_source_count=len(excluded_ids))
     errors, stats = validate_cases(cases)
     manifest["validation"] = {"passed": not errors, "errors": errors, "stats": stats}
     if errors:
@@ -472,12 +524,18 @@ def validate_cases(rows: list[dict[str, Any]]) -> tuple[list[str], dict[str, Any
     return errors, stats
 
 
-def build_manifest(cases: list[dict[str, Any]]) -> dict[str, Any]:
+def build_manifest(
+    cases: list[dict[str, Any]],
+    *,
+    dataset_id: str = "aligned_oracle_generation_dev_v1",
+    created_at: str = CREATED_AT,
+    excluded_source_count: int = 0,
+) -> dict[str, Any]:
     _, stats = validate_cases(cases)
     return {
         "schema_version": "eval_dataset_manifest_v1",
-        "dataset_id": "aligned_oracle_generation_dev_v1",
-        "created_at": CREATED_AT,
+        "dataset_id": dataset_id,
+        "created_at": created_at,
         "track": TRACK,
         "domain_set_id": DOMAIN_SET_ID,
         "eval_layer": "generation",
@@ -485,6 +543,10 @@ def build_manifest(cases: list[dict[str, Any]]) -> dict[str, Any]:
         "source_files": [str(GOLD_CASES.relative_to(REPO_ROOT)), str(DOC_JSON.relative_to(REPO_ROOT))],
         "stats": stats,
         "heldout_or_hidden_involved": False,
+        "exclusion_audit": {
+            "excluded_source_key_count": excluded_source_count,
+            "selection_is_source_disjoint_from_exclude_cases": excluded_source_count > 0,
+        },
         "allowed_claims": [
             "This dataset evaluates generation quality with oracle evidence snippets.",
             "It can compare base, SFT, and DPO outputs only when the same case_set_id and evidence are used.",
@@ -542,8 +604,26 @@ Hard boundaries:
     path.write_text(content, encoding="utf-8")
 
 
-def write_outputs(*, cases_out: Path, schema_out: Path, manifest_out: Path) -> dict[str, Any]:
-    cases, manifest = build_cases()
+def write_outputs(
+    *,
+    cases_out: Path,
+    schema_out: Path,
+    manifest_out: Path,
+    dataset_id: str = "aligned_oracle_generation_dev_v1",
+    split: str = "dev",
+    case_id_prefix: str = "aligned_generation",
+    exclude_case_paths: list[Path] | None = None,
+    allowed_use: list[str] | None = None,
+    forbidden_use: list[str] | None = None,
+) -> dict[str, Any]:
+    cases, manifest = build_cases(
+        dataset_id=dataset_id,
+        split=split,
+        case_id_prefix=case_id_prefix,
+        exclude_case_paths=exclude_case_paths,
+        allowed_use=allowed_use,
+        forbidden_use=forbidden_use,
+    )
     write_jsonl(cases_out, cases)
     write_schema(schema_out)
     manifest = {
@@ -566,6 +646,12 @@ def main() -> None:
     build.add_argument("--cases-out", default="data/eval/aligned_oracle_generation_dev_v1.jsonl")
     build.add_argument("--schema-out", default="data/eval/aligned_oracle_generation_dev_v1_schema.md")
     build.add_argument("--manifest-out", default="data/eval/aligned_oracle_generation_dev_v1_manifest.json")
+    build.add_argument("--dataset-id", default="aligned_oracle_generation_dev_v1")
+    build.add_argument("--split", default="dev")
+    build.add_argument("--case-id-prefix", default="aligned_generation")
+    build.add_argument("--exclude-cases", nargs="*", default=[])
+    build.add_argument("--allowed-use", nargs="*", default=["dev_diagnostic", "model_comparison"])
+    build.add_argument("--forbidden-use", nargs="*", default=["training", "hidden"])
 
     inspect = subparsers.add_parser("inspect")
     inspect.add_argument("path")
@@ -577,6 +663,12 @@ def main() -> None:
             cases_out=repo_path(args.cases_out),
             schema_out=repo_path(args.schema_out),
             manifest_out=repo_path(args.manifest_out),
+            dataset_id=args.dataset_id,
+            split=args.split,
+            case_id_prefix=args.case_id_prefix,
+            exclude_case_paths=[repo_path(path) for path in args.exclude_cases],
+            allowed_use=[str(item) for item in args.allowed_use],
+            forbidden_use=[str(item) for item in args.forbidden_use],
         )
         print(json.dumps(manifest["outputs"], ensure_ascii=False, indent=2, sort_keys=True))
         return

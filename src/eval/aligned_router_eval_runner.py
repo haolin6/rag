@@ -489,18 +489,26 @@ def _write_run_outputs(
     return report
 
 
-def runtime_config_for_router_variant(config: RuntimeConfig, variant: str | None) -> RuntimeConfig:
+def runtime_config_for_router_variant(
+    config: RuntimeConfig,
+    variant: str | None,
+    *,
+    router_sentence_transformer_model: str | None = None,
+) -> RuntimeConfig:
     normalized = (variant or "").strip()
     if not normalized:
         return config
     if normalized not in ROUTER_VARIANT_CONFIGS:
         raise ValueError(f"Unsupported router variant: {variant}")
     payload = ROUTER_VARIANT_CONFIGS[normalized]
+    model = str(payload["router_sentence_transformer_model"])
+    if router_sentence_transformer_model and str(payload["router_embedding_backend"]) == "sentence-transformers":
+        model = router_sentence_transformer_model
     return replace(
         config,
         router_backend=str(payload["router_backend"]),
         router_embedding_backend=str(payload["router_embedding_backend"]),
-        router_sentence_transformer_model=str(payload["router_sentence_transformer_model"]),
+        router_sentence_transformer_model=model,
     )
 
 
@@ -513,6 +521,7 @@ def run_aligned_router_eval(
     run_id: str,
     validation_profile: str | None,
     router_variant: str | None = None,
+    router_sentence_transformer_model: str | None = None,
 ) -> dict[str, Any]:
     cases = load_jsonl(cases_path)
     validation_errors, _ = validate_router_cases(cases, profile=validation_profile)
@@ -523,6 +532,7 @@ def run_aligned_router_eval(
     runtime_config = runtime_config_for_router_variant(
         load_runtime_config(runtime_config_path),
         router_variant,
+        router_sentence_transformer_model=router_sentence_transformer_model,
     )
     engine = _load_engine(runtime_config)
     predictions: list[dict[str, Any]] = []
@@ -582,6 +592,7 @@ def main() -> None:
     parser.add_argument("--run-id", default="")
     parser.add_argument("--validation-profile", choices=["smoke", "formal", "none"], default="none")
     parser.add_argument("--router-variant", default="", choices=["", *ROUTER_VARIANT_CONFIGS])
+    parser.add_argument("--router-sentence-transformer-model", default="")
     args = parser.parse_args()
 
     cases_path = repo_path(args.cases)
@@ -597,6 +608,7 @@ def main() -> None:
         run_id=run_id,
         validation_profile=validation_profile,
         router_variant=args.router_variant or None,
+        router_sentence_transformer_model=args.router_sentence_transformer_model or None,
     )
     print(json.dumps({"report": report["report_source_path"], "metrics": report["metrics"]}, ensure_ascii=False, indent=2))
 

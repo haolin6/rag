@@ -1,0 +1,48 @@
+### model
+model_name_or_path: "C:/Users/haolin6/Desktop/new project/models/Qwen3-4B-Instruct-2507"
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_target: all
+
+### dataset
+dataset_dir: "C:/Users/haolin6/Desktop/new project/data/llamafactory"
+dataset: aligned_4domain_oracle_sft_train_v1
+eval_dataset: aligned_4domain_oracle_sft_val_v1
+template: qwen3_nothink
+cutoff_len: 1536
+max_samples: 16
+preprocessing_num_workers: null
+dataloader_num_workers: 0
+
+### output
+output_dir: "C:/Users/haolin6/Desktop/new project/saves/qwen3-4b/aligned-4domain-oracle-sft-v1-smoke"
+logging_steps: 1
+save_steps: 1
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: none
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 1.0
+max_steps: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+gradient_checkpointing: true
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+### eval
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 1

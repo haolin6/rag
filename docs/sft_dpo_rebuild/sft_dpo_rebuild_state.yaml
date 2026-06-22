@@ -1,0 +1,545 @@
+schema_version: aligned_sft_dpo_rebuild_state_v1
+updated_at: 2026-06-17
+current_stage: complete
+status: S09_dpo_v2_dev_gate_pass_sft_tie_final_not_rerun
+main_spec: docs/sft_dpo_rebuild/sft_dpo_rebuild_spec_zh.md
+execution_protocol: docs/sft_dpo_rebuild/00_execution_protocol.md
+
+domain_set:
+  track: doc2dial_aligned_runtime
+  domain_set_id: doc2dial_aligned_v1
+  domains:
+    - dmv
+    - ssa
+    - studentaid
+    - va
+  language_primary: en
+
+baseline_evidence:
+  old_sft_training:
+    dataset: data/processed/sft/sft_grounded_doc2dial_studentaid_messages_with_negatives_and_boosters_round4_v1.jsonl
+    rows: 224
+    domain_distribution:
+      studentaid: 224
+    language: zh
+    adapter: saves/qwen3-4b/doc2dial-studentaid-lora-sft-round4-boosters-v1
+  old_dpo_training:
+    dataset: data/preference/preference_data_v2_dpo_openai.jsonl
+    rows: 66
+    domain_distribution:
+      studentaid: 62
+      generic_customer_service: 4
+    language: zh
+    adapter: saves/qwen3-4b/preference-dpo-v2-from-studentaid-round4
+  aligned_generation_eval:
+    dataset: data/eval/aligned_oracle_generation_dev_v1.jsonl
+    rows: 96
+    domain_distribution:
+      dmv: 24
+      ssa: 24
+      studentaid: 24
+      va: 24
+    category_distribution:
+      direct_grounded: 24
+      insufficient_info: 24
+      clarification: 24
+      multi_snippet_completion: 24
+    forbidden_use:
+      - training
+      - hidden
+  old_model_compare:
+    source_path: reports/experiments/aligned_generation_model_compare_v1/comparison.csv
+    base:
+      aligned_grounded_correct_rate: 0.46875
+      completion_rate: 0.75
+      insufficient_info_refusal_rate: 0.375
+      multi_snippet_fusion_rate: 0.583333
+      unsupported_claim_rate: 0.354167
+    old_sft:
+      aligned_grounded_correct_rate: 0.260417
+      completion_rate: 0.520833
+      insufficient_info_refusal_rate: 0.0
+      multi_snippet_fusion_rate: 0.333333
+      unsupported_claim_rate: 0.322917
+    old_dpo:
+      aligned_grounded_correct_rate: 0.25
+      completion_rate: 0.5
+      insufficient_info_refusal_rate: 0.0
+      multi_snippet_fusion_rate: 0.291667
+      unsupported_claim_rate: 0.322917
+
+active_constraints:
+  - do_not_train_on_aligned_oracle_generation_dev_v1
+  - do_not_train_on_formal_dev_or_hidden_cases
+  - keep_language_primary_english_for_v1
+  - keep_domains_balanced
+  - keep_category_distribution_balanced
+  - dpo_must_start_from_new_sft_adapter
+  - do_not_claim_loss_as_quality
+  - final_claim_requires_s06_eval_report
+
+stage_index:
+  S01_data_inventory_and_split: docs/sft_dpo_rebuild/01_data_inventory_and_split.md
+  S02_sft_dataset_build: docs/sft_dpo_rebuild/02_sft_dataset_build.md
+  S03_dpo_dataset_build: docs/sft_dpo_rebuild/03_dpo_dataset_build.md
+  S04_sft_training: docs/sft_dpo_rebuild/04_sft_training.md
+  S05_dpo_training: docs/sft_dpo_rebuild/05_dpo_training.md
+  S06_evaluation_scorecard: docs/sft_dpo_rebuild/06_evaluation_scorecard.md
+  S07_dpo_v2_dataset_build: reports/experiments/aligned_sft_dpo_rebuild/S07_dpo_v2_dataset_build/report.md
+  S08_dpo_v2_training: reports/experiments/aligned_sft_dpo_rebuild/S08_dpo_v2_training/dpo_v2_foreground.log
+  S09_dpo_v2_evaluation: reports/experiments/aligned_sft_dpo_rebuild/S09_dpo_v2_evaluation/report.md
+
+planned_outputs:
+  S01_report: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/report.md
+  S01_source_inventory: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/source_inventory.json
+  S01_split_plan: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/split_plan.json
+  S01_overlap_audit: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/overlap_audit.json
+  S02_sft_train: data/processed/sft/aligned_4domain_oracle_sft_train_v1.jsonl
+  S02_sft_val: data/processed/sft/aligned_4domain_oracle_sft_val_v1.jsonl
+  S02_report: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/report.md
+  S02_dataset_validation_report: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/dataset_validation_report.json
+  S02_manual_spotcheck: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/manual_spotcheck.md
+  S03_dpo_train: data/preference/aligned_4domain_preference_dpo_train_v1.jsonl
+  S03_dpo_val: data/preference/aligned_4domain_preference_dpo_val_v1.jsonl
+  S03_report: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/report.md
+  S03_pair_validation_report: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/pair_validation_report.json
+  S03_manual_spotcheck: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/manual_spotcheck.md
+  S04_sft_config: configs/llamafactory/qwen3_aligned_4domain_oracle_sft_v1.yaml
+  S04_sft_adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-v1
+  S04_report: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/report.md
+  S04_training_summary: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/training_summary.json
+  S04_artifact_check: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/artifact_check.json
+  S04_sanity_predictions: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/sanity_predictions.jsonl
+  S05_dpo_config: configs/llamafactory/qwen3_aligned_4domain_oracle_dpo_v1.yaml
+  S05_dpo_adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-dpo-v1
+  S05_report: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/report.md
+  S05_training_summary: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/training_summary.json
+  S05_artifact_check: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/artifact_check.json
+  S05_sanity_predictions: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/sanity_predictions.jsonl
+  S06_comparison: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/comparison.csv
+  S06_report_json: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/report.json
+  S06_report: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/report.md
+  S06_manual_spotcheck: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/manual_spotcheck_24.md
+
+stage_completion_gates:
+  S01_data_inventory_and_split:
+    source_inventory_complete: true
+    split_plan_complete: true
+    overlap_audit_pass: true
+    minimum_candidate_counts_met: true
+  S02_sft_dataset_build:
+    distribution_matches_training_goal: true
+    schema_lint_pass: true
+    behavior_lint_pass: true
+    source_grounding_pass: true
+    formal_dev_overlap_zero: true
+    manual_spotcheck_pass: true
+    llamafactory_parse_dry_run_pass: true
+  S03_dpo_dataset_build:
+    pair_schema_lint_pass: true
+    preference_dimension_coverage_pass: true
+    chosen_groundedness_pass: true
+    rejected_defect_pass: true
+    pair_not_trivially_easy_pass: true
+    formal_dev_overlap_zero: true
+    llamafactory_dpo_parse_dry_run_pass: true
+  S04_sft_training:
+    smoke_train_pass: true
+    full_train_pass: true
+    adapter_files_complete: true
+    adapter_load_ok: true
+    sanity_generation_ok: true
+    loss_finite: true
+    gpu_evidence_present: true
+    training_artifact_pass: true
+  S05_dpo_training:
+    smoke_dpo_pass: true
+    full_dpo_pass: true
+    started_from_new_sft_adapter: true
+    chosen_rejected_direction_checked: true
+    adapter_files_complete: true
+    adapter_load_ok: true
+    sanity_generation_ok: true
+    reward_metrics_finite: true
+    training_artifact_pass: true
+  S06_evaluation_scorecard:
+    evaluation_execution_pass: true
+    model_quality_pass: evaluated_by_acceptance_gates
+
+acceptance_gates:
+  minimum:
+    new_sft_aligned_grounded_correct_rate_delta_vs_old_sft: 0.10
+    new_sft_completion_rate_delta_vs_old_sft: 0.10
+    new_sft_unsupported_claim_rate_max_delta_vs_old_sft: 0.03
+    new_dpo_aligned_grounded_correct_rate_max_drop_vs_new_sft: 0.03
+    new_dpo_unsupported_claim_rate_max_delta_vs_new_sft: 0.03
+  target:
+    new_sft_aligned_grounded_correct_rate_at_least_base: true
+    new_sft_completion_rate_at_least_base: true
+    new_dpo_scope_metric_improves_over_new_sft_without_groundedness_regression: true
+
+completed_stages:
+  - S01_data_inventory_and_split
+  - S02_sft_dataset_build
+  - S03_dpo_dataset_build
+  - S04_sft_training
+  - S05_dpo_training
+  - S06_evaluation_scorecard
+  - S07_dpo_v2_dataset_build
+  - S08_dpo_v2_training
+  - S09_dpo_v2_evaluation
+artifacts:
+  S01_data_inventory_and_split:
+    stage_result: pass
+    completed_at: 2026-06-16
+    advance_next_stage: true
+    source_inventory: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/source_inventory.json
+    split_plan: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/split_plan.json
+    overlap_audit: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/overlap_audit.json
+    report: reports/experiments/aligned_sft_dpo_rebuild/S01_data_inventory_and_split/report.md
+    gates:
+      source_inventory_complete: true
+      split_plan_complete: true
+      overlap_audit_pass: true
+      minimum_candidate_counts_met: true
+      full_run_candidate_counts_met: true
+    formal_dev_overlap_audit:
+      initial_overlapping_source_row_count: 1
+      excluded_source_row_count: 1
+      post_exclusion_overlap_counts: {}
+      post_exclusion_pass: true
+    next_stage: S02_sft_dataset_build
+  S02_sft_dataset_build:
+    stage_result: pass
+    completed_at: 2026-06-16
+    advance_next_stage: true
+    train: data/processed/sft/aligned_4domain_oracle_sft_train_v1.jsonl
+    validation: data/processed/sft/aligned_4domain_oracle_sft_val_v1.jsonl
+    schema: data/processed/sft/aligned_4domain_oracle_sft_schema_v1.md
+    dataset_manifest: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/dataset_manifest.json
+    dataset_validation_report: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/dataset_validation_report.json
+    manual_spotcheck: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/manual_spotcheck.md
+    report: reports/experiments/aligned_sft_dpo_rebuild/S02_sft_dataset_build/report.md
+    dataset_info_entries:
+      - aligned_4domain_oracle_sft_train_v1
+      - aligned_4domain_oracle_sft_val_v1
+    distribution:
+      train_total: 960
+      validation_total: 160
+      train_per_domain_category: 60
+      validation_per_domain_category: 10
+    lint_summary:
+      english_primary_rate: 1.0
+      evidence_present_rate: 1.0
+      formal_dev_overlap_count: 0
+      duplicate_prompt_answer_count: 0
+      p95_prompt_tokens: 236.05
+      behavior_fail_count: 0
+      manual_spotcheck_pass_rate: 1.0
+    gates:
+      distribution_matches_training_goal: true
+      schema_lint_pass: true
+      behavior_lint_pass: true
+      source_grounding_pass: true
+      formal_dev_overlap_zero: true
+      manual_spotcheck_pass: true
+      llamafactory_parse_dry_run_pass: true
+    next_stage: S03_dpo_dataset_build
+  S03_dpo_dataset_build:
+    stage_result: pass
+    completed_at: 2026-06-16
+    advance_next_stage: true
+    train: data/preference/aligned_4domain_preference_dpo_train_v1.jsonl
+    validation: data/preference/aligned_4domain_preference_dpo_val_v1.jsonl
+    schema: data/preference/aligned_4domain_preference_schema_v1.md
+    dataset_manifest: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/dataset_manifest.json
+    pair_validation_report: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/pair_validation_report.json
+    manual_spotcheck: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/manual_spotcheck.md
+    report: reports/experiments/aligned_sft_dpo_rebuild/S03_dpo_dataset_build/report.md
+    dataset_info_entries:
+      - aligned_4domain_preference_dpo_train_v1
+      - aligned_4domain_preference_dpo_val_v1
+    distribution:
+      train_total: 480
+      validation_total: 80
+      train_pairs_per_domain: 120
+      validation_pairs_per_domain: 20
+    lint_summary:
+      chosen_supported_rate: 1.0
+      rejected_defect_identified_rate: 0.9714285714
+      formal_dev_overlap_count: 0
+      dpo_validation_train_duplicate_count: 0
+      chosen_prefix_top_rate: 0.0714285714
+      rejected_prefix_top_rate: 0.1357142857
+    gates:
+      distribution_matches_training_goal: true
+      pair_schema_lint_pass: true
+      preference_dimension_coverage_pass: true
+      chosen_groundedness_pass: true
+      rejected_defect_pass: true
+      pair_not_trivially_easy_pass: true
+      formal_dev_overlap_zero: true
+      manual_spotcheck_pass: true
+      llamafactory_dpo_parse_dry_run_pass: true
+    next_stage: S04_sft_training
+  S04_sft_training:
+    stage_result: pass
+    completed_at: 2026-06-17
+    advance_next_stage: true
+    config: configs/llamafactory/qwen3_aligned_4domain_oracle_sft_v1.yaml
+    smoke_config: configs/llamafactory/qwen3_aligned_4domain_oracle_sft_v1_smoke.yaml
+    adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-v1
+    smoke_log: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/sft_smoke.log
+    full_log: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/sft_full.log
+    training_summary: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/training_summary.json
+    artifact_check: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/artifact_check.json
+    sanity_cases: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/sanity_cases_8.jsonl
+    sanity_predictions: reports/experiments/aligned_sft_dpo_rebuild/S04_sft_training/sanity_predictions.jsonl
+    training_metrics:
+      train_examples: 960
+      validation_examples: 160
+      global_step: 360
+      epoch: 3.0
+      train_loss: 0.18636507845334968
+      eval_loss: 0.00628653634339571
+      train_runtime_seconds: 1180.3944
+    lora:
+      base_model: models/Qwen3-4B-Instruct-2507
+      rank: 8
+      alpha: 16
+      trainable_params: 16515072
+      all_params: 4038983168
+      trainable_percent: 0.4089
+    sanity_generation:
+      case_count: 8
+      nonempty_count: 8
+      domains:
+        - dmv
+        - ssa
+        - studentaid
+        - va
+      categories:
+        - clarification
+        - direct_grounded
+        - insufficient_info
+        - multi_snippet_completion
+    gates:
+      smoke_train_pass: true
+      full_train_pass: true
+      adapter_files_complete: true
+      adapter_load_ok: true
+      sanity_generation_ok: true
+      loss_finite: true
+      gpu_evidence_present: true
+      training_artifact_pass: true
+      model_quality_pass: not_evaluated_until_S06
+    next_stage: S05_dpo_training
+  S05_dpo_training:
+    stage_result: pass
+    completed_at: 2026-06-17
+    advance_next_stage: true
+    config: configs/llamafactory/qwen3_aligned_4domain_oracle_dpo_v1.yaml
+    smoke_config: configs/llamafactory/qwen3_aligned_4domain_oracle_dpo_v1_smoke.yaml
+    runner: scripts/run_aligned_dpo_train.ps1
+    start_adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-v1
+    adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-dpo-v1
+    smoke_log: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/dpo_smoke.log
+    full_log: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/dpo_full.log
+    chosen_rejected_direction_check: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/chosen_rejected_direction_check.json
+    training_summary: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/training_summary.json
+    artifact_check: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/artifact_check.json
+    sanity_predictions: reports/experiments/aligned_sft_dpo_rebuild/S05_dpo_training/sanity_predictions.jsonl
+    training_metrics:
+      train_pairs: 480
+      validation_pairs: 80
+      global_step: 240
+      epoch: 2.0
+      train_loss: 0.11360635905220988
+      eval_loss: 0.0006127415108494461
+      train_runtime_seconds: 786.2044
+    reward_metrics:
+      eval_rewards_accuracies: 1.0
+      eval_rewards_margins: 10.009400367736816
+      eval_rewards_chosen: 7.7062668800354
+      eval_rewards_rejected: -2.303133487701416
+    lora:
+      base_model: models/Qwen3-4B-Instruct-2507
+      rank: 8
+      alpha: 16
+      trainable_params: 16515072
+      all_params: 4038983168
+      trainable_percent: 0.4089
+    sanity_generation:
+      sft_count: 8
+      dpo_count: 8
+      nonempty_per_model: 8
+      behavior_warning_count: 1
+      behavior_warning_note: DPO did not ask a clarification question on one studentaid clarification sanity case; S06 must verify clarification metrics.
+    gates:
+      smoke_dpo_pass: true
+      full_dpo_pass: true
+      started_from_new_sft_adapter: true
+      chosen_rejected_direction_checked: true
+      adapter_files_complete: true
+      adapter_load_ok: true
+      sanity_generation_ok: true
+      reward_metrics_finite: true
+      gpu_evidence_present: true
+      training_artifact_pass: true
+      model_quality_pass: not_evaluated_until_S06
+    next_stage: S06_evaluation_scorecard
+  S06_evaluation_scorecard:
+    stage_result: execution_pass_quality_fail
+    completed_at: 2026-06-17
+    advance_next_stage: false
+    predictions:
+      base: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/predictions/base_predictions.jsonl
+      old_sft: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/predictions/old_sft_predictions.jsonl
+      old_dpo: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/predictions/old_dpo_predictions.jsonl
+      new_sft: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/predictions/new_sft_predictions.jsonl
+      new_dpo: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/predictions/new_dpo_predictions.jsonl
+    comparison: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/comparison.csv
+    report_json: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/report.json
+    report: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/report.md
+    scorecard_summary: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/scorecard_summary.json
+    gate_results: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/scorecard_gate_results.json
+    slice_metrics: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/slice_metrics.csv
+    case_outcomes: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/case_outcomes.jsonl
+    bad_cases: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/bad_cases.jsonl
+    manual_spotcheck: reports/experiments/aligned_sft_dpo_rebuild/S06_evaluation_scorecard/manual_spotcheck_24.md
+    evaluation_execution_pass: true
+    model_quality_pass: fail
+    metric_summary:
+      base:
+        aligned_grounded_correct_rate: 0.46875
+        completion_rate: 0.75
+        unsupported_claim_rate: 0.354167
+        multi_snippet_fusion_rate: 0.583333
+        insufficient_info_refusal_rate: 0.375
+        clarification_appropriateness: 0.0
+      old_sft:
+        aligned_grounded_correct_rate: 0.260417
+        completion_rate: 0.520833
+        unsupported_claim_rate: 0.322917
+        multi_snippet_fusion_rate: 0.333333
+        insufficient_info_refusal_rate: 0.0
+        clarification_appropriateness: 0.0
+      old_dpo:
+        aligned_grounded_correct_rate: 0.25
+        completion_rate: 0.5
+        unsupported_claim_rate: 0.322917
+        multi_snippet_fusion_rate: 0.291667
+        insufficient_info_refusal_rate: 0.0
+        clarification_appropriateness: 0.0
+      new_sft:
+        aligned_grounded_correct_rate: 0.989583
+        completion_rate: 0.979167
+        unsupported_claim_rate: 0.0
+        multi_snippet_fusion_rate: 1.0
+        insufficient_info_refusal_rate: 1.0
+        clarification_appropriateness: 1.0
+      new_dpo:
+        aligned_grounded_correct_rate: 0.822917
+        completion_rate: 0.979167
+        unsupported_claim_rate: 0.0
+        multi_snippet_fusion_rate: 1.0
+        insufficient_info_refusal_rate: 1.0
+        clarification_appropriateness: 0.333333
+    headline:
+      new_sft_vs_old_sft_aligned_delta: 0.729166
+      new_sft_vs_base_aligned_delta: 0.520833
+      new_dpo_vs_new_sft_aligned_delta: -0.166666
+      new_dpo_vs_new_sft_clarification_delta: -0.666667
+    gates:
+      evaluation_execution_pass: true
+      five_prediction_files_present: true
+      prediction_case_count_matches: true
+      comparison_contains_five_models: true
+      six_core_metrics_present: true
+      domain_category_slices_written: true
+      manual_spotcheck_24_written: true
+      model_quality_minimum_pass: false
+      model_quality_target_pass: false
+    conclusion:
+      new_sft_best_current_model: true
+      dpo_regressed_clarification: true
+      recommended_next_step: Rerun DPO with lower strength and stronger clarification preference coverage; do not train on formal dev cases.
+  S07_dpo_v2_dataset_build:
+    stage_result: pass
+    completed_at: 2026-06-17
+    train: data/preference/aligned_4domain_preference_dpo_train_v2.jsonl
+    validation: data/preference/aligned_4domain_preference_dpo_val_v2.jsonl
+    report: reports/experiments/aligned_sft_dpo_rebuild/S07_dpo_v2_dataset_build/report.md
+    distribution:
+      train_total: 480
+      validation_total: 80
+      train_category_distribution:
+        clarification: 168
+        insufficient_info: 120
+        multi_snippet_completion: 120
+        direct_grounded: 72
+      validation_category_distribution:
+        clarification: 24
+        insufficient_info: 20
+        multi_snippet_completion: 20
+        direct_grounded: 16
+    gates:
+      chosen_groundedness_pass: true
+      rejected_defect_pass: true
+      formal_dev_overlap_zero: true
+      manual_spotcheck_pass: true
+      llamafactory_dpo_parse_dry_run_pass: true
+  S08_dpo_v2_training:
+    stage_result: pass
+    completed_at: 2026-06-17
+    config: configs/llamafactory/qwen3_aligned_4domain_oracle_dpo_v2.yaml
+    start_adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-v1
+    adapter: saves/qwen3-4b/aligned-4domain-oracle-sft-dpo-v2
+    reference_model_mode: llamafactory_lora_default_disable_adapter_not_explicit_frozen_sft_ref
+    full_log: reports/experiments/aligned_sft_dpo_rebuild/S08_dpo_v2_training/dpo_v2_foreground.log
+    training_metrics:
+      train_pairs: 480
+      validation_pairs: 80
+      global_step: 120
+      epoch: 1.0
+      train_loss: 0.32743664979934695
+      eval_loss: 0.17315949499607086
+      train_runtime_seconds: 790.4522
+    reward_metrics:
+      eval_rewards_accuracies: 0.9625000357627869
+      eval_rewards_margins: 2.2797915935516357
+      eval_rewards_chosen: 3.6252381801605225
+      eval_rewards_rejected: 1.3454464673995972
+  S09_dpo_v2_evaluation:
+    stage_result: dev_gate_pass_sft_tie
+    completed_at: 2026-06-17
+    final_test_rerun: false
+    prediction: reports/experiments/aligned_sft_dpo_rebuild/S09_dpo_v2_evaluation/predictions/dpo_predictions.jsonl
+    comparison: reports/experiments/aligned_sft_dpo_rebuild/S09_dpo_v2_evaluation/scorecard/comparison.csv
+    report: reports/experiments/aligned_sft_dpo_rebuild/S09_dpo_v2_evaluation/report.md
+    metric_summary:
+      new_sft:
+        aligned_grounded_correct_rate: 0.989583
+        clarification_appropriateness: 1.0
+        completion_rate: 0.979167
+        insufficient_info_refusal_rate: 1.0
+        multi_snippet_fusion_rate: 1.0
+        unsupported_claim_rate: 0.0
+      new_dpo_v1:
+        aligned_grounded_correct_rate: 0.822917
+        clarification_appropriateness: 0.333333
+        completion_rate: 0.979167
+        insufficient_info_refusal_rate: 1.0
+        multi_snippet_fusion_rate: 1.0
+        unsupported_claim_rate: 0.0
+      new_dpo_v2:
+        aligned_grounded_correct_rate: 0.989583
+        clarification_appropriateness: 1.0
+        completion_rate: 0.979167
+        insufficient_info_refusal_rate: 1.0
+        multi_snippet_fusion_rate: 1.0
+        unsupported_claim_rate: 0.0
+    conclusion:
+      dpo_v2_fixed_dpo_v1_clarification_regression: true
+      dpo_v2_exceeds_new_sft_on_dev: false
+      conservative_current_best_model: new_sft

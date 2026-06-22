@@ -1,0 +1,52 @@
+# Doc2Dial-aligned runtime profile with English dense embedding.
+# Same as doc2dial_aligned.yaml except dense retrieval uses bge-small-en-v1.5.
+
+profile_id: doc2dial_aligned_runtime_bge_small_en_v1
+runtime_track: doc2dial_aligned_runtime
+domain_set_id: doc2dial_aligned_v1
+corpus_snapshot_id: doc2dial_gold_chunks_section_small_v1
+
+domain_config_dir: configs/domains_doc2dial_runtime
+knowledge_variant: v1
+embedding_backend: tfidf
+retrieval_variant: ""
+sentence_transformer_model: models/bge-small-en-v1.5
+dense_index_backend: none
+router_backend: keyword_tfidf
+router_embedding_backend: tfidf
+router_sentence_transformer_model: ""
+agent_backend: native
+response_mode: template
+model_path: ""
+cpu_only: true
+local_model_max_new_tokens: 192
+router_confidence_threshold: 0.35
+query_expansion_mode: none
+query_rewrite_backend: rules
+rerank_backend: none
+cross_encoder_model: ""
+cross_encoder_batch_size: 8
+cross_encoder_top_n: 10
+cross_encoder_fusion_weight: 0.6
+orchestration: classic
+log_runs: false
+log_dir: reports/runtime_logs
+retrieval_repair:
+  enabled: false
+  max_retrieval_attempts: 3
+  query_sufficiency_backend: rules
+  history_resolution_backend: rules
+  contextualize_backend: rules
+  rewrite_backend: rules
+  evidence_check_backend: rules
+  write_attempt_trace: true
+  accept_repair_score_delta: 0.2
+grounding:
+  claim_level_enabled: false
+  mode: off
+  claim_extraction_backend: rules
+  claim_verifier_backend: rules
+  claim_repair_backend: template
+  max_repair_attempts: 1
+  high_risk_domains: []
+  high_risk_force_verifier: false

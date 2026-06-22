@@ -216,6 +216,7 @@ def run_aligned_router_ablation(
     run_id: str,
     variants: list[str],
     validation_profile: str | None = "formal",
+    router_sentence_transformer_model: str | None = None,
 ) -> dict[str, Any]:
     unknown = sorted(set(variants) - set(ROUTER_VARIANT_CONFIGS))
     if unknown:
@@ -234,6 +235,7 @@ def run_aligned_router_ablation(
             run_id=variant_run_id,
             validation_profile=validation_profile,
             router_variant=variant,
+            router_sentence_transformer_model=router_sentence_transformer_model,
         )
         reports[variant] = report
         values = _metric_index(report)
@@ -265,6 +267,7 @@ def main() -> None:
     parser.add_argument("--run-id", default="aligned_router_ablation_v1")
     parser.add_argument("--variants", nargs="+", default=list(ROUTER_VARIANT_CONFIGS), choices=list(ROUTER_VARIANT_CONFIGS))
     parser.add_argument("--validation-profile", choices=["smoke", "formal", "none"], default="formal")
+    parser.add_argument("--router-sentence-transformer-model", default="")
     args = parser.parse_args()
 
     validation_profile = None if args.validation_profile == "none" else args.validation_profile
@@ -275,6 +278,7 @@ def main() -> None:
         run_id=args.run_id,
         variants=list(args.variants),
         validation_profile=validation_profile,
+        router_sentence_transformer_model=args.router_sentence_transformer_model or None,
     )
     preview = {
         row["metric_name"]: row["value"]

@@ -1,0 +1,51 @@
+### model
+model_name_or_path: "C:/Users/haolin6/Desktop/new project/models/Qwen3-4B-Instruct-2507"
+adapter_name_or_path: "C:/Users/haolin6/Desktop/new project/saves/qwen3-4b/aligned-4domain-oracle-sft-v1"
+trust_remote_code: true
+
+### method
+stage: dpo
+do_train: true
+finetuning_type: lora
+create_new_adapter: false
+lora_rank: 8
+lora_alpha: 16
+lora_target: all
+pref_beta: 0.1
+pref_loss: sigmoid
+
+### dataset
+dataset_dir: "C:/Users/haolin6/Desktop/new project/data/llamafactory"
+dataset: aligned_4domain_preference_dpo_train_v1
+eval_dataset: aligned_4domain_preference_dpo_val_v1
+template: qwen3_nothink
+cutoff_len: 1536
+max_samples: 480
+preprocessing_num_workers: null
+dataloader_num_workers: 0
+
+### output
+output_dir: "C:/Users/haolin6/Desktop/new project/saves/qwen3-4b/aligned-4domain-oracle-sft-dpo-v1"
+logging_steps: 5
+save_steps: 80
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: none
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+learning_rate: 5.0e-6
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+gradient_checkpointing: true
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+### eval
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 40
